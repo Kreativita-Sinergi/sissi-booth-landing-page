@@ -226,3 +226,37 @@ export type FrameTemplate = {
   created_at: string;
   updated_at: string;
 };
+
+// --- Tema booth (api.md §9) ---
+
+export type ThemeColors = { background: string; surface: string; primary: string; ink: string };
+
+export type Theme = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  colors: ThemeColors;
+  categories: { id: string; slug: string; name: string }[];
+  builtin: boolean;
+  package_url: string | null;
+  package_size: number;
+  version: number;
+  active: boolean;
+  sort: number;
+  /** Hanya admin: jumlah booth yang memilih tema ini. */
+  booths?: number;
+};
+
+export type TemplateFilter = "theme" | "all" | "categories";
+
+export type BoothAppearance = {
+  booth_id: string;
+  /** Pilihan pemilik (null = Default). */
+  theme_id: string | null;
+  /** Tema efektif (paket harian / nonaktif → Default). */
+  theme: { slug: string; name: string; colors: ThemeColors };
+  theme_locked: boolean;
+  template_filter: TemplateFilter;
+  template_category_ids: string[];
+};

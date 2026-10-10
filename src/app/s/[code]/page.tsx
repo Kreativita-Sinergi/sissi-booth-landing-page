@@ -12,7 +12,21 @@ import "./galeri.css";
  */
 
 type FileView = { id: string; kind: "strip" | "gif" | "photo"; size_bytes: number; url: string; download_url: string };
-type View = { code: string; expires_at: string; files: FileView[] };
+type ThemeColors = { background?: string; surface?: string; primary?: string; ink?: string };
+type View = { code: string; expires_at: string; files: FileView[]; theme?: { slug: string; colors: ThemeColors } };
+
+const HEX = /^#[0-9A-Fa-f]{6}$/;
+
+/**
+ * Galeri mengikuti tema booth saat sesi (api.md §4.3): warna tema mengisi variabel `.g`. Default = gaya kuning bawaan.
+ * Warna dicek ulang (#RRGGBB) sebelum disisipkan ke CSS.
+ */
+function themeStyle(t: View["theme"]): string | null {
+  if (!t || t.slug === "default") return null;
+  const c = t.colors;
+  if (![c.background, c.surface, c.primary, c.ink].every((v) => v && HEX.test(v))) return null;
+  return `.g{--y:${c.background};--ink:${c.ink};--pink:${c.primary};--blue:${c.primary};--green:${c.surface};--orange:${c.surface};--paper:${c.surface}}`;
+}
 
 export const metadata: Metadata = { title: "Fotomu dari Sissi Booth", robots: { index: false, follow: false } };
 
@@ -41,8 +55,10 @@ async function Gallery({ params }: { params: Promise<{ code: string }> }) {
   const strips = v.files.filter((f) => f.kind === "strip");
   const gifs = v.files.filter((f) => f.kind === "gif");
   const photos = v.files.filter((f) => f.kind === "photo");
+  const css = themeStyle(v.theme);
   return (
     <main>
+      {css && <style>{css}</style>}
       <div className="top">
         <a className="logo" href="https://booth.sissi.id">sissi booth</a>
       </div>

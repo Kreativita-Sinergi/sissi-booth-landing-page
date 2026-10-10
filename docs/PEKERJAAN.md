@@ -16,6 +16,10 @@ _Tidak ada._
 
 ## Selesai
 
+- **2026-10-11** · Claude Opus 5.5 · **W3 tema (web)**: halaman admin `/admin/tema` (kartu pratinjau warna, tambah/ubah
+  dengan pratinjau langsung, aktif/nonaktif, unggah paket zip, hapus tema non-bawaan), dialog **Ubah tampilan** di
+  `/dashboard/booth` (pilih tema + frame sesuai tema/semua/kategori tertentu; paket harian terkunci Default), galeri
+  `/s/[code]` memakai warna tema sesi. Komponen `theme-ui.tsx` (pratinjau) & `theme-forms.tsx`, aksi `theme-actions.ts`.
 - **2026-10-11** · Claude Opus 5.5 · Editor template: **hijau penanda** — area hijau terang (#00FF00) di JPG/PNG terdeteksi
   saat unggah (`findGreen` di `lib/dash/template.ts`, area kecil diabaikan, tepi kehijauan ikut dibuang), pengguna ditanya
   dulu lalu diubah jadi PNG transparan (`keyGreen`) → deteksi lubang biasa. PNG panduan kini memakai kotak hijau; teks

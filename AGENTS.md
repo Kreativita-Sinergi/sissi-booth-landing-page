@@ -82,6 +82,9 @@ Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · TypeScript · lucide-re
   simpan multipart lewat `lib/dash/template-actions.ts`;
   logika slot & deteksi di `lib/dash/template.ts`; pratinjau `template-preview.tsx` (server-safe). Body Server Action
   5 MB (`next.config.ts`); di Vercel batasnya ±4,5 MB → editor menolak PNG > 4 MB.
+- **Tema booth** (W3, api.md §9): admin `/admin/tema` (katalog, paket zip), pemilik pilih per booth di `/dashboard/booth`
+  (dialog Ubah tampilan; paket harian terkunci Default); galeri `/s/` mengikuti warna tema sesi. Komponen `theme-ui.tsx`,
+  `theme-forms.tsx`, aksi `lib/dash/theme-actions.ts`. Warna tema = data → style inline (pengecualian aturan token).
 - Komponen: `src/components/dash/` — `ui.tsx` (server-safe: Card, Stat, Table, BarChart SVG, Bars, Badge…),
   `client.tsx` (dialog kustom, ActionForm, Field, ConfirmAction, PeriodPicker, FilterSelect), `pickers.tsx`
   (**dropdown & kalender kustom — dilarang `<select>`/`<input type=date>` bawaan**), `shell.tsx` (sidebar),

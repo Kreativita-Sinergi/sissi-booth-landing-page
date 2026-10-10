@@ -6,12 +6,23 @@ import { requestTime } from "@/lib/dash/period";
 import { api, ApiError } from "@/lib/dash/api";
 import { ago, date, number, rupiah } from "@/lib/dash/format";
 import { releaseBooth } from "@/lib/dash/owner-actions";
-import type { Booth } from "@/lib/dash/types";
+import type { Booth, BoothAppearance, TemplateCategory, Theme } from "@/lib/dash/types";
+import { AppearanceButton } from "@/components/dash/theme-forms";
+import { ThemeSwatches } from "@/components/dash/theme-ui";
 
 async function Content() {
-  let booths: Booth[];
+  let booths: Booth[], looks: BoothAppearance[], themes: Theme[], categories: TemplateCategory[];
   try {
-    booths = (await api<{ booths: Booth[] }>("owner", "/owner/booths?per_page=100")).data.booths;
+    const [br, ar, tr, cr] = await Promise.all([
+      api<{ booths: Booth[] }>("owner", "/owner/booths?per_page=100"),
+      api<{ appearances: BoothAppearance[] }>("owner", "/owner/booth-appearances"),
+      api<{ themes: Theme[] }>("owner", "/owner/themes"),
+      api<{ categories: TemplateCategory[] }>("owner", "/owner/template-categories"),
+    ]);
+    booths = br.data.booths;
+    looks = ar.data.appearances;
+    themes = tr.data.themes;
+    categories = cr.data.categories;
   } catch (e) {
     if (e instanceof ApiError) return <ErrorBox message={e.message} />;
     throw e;
@@ -28,6 +39,7 @@ async function Content() {
         <div className="grid gap-4 md:grid-cols-2">
           {booths.map((b) => {
             const online = b.last_seen_at && now - new Date(b.last_seen_at).getTime() < 24 * 3600_000;
+            const look = looks.find((a) => a.booth_id === b.id);
             return (
               <Card key={b.id}>
                 <div className="flex items-start justify-between gap-3">
@@ -50,6 +62,31 @@ async function Content() {
                     hidden={{ id: b.id }}
                   />
                 </div>
+                {look && (
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-canvas px-3 py-2.5">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <ThemeSwatches colors={look.theme.colors} />
+                      <div className="min-w-0 text-sm">
+                        <p className="font-medium">
+                          Tema {look.theme.name}
+                          {look.theme_locked && <span className="ml-1.5 text-xs font-normal text-subtle">(paket harian)</span>}
+                        </p>
+                        <p className="truncate text-xs text-subtle">
+                          Frame:{" "}
+                          {look.template_filter === "all"
+                            ? "semua template"
+                            : look.template_filter === "theme"
+                              ? "sesuai tema"
+                              : categories
+                                  .filter((c) => look.template_category_ids.includes(c.id))
+                                  .map((c) => c.name)
+                                  .join(", ")}
+                        </p>
+                      </div>
+                    </div>
+                    <AppearanceButton boothName={b.name} appearance={look} themes={themes} categories={categories} />
+                  </div>
+                )}
                 <div className="mt-4">
                   <p className="mb-1 text-xs font-medium text-subtle">Sisa kertas</p>
                   <PaperLevel left={b.paper_left} capacity={b.paper_capacity} />
