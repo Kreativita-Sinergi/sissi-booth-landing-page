@@ -53,7 +53,7 @@ export function delta(cur: number, prev: number): number | null {
 }
 
 export const PLAN_LABEL: Record<string, string> = { daily: "Harian", monthly: "Bulanan", yearly: "Tahunan", lainnya: "Lainnya" };
-export const METHOD_LABEL: Record<string, string> = { transfer: "Transfer", cash: "Tunai", qris: "QRIS", other: "Lainnya", free: "Gratis" };
+export const METHOD_LABEL: Record<string, string> = { transfer: "Transfer", cash: "Tunai", qris: "QRIS", other: "Lainnya", free: "Gratis", ticket: "Kode tiket" };
 export const LAYOUT_LABEL: Record<string, string> = { classic: "Strip Klasik", trio: "Strip Trio", grid: "Grid Bestie", solo: "Solo Besar" };
 
 /** Nama bingkai & filter = sama dengan teks aplikasi booth (`app_id.arb`). */

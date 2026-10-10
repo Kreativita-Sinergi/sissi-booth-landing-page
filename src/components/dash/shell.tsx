@@ -13,6 +13,10 @@ import {
   KeyRound,
   LayoutDashboard,
   LayoutTemplate,
+  UserRound,
+  Ticket,
+  Package,
+  Banknote,
   Palette,
   LogOut,
   Menu,
@@ -47,6 +51,10 @@ const NAV: Record<"admin" | "owner", NavItem[]> = {
   owner: [
     { href: "/dashboard", label: "Ringkasan", icon: LayoutDashboard },
     { href: "/dashboard/transaksi", label: "Transaksi", icon: ReceiptText },
+    { href: "/dashboard/rekap-tunai", label: "Rekap tunai", icon: Banknote },
+    { href: "/dashboard/paket", label: "Paket & harga", icon: Package },
+    { href: "/dashboard/kode", label: "Kode tiket & diskon", icon: Ticket },
+    { href: "/dashboard/operator", label: "Operator", icon: UserRound },
     { href: "/dashboard/template", label: "Template", icon: LayoutTemplate },
     { href: "/dashboard/acara", label: "Acara", icon: CalendarHeart },
     { href: "/dashboard/galeri", label: "Galeri online", icon: Images },
@@ -131,8 +139,8 @@ export function Shell({
 
   return (
     <div className={cn(dashRoot, "min-h-dvh bg-canvas")}>
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 overflow-y-auto border-r border-edge bg-surface lg:block">{sidebar}</aside>
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-edge bg-surface px-4 py-3 lg:hidden">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 overflow-y-auto border-r border-edge bg-surface lg:block print:hidden">{sidebar}</aside>
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-edge bg-surface px-4 py-3 lg:hidden print:hidden">
         <Link href={home} aria-label={title} className="flex items-center gap-2">
           <SissiLogo size="sm" />
           <span className="text-xs font-medium text-subtle">{badge}</span>
@@ -162,7 +170,7 @@ export function Shell({
           </DialogFooter>
         </form>
       </Dialog>
-      <main className="px-4 py-6 md:px-8 md:py-8 lg:ml-64">
+      <main className="px-4 py-6 md:px-8 md:py-8 lg:ml-64 print:m-0 print:p-0">
         <div className="mx-auto max-w-6xl">{children}</div>
       </main>
     </div>

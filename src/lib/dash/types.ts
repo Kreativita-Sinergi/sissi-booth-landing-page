@@ -144,6 +144,15 @@ export type Transaction = {
   payment_method: string;
   status: "completed" | "abandoned";
   sheets: number;
+  // W4 (api.md §10.3)
+  kind?: "session" | "extra";
+  package_name?: string;
+  extra_sheets?: number;
+  operator_name?: string;
+  ticket_code?: string;
+  ticket_problem?: "" | "unknown" | "used" | "voided" | "expired";
+  discount_code?: string;
+  discount_amount?: number;
 };
 
 export type OwnerProfile = { id: string; name: string; email: string; phone: string; paper_cost: number; created_at: string };
@@ -259,4 +268,41 @@ export type BoothAppearance = {
   theme_locked: boolean;
   template_filter: TemplateFilter;
   template_category_ids: string[];
+};
+
+// --- Paket, operator, kode (api.md §10) ---
+
+export type SalesPackage = { id: string; name: string; price: number; sheets: number; active: boolean; sort: number };
+export type PrintSettings = { extra_sheet_price: number; max_sheets: number };
+export type Operator = { id: string; name: string; active: boolean; created_at: string; last_used_at: string | null };
+export type PayMethod = "cash" | "qris" | "ticket";
+export type BoothPayment = { booth_id: string; methods: PayMethod[] };
+export type TicketBatch = {
+  id: string;
+  name: string;
+  package: { id: string | null; name: string; price: number; sheets: number };
+  count: number;
+  used: number;
+  voided: number;
+  expires_at: string | null;
+  created_at: string;
+};
+export type TicketCode = { id: string; code: string; status: "available" | "used" | "voided" | "expired"; used_at: string | null; booth_name: string | null };
+export type DiscountCode = {
+  id: string;
+  code: string;
+  kind: "percent" | "amount";
+  value: number;
+  max_uses: number | null;
+  uses: number;
+  starts_on: string | null;
+  ends_on: string | null;
+  active: boolean;
+};
+export type CashSummary = {
+  cash_total: number;
+  cash_count: number;
+  by_day: { date: string; amount: number; count: number }[];
+  by_operator: { operator_id: string | null; name: string; amount: number; count: number }[];
+  by_method: { method: string; amount: number; count: number }[];
 };

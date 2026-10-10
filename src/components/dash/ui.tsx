@@ -118,6 +118,9 @@ const badgeTones: Record<string, string> = {
   void: "bg-danger-soft text-danger ring-danger/20",
   kiosk: "bg-primary-soft text-primary ring-primary/20",
   event: "bg-warning-soft text-warning ring-warning/20",
+  available: "bg-success-soft text-success ring-success/20",
+  used: "bg-info-soft text-info ring-info/20",
+  voided: "bg-danger-soft text-danger ring-danger/20",
 };
 
 const badgeLabels: Record<string, string> = {
@@ -133,6 +136,9 @@ const badgeLabels: Record<string, string> = {
   void: "Dibatalkan",
   kiosk: "Kiosk",
   event: "Event",
+  available: "Tersedia",
+  used: "Terpakai",
+  voided: "Dibatalkan",
 };
 
 export function Badge({ status, label }: { status: string; label?: string }) {

@@ -16,6 +16,10 @@ _Tidak ada._
 
 ## Selesai
 
+- **2026-10-11** · Claude Opus 5.5 · **W4 paket & bayar (web)**: halaman pemilik **Paket & harga** (paket, lembar tambahan &
+  batas, sakelar cara bayar per booth), **Operator** (tambah, ganti PIN, aktif/nonaktif), **Kode tiket & diskon** (batch
+  kode + halaman lihat & cetak kartu kode + CSV + batal; kode diskon persen/rupiah, batas & masa berlaku), **Rekap tunai**
+  (per hari/operator/cara bayar); kolom Bayar di Transaksi (operator, kode tiket + masalahnya, diskon, tambah cetak).
 - **2026-10-11** · Claude Opus 5.5 · **W3 tema (web)**: halaman admin `/admin/tema` (kartu pratinjau warna, tambah/ubah
   dengan pratinjau langsung, aktif/nonaktif, unggah paket zip, hapus tema non-bawaan), dialog **Ubah tampilan** di
   `/dashboard/booth` (pilih tema + frame sesuai tema/semua/kategori tertentu; paket harian terkunci Default), galeri

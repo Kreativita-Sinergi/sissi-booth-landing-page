@@ -3,7 +3,9 @@ import { Download } from "lucide-react";
 import { FilterSelect, PeriodPicker } from "@/components/dash/client";
 import { Badge, Card, ErrorBox, LinkButton, Loading, PageHeader, Pagination, Stat, Table } from "@/components/dash/ui";
 import { api, ApiError, qs } from "@/lib/dash/api";
-import { dateTime, LAYOUT_LABEL, number, rupiah } from "@/lib/dash/format";
+import { dateTime, LAYOUT_LABEL, METHOD_LABEL, number, rupiah } from "@/lib/dash/format";
+
+const TICKET_PROBLEM: Record<string, string> = { unknown: "kode tidak dikenal", used: "sudah dipakai", voided: "dibatalkan", expired: "kedaluwarsa" };
 import { periodFrom, type SP } from "@/lib/dash/period";
 import type { Booth, Totals, Transaction } from "@/lib/dash/types";
 
@@ -42,14 +44,33 @@ async function Content({ searchParams }: { searchParams: SP }) {
         <Stat label="Dengan GIF" value={number(t.gifs)} hint={t.abandoned ? `${t.abandoned} sesi batal` : undefined} />
       </div>
       <Card>
-        <Table head={["Waktu", "Booth", "Kode", "Mode", "Layout", "Nominal", "Lembar", "Status"]} empty={res.data.transactions.length === 0}>
+        <Table head={["Waktu", "Booth", "Kode", "Mode", "Layout", "Bayar", "Nominal", "Lembar", "Status"]} empty={res.data.transactions.length === 0}>
           {res.data.transactions.map((x) => (
             <tr key={x.id}>
               <td className="whitespace-nowrap">{dateTime(x.occurred_at)}</td>
               <td>{x.device_name}</td>
               <td className="font-mono text-xs">{x.session_code || "—"}</td>
               <td><Badge status={x.mode} /></td>
-              <td className="whitespace-nowrap">{LAYOUT_LABEL[x.layout] ?? x.layout}{x.gif && " + GIF"}</td>
+              <td className="whitespace-nowrap">
+                {x.kind === "extra" ? "Tambah cetak" : (LAYOUT_LABEL[x.layout] ?? x.layout)}
+                {x.gif && " + GIF"}
+                {x.package_name && <span className="block text-xs text-subtle">{x.package_name}</span>}
+              </td>
+              <td className="whitespace-nowrap">
+                {x.mode === "event" ? "—" : (METHOD_LABEL[x.payment_method] ?? x.payment_method)}
+                {x.operator_name && <span className="block text-xs text-subtle">oleh {x.operator_name}</span>}
+                {x.ticket_code && (
+                  <span className="block font-mono text-xs text-subtle">
+                    {x.ticket_code}
+                    {x.ticket_problem && <span className="ml-1 font-sans text-danger">({TICKET_PROBLEM[x.ticket_problem] ?? x.ticket_problem})</span>}
+                  </span>
+                )}
+                {x.discount_code && (
+                  <span className="block text-xs text-subtle">
+                    {x.discount_code} −{rupiah(x.discount_amount ?? 0)}
+                  </span>
+                )}
+              </td>
               <td className="whitespace-nowrap font-semibold">{x.amount ? rupiah(x.amount) : "—"}</td>
               <td>{x.sheets}</td>
               <td><Badge status={x.status} /></td>
