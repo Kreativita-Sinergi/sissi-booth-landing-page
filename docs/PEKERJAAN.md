@@ -16,6 +16,9 @@ _Tidak ada._
 
 ## Selesai
 
+- **2026-10-16** · Claude Opus 5.5 · **Sorot lapisan di kanvas** (seperti Photoshop): kursor di baris panel Lapisan →
+  elemennya bergaris biru + label nama di kanvas editor tema (juga saat kursor di atas elemen kanvas; elemen tersembunyi
+  ditandai "· tersembunyi"); di editor template, foto/gambar di baris itu bergaris tegas.
 - **2026-10-16** · Claude Opus 5.5 · **W3b editor tema** (keputusan pemilik: tema bukan sekadar warna): penggambar Layar
   tunggu dari data `theme-render.tsx` (kartu katalog = gambar landscape + portrait asli), **editor tema** layar penuh
   `theme-editor.tsx` (seret/ubah ukuran/putar + magnet, tab Tambah/Lapisan/Latar/Gaya/Info, panel elemen, urungkan, ⌘S,
@@ -231,6 +234,8 @@ _Tidak ada._
 2. Deploy ke **Vercel** dengan domain **booth.sissi.id** (diputuskan pemilik 2026-10-08; pemilik yang mengonlinekan).
 
 ## Backlog
+- Peringatan hidrasi React (atribut SSR ≠ klien) di halaman editor template admin (`/admin/template/[id]`, mode dev,
+  sudah ada sebelum 2026-10-16) — cari komponen penyebabnya.
 
 - [ ] Bila admin aplikasi punya rekap pembayaran, tambahkan "rekap ada di admin" ke balasan chat QRIS.
 

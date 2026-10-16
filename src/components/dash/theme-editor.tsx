@@ -132,6 +132,10 @@ const SHAPES: { shape: ThemeShape; label: string; icon: typeof Star; fill: strin
   { shape: "rect", label: "Kotak", icon: Square, fill: "#FFFFFF" },
 ];
 const TYPE_LABEL: Record<ThemeElement["type"], string> = { text: "Tulisan", button: "Tombol MULAI", consent: "Teks persetujuan", image: "Gambar", shape: "Stiker", strip: "Contoh foto" };
+/** Nama lapisan di daftar & label sorot kanvas: isi tulisan, atau jenis elemen. */
+function layerName(e: ThemeElement) {
+  return e.type === "text" || e.type === "button" || (e.type === "shape" && e.text) ? (e.text ?? "").replace(/\n/g, " ") || TYPE_LABEL[e.type] : TYPE_LABEL[e.type];
+}
 const BIND_LABEL = Object.fromEntries(SYSTEM_ASSETS.map((a) => [a.bind, a.label])) as Record<string, string>;
 const SHOW_OPTIONS = (Object.keys(SHOW_LABEL) as ThemeShow[]).map((k) => ({ value: k, label: SHOW_LABEL[k] }));
 const ICON_OPTIONS: { value: ThemeIcon; label: string }[] = [
@@ -212,6 +216,8 @@ export function ThemeEditor({
   const [preview, setPreview] = useState<PreviewMode>({ mode: "kiosk", gif: true });
   const [tab, setTab] = useState<"tambah" | "lapisan" | "latar" | "gaya" | "info">("tambah");
   const [sel, setSel] = useState<string[]>([]);
+  // Elemen di bawah kursor (daftar Lapisan / kanvas) → garis sorot di kanvas, seperti Photoshop.
+  const [hover, setHover] = useState<string | null>(null);
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const [guides, setGuides] = useState<Guide[]>([]);
   const [marquee, setMarquee] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
@@ -1042,13 +1048,13 @@ export function ThemeEditor({
                     const on = sel.includes(e.id);
                     const hid = hidden.has(e.id);
                     return (
-                      <li key={e.id} className={cn("flex items-center gap-1 rounded-lg pr-1", on ? "bg-primary-soft" : "hover:bg-canvas")}>
+                      <li key={e.id} onMouseEnter={() => setHover(e.id)} onMouseLeave={() => setHover((h) => (h === e.id ? null : h))} className={cn("flex items-center gap-1 rounded-lg pr-1", on ? "bg-primary-soft" : "hover:bg-canvas")}>
                         <button
                           type="button"
                           onClick={(ev) => setSel(ev.shiftKey ? (on ? sel.filter((x) => x !== e.id) : [...sel, e.id]) : [e.id])}
                           className={cn("flex min-w-0 flex-1 items-center gap-2 px-2 py-1.5 text-left text-sm", on && "text-primary", (!isVisible(e, preview) || hid) && "opacity-50")}
                         >
-                          <span className="min-w-0 flex-1 truncate">{e.type === "text" || e.type === "button" || (e.type === "shape" && e.text) ? (e.text ?? "").replace(/\n/g, " ") : TYPE_LABEL[e.type]}</span>
+                          <span className="min-w-0 flex-1 truncate">{layerName(e)}</span>
                           {e.bind && <Plug className="size-3.5 shrink-0 text-primary" strokeWidth={2} aria-label={`Aset sistem: ${BIND_LABEL[e.bind]}`} />}
                           <span className="shrink-0 text-[10px] uppercase text-subtle">{TYPE_LABEL[e.type].split(" ")[0]}</span>
                         </button>
@@ -1235,6 +1241,8 @@ export function ThemeEditor({
                           className={cn("absolute", !vis ? "pointer-events-none opacity-0" : e.locked ? "cursor-default" : "cursor-move")}
                           style={elementStyle(e)}
                           onPointerDown={(ev) => onElementDown(ev, e)}
+                          onPointerEnter={() => setHover(e.id)}
+                          onPointerLeave={() => setHover((h) => (h === e.id ? null : h))}
                           onDoubleClick={() => {
                             setSel([e.id]);
                             setTimeout(() => document.getElementById("theme-el-text")?.focus(), 0);
@@ -1250,6 +1258,21 @@ export function ThemeEditor({
                     ))}
                     {/* Kotak seleksi seret */}
                     {marquee && <div aria-hidden className="pointer-events-none absolute border-primary bg-primary/10" style={{ left: marquee.x, top: marquee.y, width: marquee.w, height: marquee.h, borderWidth: 1 / k }} />}
+                    {/* Sorot elemen di bawah kursor (bukan yang sedang dipilih) */}
+                    {(() => {
+                      const h = hover && !sel.includes(hover) ? layout.elements.find((x) => x.id === hover) : undefined;
+                      if (!h || marquee) return null;
+                      const shown = isVisible(h, preview) && !hidden.has(h.id);
+                      return (
+                        <div aria-hidden className="pointer-events-none absolute" style={{ ...elementStyle(h), opacity: 1 }}>
+                          <div className={cn("absolute inset-0 outline outline-primary", !shown && "outline-dashed")} style={{ outlineWidth: 2 / k, background: "rgba(61,123,255,0.08)" }} />
+                          <span className="absolute left-0 whitespace-nowrap rounded bg-primary font-sans text-white" style={{ bottom: "100%", marginBottom: 4 / k, fontSize: 11 / k, lineHeight: 1.4, padding: `${1 / k}px ${5 / k}px`, transform: `rotate(${-(h.rotation ?? 0)}deg)`, transformOrigin: "bottom left" }}>
+                            {layerName(h)}
+                            {!shown && " · tersembunyi"}
+                          </span>
+                        </div>
+                      );
+                    })()}
                     {/* Pilihan banyak */}
                     {selEls.length > 1 && selEls.map((e) => <div key={e.id} aria-hidden className="pointer-events-none absolute outline-dashed outline-primary" style={{ ...elementStyle(e), opacity: 1, outlineWidth: 1.5 / k }} />)}
                     {selBox && <div aria-hidden className="pointer-events-none absolute border-primary" style={{ left: selBox.x, top: selBox.y, width: selBox.w, height: selBox.h, borderWidth: 2 / k }} />}

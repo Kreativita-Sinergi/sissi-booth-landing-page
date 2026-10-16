@@ -217,6 +217,8 @@ export function TemplateEditor({
   ]);
   const [hist, setHist] = useState<{ past: Snap[]; future: Snap[] }>({ past: [], future: [] });
   const [sel, setSel] = useState<number[]>([]);
+  // Baris Lapisan di bawah kursor → elemennya disorot di kanvas (seperti Photoshop).
+  const [hover, setHover] = useState<number | null>(null);
   const [name, setName] = useState(template?.name ?? "");
   const [cats, setCats] = useState<Set<string>>(new Set(template?.categories.map((c) => c.id) ?? []));
   const [active, setActive] = useState(template?.active ?? true);
@@ -1078,7 +1080,7 @@ export function TemplateEditor({
     const above = !isImg && slotLayer(e, overlay) === "above";
     const [lo, hi] = isImg ? [nPhotos, items.length - 1] : [0, nPhotos - 1];
     return (
-      <li key={i} className={cn("group flex items-center gap-2 rounded-lg px-1.5 py-1", on ? "bg-primary-soft" : "hover:bg-canvas")}>
+      <li key={i} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover((h) => (h === i ? null : h))} className={cn("group flex items-center gap-2 rounded-lg px-1.5 py-1", on ? "bg-primary-soft" : "hover:bg-canvas")}>
         <button
           type="button"
           onClick={(ev) => {
@@ -1887,6 +1889,7 @@ export function TemplateEditor({
                 ))}
                 {items.map((s, i) => {
                   const on = sel.includes(i);
+                  const hot = hover === i && !on;
                   if (s.img) {
                     // Gambar lapisan: tampil apa adanya (paling depan), garis tipis saat terpilih.
                     const c = "var(--color-success)";
@@ -1894,11 +1897,11 @@ export function TemplateEditor({
                       <div
                         key={i}
                         onPointerDown={(e) => beginSlot(e, i)}
-                        className={cn("group absolute", draw ? "pointer-events-none" : "cursor-move", on ? "z-30" : "z-[25]")}
+                        className={cn("group absolute", draw ? "pointer-events-none" : "cursor-move", on || hot ? "z-30" : "z-[25]")}
                         style={{ left: s.x * stageW, top: s.y * stageH, width: s.w * stageW, height: s.h * stageH, transform: `rotate(${s.rotation}deg)` }}
                       >
                         <img src={s.img.url} alt="" draggable={false} className="pointer-events-none absolute inset-0 size-full max-w-none select-none" />
-                        <span aria-hidden className={cn("pointer-events-none absolute inset-0 border", on ? "border-[1.5px]" : "border-dashed opacity-0 group-hover:opacity-100")} style={{ borderColor: c }} />
+                        <span aria-hidden className={cn("pointer-events-none absolute inset-0 border", on ? "border-[1.5px]" : hot ? "border-2" : "border-dashed opacity-0 group-hover:opacity-100")} style={{ borderColor: c, background: hot ? "color-mix(in srgb, var(--color-success) 12%, transparent)" : undefined }} />
                         {on && one === i && selHandles(i, c)}
                       </div>
                     );
@@ -1910,18 +1913,18 @@ export function TemplateEditor({
                     <div
                       key={i}
                       onPointerDown={(e) => beginSlot(e, i)}
-                      className={cn("absolute", draw ? "pointer-events-none" : "cursor-move", on ? "z-20" : "z-10")}
+                      className={cn("absolute", draw ? "pointer-events-none" : "cursor-move", on || hot ? "z-20" : "z-10")}
                       style={{ left: s.x * stageW, top: s.y * stageH, width: s.w * stageW, height: s.h * stageH, transform: `rotate(${s.rotation}deg)` }}
                     >
                       <svg className="pointer-events-none absolute inset-0 size-full overflow-visible" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden>
                         <path
                           d={shapePath(s, (s.w * stageW) / (s.h * stageH))}
                           fill={hole ? "transparent" : c}
-                          fillOpacity={on ? 0.28 : 0.16}
+                          fillOpacity={on ? 0.28 : hot ? 0.34 : 0.16}
                           stroke={c}
-                          strokeOpacity={hole && !on ? 0.6 : 1}
-                          strokeWidth={on ? 2 : 1.5}
-                          strokeDasharray={on ? undefined : "4 3"}
+                          strokeOpacity={hole && !on && !hot ? 0.6 : 1}
+                          strokeWidth={on ? 2 : hot ? 3 : 1.5}
+                          strokeDasharray={on || hot ? undefined : "4 3"}
                           vectorEffect="non-scaling-stroke"
                         />
                       </svg>
