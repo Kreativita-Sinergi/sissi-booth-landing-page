@@ -124,8 +124,9 @@ function SlotFill({ photo, ink, url }: { photo: string; ink: string; url?: strin
     );
   return (
     <>
-      <span className="absolute left-1/2 top-[28%] aspect-square w-[26%] max-w-[40%] -translate-x-1/2 rounded-full" style={{ background: ink }} />
-      <span className="absolute -bottom-[18%] left-1/2 aspect-square w-[62%] max-w-[90%] -translate-x-1/2 rounded-full" style={{ background: ink }} />
+      {/* Ukuran dari tinggi kotak (kotak mendatar tidak membuat siluet raksasa); dibatasi lebar kotak tegak. */}
+      <span className="absolute left-1/2 top-[22%] aspect-square h-[24%] max-h-[26cqw] -translate-x-1/2 rounded-full" style={{ background: ink }} />
+      <span className="absolute -bottom-[22%] left-1/2 aspect-square h-[62%] max-h-[66cqw] -translate-x-1/2 rounded-full" style={{ background: ink }} />
     </>
   );
 }
@@ -139,7 +140,7 @@ function Strip({ e, ink, assets }: { e: ThemeElement; ink: string; assets: Recor
   const imgs = (e.images ?? []).map((id) => assets[id]).filter(Boolean);
   const polaroid = frame === "polaroid";
   const slots = (polaroid ? colors.slice(0, 1) : colors).map((c, i) => (
-    <div key={i} className="relative min-h-0 min-w-0 overflow-hidden" style={{ background: c, borderRadius: polaroid ? 4 * s : 8 * s, border: `${Math.max(2, 3 * s)}px solid ${ink}`, flex: frame === "grid" ? undefined : 1 }}>
+    <div key={i} className="relative min-h-0 min-w-0 overflow-hidden [container-type:size]" style={{ background: c, borderRadius: polaroid ? 4 * s : 8 * s, border: `${Math.max(2, 3 * s)}px solid ${ink}`, flex: frame === "grid" ? undefined : 1 }}>
       <SlotFill photo={photo} ink={ink} url={imgs.length ? imgs[i % imgs.length] : undefined} />
     </div>
   ));

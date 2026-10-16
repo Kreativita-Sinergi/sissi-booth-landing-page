@@ -1759,8 +1759,8 @@ function ElementPanel({
         <div className="grid grid-cols-2 gap-3">
           <NumBox label="X" value={e.x} onChange={(x) => patch({ x })} />
           <NumBox label="Y" value={e.y} onChange={(y) => patch({ y })} />
-          <NumBox label="Lebar" value={e.w} min={4} onChange={(w) => patch({ w })} />
-          <NumBox label="Tinggi" value={e.h} min={4} onChange={(h) => patch({ h })} />
+          <NumBox label="Lebar" value={e.w} min={1} onChange={(w) => patch({ w })} />
+          <NumBox label="Tinggi" value={e.h} min={1} onChange={(h) => patch({ h })} />
           <NumBox label="Putar (°)" value={e.rotation} min={-360} max={360} onChange={(rotation) => patch({ rotation })} />
         </div>
         <AlignRow onAlign={onAlign} label="Rata terhadap layar" />
