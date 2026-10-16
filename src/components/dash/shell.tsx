@@ -56,6 +56,7 @@ const NAV: Record<"admin" | "owner", NavItem[]> = {
     { href: "/dashboard/kode", label: "Kode tiket & diskon", icon: Ticket },
     { href: "/dashboard/operator", label: "Operator", icon: UserRound },
     { href: "/dashboard/template", label: "Template", icon: LayoutTemplate },
+    { href: "/dashboard/tema", label: "Tema booth", icon: Palette },
     { href: "/dashboard/acara", label: "Acara", icon: CalendarHeart },
     { href: "/dashboard/galeri", label: "Galeri online", icon: Images },
     { href: "/dashboard/booth", label: "Booth saya", icon: MonitorSmartphone },

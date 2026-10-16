@@ -82,9 +82,14 @@ Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · TypeScript · lucide-re
   simpan multipart lewat `lib/dash/template-actions.ts`;
   logika slot & deteksi di `lib/dash/template.ts`; pratinjau `template-preview.tsx` (server-safe). Body Server Action
   5 MB (`next.config.ts`); di Vercel batasnya ±4,5 MB → editor menolak PNG > 4 MB.
-- **Tema booth** (W3, api.md §9): admin `/admin/tema` (katalog, paket zip), pemilik pilih per booth di `/dashboard/booth`
-  (dialog Ubah tampilan; paket harian terkunci Default); galeri `/s/` mengikuti warna tema sesi. Komponen `theme-ui.tsx`,
-  `theme-forms.tsx`, aksi `lib/dash/theme-actions.ts`. Warna tema = data → style inline (pengecualian aturan token).
+- **Tema booth** (W3 + W3b, api.md §9): tema = gaya semua layar + susunan bebas Layar tunggu. Katalog admin `/admin/tema`,
+  tema pemilik `/dashboard/tema`; editor layar penuh `components/dash/theme-editor.tsx` (`/admin|dashboard/tema/[id]`),
+  penggambar `theme-render.tsx` (meniru aplikasi), logika `lib/dash/theme-layout.ts` (`autoPortrait` = acuan aplikasi
+  booth — ubah keduanya bersamaan), font booth `lib/dash/booth-fonts.ts`. Pemilik pilih tema per booth di `/dashboard/booth`
+  (paket harian terkunci Default); galeri `/s/` mengikuti warna tema sesi. Warna tema = data → style inline.
+  `theme-designer.tsx` memilih editor: **mode mudah** (`theme-easy-editor.tsx` + `lib/dash/theme-easy.ts`, isian di
+  `theme.easy`) atau **mode lanjutan** (kanvas); pindah ke lanjutan tidak bisa dibalik. Tema baru (`/…/tema/baru`) belum
+  dibuat di server sampai Simpan (draf di localStorage). Dialog dashboard dirender lewat portal ke `<body>`.
 - **Penjualan** (W4, api.md §10): `/dashboard/paket`, `/dashboard/operator`, `/dashboard/kode` (+ `/kode/[id]` cetak kartu,
   `print:` kelas; Shell disembunyikan saat cetak), `/dashboard/rekap-tunai`; formulir `sales-forms.tsx`, aksi
   `lib/dash/sales-actions.ts`; CSV kode lewat `/dashboard/unduh/tiket?batch=`.

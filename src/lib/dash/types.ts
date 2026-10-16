@@ -240,14 +240,100 @@ export type FrameTemplate = {
 
 export type ThemeColors = { background: string; surface: string; primary: string; ink: string };
 
+/** Bayangan: geser bebas arah (x, y), blur 0 = bayangan keras; warna boleh #RRGGBBAA. */
+export type ThemeShadow = { x: number; y: number; blur: number; color: string };
+
+/** Gaya semua layar booth (api.md §9.1a). Font = family yang tertanam di aplikasi. */
+export type ThemeStyle = {
+  font_display: string;
+  font_heading: string;
+  font_body: string;
+  button_color: string;
+  button_text: string;
+  radius: number;
+  stroke: number;
+  stroke_color: string;
+  shadow: ThemeShadow | null;
+  background_image: string | null;
+};
+
+/** Kotak di belakang tulisan / isi tombol / bentuk stiker. fill "" = tanpa isi; radius 999 = pil. */
+export type ThemeBox = { fill: string; stroke: number; stroke_color: string; radius: number; padding: number; shadow: ThemeShadow | null };
+
+export type ThemeElementType = "text" | "button" | "consent" | "image" | "shape" | "strip";
+export type ThemeShow = "always" | "event" | "kiosk" | "gif";
+export type ThemeShape = "star" | "burst" | "heart" | "circle" | "rect";
+export type ThemeAlign = "left" | "center" | "right";
+/** Aset sistem: elemen yang isi/kemunculannya diatur aplikasi booth. start & consent wajib. */
+export type ThemeBind = "start" | "consent" | "event" | "price" | "free" | "gif";
+export type ThemeIcon = "" | "arrow-right" | "camera" | "play" | "sparkles" | "heart" | "star" | "hand";
+
+/** Satu benda di Layar tunggu; koordinat piksel kanvas (landscape 1440×900, portrait 1080×1920). */
+export type ThemeElement = {
+  id: string;
+  type: ThemeElementType;
+  bind?: ThemeBind;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  rotation: number;
+  opacity?: number;
+  locked?: boolean;
+  show: ThemeShow;
+  text?: string;
+  font?: string;
+  size?: number;
+  weight?: number;
+  italic?: boolean;
+  spacing?: number;
+  line?: number;
+  color?: string;
+  align?: ThemeAlign;
+  text_stroke?: { width: number; color: string } | null;
+  text_shadow?: ThemeShadow | null;
+  box?: ThemeBox | null;
+  icon?: ThemeIcon;
+  icon_pos?: "left" | "right";
+  shape?: ThemeShape;
+  asset_id?: string;
+  colors?: string[];
+  /** strip: bentuk contoh foto (kosong = strip tegak). */
+  frame?: StripFrame;
+  /** strip: isi kotak foto (kosong = siluet). */
+  photo?: StripPhoto;
+  /** strip + photo "image": foto contoh unggahan (urut kotak, berulang bila kurang). */
+  images?: string[];
+};
+
+export type StripFrame = "strip" | "grid" | "landscape" | "polaroid";
+export type StripPhoto = "silhouette" | "plain" | "camera" | "smile" | "image";
+
+export type ThemeLayout = {
+  background: { color: string; image: string | null; fit: "cover" | "contain" };
+  elements: ThemeElement[];
+};
+
+export type ThemeAttract = { landscape: ThemeLayout; portrait: ThemeLayout | null };
+
 export type Theme = {
   id: string;
   slug: string;
   name: string;
   description: string;
   colors: ThemeColors;
+  style: ThemeStyle;
+  attract: ThemeAttract;
+  /** asset_id → URL gambar yang dirujuk style/attract. */
+  assets: Record<string, string>;
   categories: { id: string; slug: string; name: string }[];
   builtin: boolean;
+  /** Respons pemilik: tema buatannya sendiri. */
+  mine: boolean;
+  /** Aset wajib lengkap → bisa dipakai booth; false = draf. */
+  ready: boolean;
+  /** Isian mode mudah (null = mode lanjutan). */
+  easy: Record<string, unknown> | null;
   package_url: string | null;
   package_size: number;
   version: number;
@@ -264,7 +350,7 @@ export type BoothAppearance = {
   /** Pilihan pemilik (null = Default). */
   theme_id: string | null;
   /** Tema efektif (paket harian / nonaktif → Default). */
-  theme: { slug: string; name: string; colors: ThemeColors };
+  theme: { id: string | null; slug: string; name: string; colors: ThemeColors };
   theme_locked: boolean;
   template_filter: TemplateFilter;
   template_category_ids: string[];

@@ -1,7 +1,7 @@
 "use client";
 
 import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
-import { useFormStatus } from "react-dom";
+import { createPortal, useFormStatus } from "react-dom";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { CalendarDays, Check, Copy, Loader2, X } from "lucide-react";
 import { cn } from "@/components/shared/cn";
@@ -60,8 +60,9 @@ export function Dialog({ open, onClose, title, children, wide }: { open: boolean
       document.body.style.overflow = prev;
     };
   }, [open, onClose]);
-  if (!open) return null;
-  return (
+  if (!open || typeof document === "undefined") return null;
+  // Portal ke <body>: dialog tidak ikut terkurung lapisan induk (mis. kartu ber-opacity / transform).
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-fg/40 p-0 sm:items-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div
         role="dialog"
@@ -86,7 +87,8 @@ export function Dialog({ open, onClose, title, children, wide }: { open: boolean
           <div aria-hidden className="h-5 sm:h-6" />
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

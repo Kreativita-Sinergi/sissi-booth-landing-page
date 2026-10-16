@@ -1,28 +1,33 @@
 import { cn } from "@/components/shared/cn";
-import type { ThemeColors } from "@/lib/dash/types";
+import type { Theme, ThemeColors } from "@/lib/dash/types";
+import { ThemeThumb } from "./theme-render";
 
-/**
- * Pratinjau mini tema (server-safe): layar booth kecil dengan warna tema — latar, kartu, tombol utama, teks.
- * Warna berasal dari data tema (bukan token dashboard), jadi memakai style inline.
- */
-export function ThemePreview({ colors, name, className }: { colors: ThemeColors; name?: string; className?: string }) {
+/** Kartu tema (server-safe): gambar Layar tunggu landscape + portrait kecil, nama, keterangan, tombol aksi. */
+export function ThemeCard({ theme, badges, meta, actions, dim }: { theme: Theme; badges?: React.ReactNode; meta?: React.ReactNode; actions: React.ReactNode; dim?: boolean }) {
   return (
-    <div
-      aria-hidden
-      className={cn("relative flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-lg p-3", className)}
-      style={{ background: colors.background }}
-    >
-      <span className="absolute -right-3 -top-3 size-10 rounded-full opacity-60" style={{ background: colors.primary }} />
-      <span className="absolute -bottom-4 -left-2 size-8 rotate-12 rounded-md opacity-40" style={{ background: colors.ink }} />
-      <span className="relative w-4/5 rounded-md px-2 py-1.5 text-center shadow-sm" style={{ background: colors.surface, color: colors.ink }}>
-        <span className="block truncate text-[11px] font-bold leading-tight">{name ?? "Ayo foto!"}</span>
-        <span className="mt-0.5 block text-[9px] opacity-70">Sentuh untuk mulai</span>
-      </span>
-      <span className="relative rounded-full px-3 py-0.5 text-[10px] font-semibold" style={{ background: colors.primary, color: colors.surface }}>
-        MULAI
-      </span>
-    </div>
+    <article className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-edge bg-surface shadow-card">
+      {/* Redup hanya di gambar: opacity di seluruh kartu membuat lapisan baru yang mengurung dialog di dalamnya. */}
+      <div className={cn("flex items-end gap-2 border-b border-edge bg-canvas p-3", dim && "opacity-60 grayscale-[30%]")}>
+        <ThemeThumb theme={theme} className="min-w-0 flex-1 rounded-md shadow-card" />
+        <ThemeThumb theme={theme} o="portrait" className="w-[22%] shrink-0 rounded-md shadow-card" />
+      </div>
+      <div className="flex flex-1 flex-col gap-2 p-4">
+        <div className="flex items-start justify-between gap-2">
+          <h2 className="min-w-0 truncate font-semibold">{theme.name}</h2>
+          <span className="flex shrink-0 gap-1">{badges}</span>
+        </div>
+        {theme.description && <p className="text-sm text-subtle">{theme.description}</p>}
+        {meta && <p className="text-xs text-subtle">{meta}</p>}
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">{actions}</div>
+      </div>
+    </article>
   );
+}
+
+const PILL = { info: "bg-info-soft text-info ring-info/20", warn: "bg-warning-soft text-warning ring-warning/20", gray: "bg-canvas text-subtle ring-edge" };
+
+export function Pill({ tone = "gray", children }: { tone?: keyof typeof PILL; children: React.ReactNode }) {
+  return <span className={cn("rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset", PILL[tone])}>{children}</span>;
 }
 
 /** Deret 4 warna tema (untuk baris ringkas). */

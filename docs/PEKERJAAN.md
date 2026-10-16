@@ -2,7 +2,7 @@
 
 > Dokumen hidup: baca di awal sesi, perbarui di akhir sesi (AGENTS.md §0.2). Hanya lokal.
 
-Terakhir diperbarui: **2026-10-10** · oleh: Claude Opus 5.5
+Terakhir diperbarui: **2026-10-16** · oleh: Claude Opus 5.5
 
 ## Menunggu reviu sebelum merge
 
@@ -16,6 +16,28 @@ _Tidak ada._
 
 ## Selesai
 
+- **2026-10-16** · Claude Opus 5.5 · **W3b editor tema** (keputusan pemilik: tema bukan sekadar warna): penggambar Layar
+  tunggu dari data `theme-render.tsx` (kartu katalog = gambar landscape + portrait asli), **editor tema** layar penuh
+  `theme-editor.tsx` (seret/ubah ukuran/putar + magnet, tab Tambah/Lapisan/Latar/Gaya/Info, panel elemen, urungkan, ⌘S,
+  pratinjau Kiosk/Event/GIF, Landscape/Portrait + **Pakai susunan landscape** / Ikuti otomatis), `/admin/tema/[id]`,
+  halaman pemilik **`/dashboard/tema`** (+ `[id]`, menu Tema booth: salin tema Sissi & ubah, buat, hapus), dialog Ubah
+  tampilan memakai gambar asli. Logika `lib/dash/theme-layout.ts` (`autoPortrait` = acuan aplikasi), font booth
+  `lib/dash/booth-fonts.ts`. Tombol unggah paket zip disembunyikan (API tetap). Lint+tsc+build hijau, `check:dev` bersih.
+  Revisi pemilik (mode lanjutan): **Tema baru** = `/…/tema/baru` kanvas kosong, belum masuk daftar sampai Simpan (draf
+  otomatis di localStorage + dialog "Lanjutkan draf?"); tersimpan tapi belum lengkap = bagian **Draf**. Panel **Aset
+  sistem** + daftar periksa & status Draf/Siap; kotak lengkap (`theme-editor-parts.tsx`: bantalan arah bayangan, blur,
+  warna beralfa, warna garis, jarak isi, tanpa isi); huruf (miring, jarak, tinggi baris, garis luar, bayangan); ikon
+  tombol; kepekatan; kunci & sembunyikan; pilih banyak (Shift, seret area), rata & bagi jarak; salin/potong/tempel antar
+  orientasi; zoom; daftar pintasan (`?`).
+  Lanjutan: dialog dirender lewat portal (tidak terkurung kartu ber-opacity); tema baru bergaya polos; font "ikut tema"
+  (`FontPicker` dengan contoh huruf); tab Gaya dengan pratinjau layar lain. **Mode mudah** (`theme-easy-editor.tsx`,
+  logika `lib/dash/theme-easy.ts`): susunan Tengah/Kiri/Foto penuh, latar warna/foto + penggelap, tulisan, logo, 6 gaya
+  huruf, palet warna, bentuk tombol, info tambahan; pratinjau landscape + portrait; selalu siap pakai. "Tema baru" →
+  pilih mode (`theme-designer.tsx`); pindah ke lanjutan = konfirmasi, tidak bisa kembali.
+  Revisi pemilik: warna tulisan diatur sendiri (judul / subjudul terpisah; palet hanya latar & tombol; Foto penuh tidak
+  memaksa putih); tombol = 9 template (`EASY_BUTTONS`: Polos, Bulat lembut, Pil, Tegas, Garis, Sticker, 3D, Kaca, Neon).
+  **Contoh foto**: 7 model (`STRIP_MODELS`: strip 4/3, sepasang, 4R 4/2 foto, 4R mendatar, polaroid) × isi foto (siluet,
+  polos, ikon kamera, wajah ceria, foto sendiri ≤4) — di tab Tambah, panel elemen (bentuk, jumlah foto), & mode mudah.
 - **2026-10-11** · Claude Opus 5.5 · **W4 paket & bayar (web)**: halaman pemilik **Paket & harga** (paket, lembar tambahan &
   batas, sakelar cara bayar per booth), **Operator** (tambah, ganti PIN, aktif/nonaktif), **Kode tiket & diskon** (batch
   kode + halaman lihat & cetak kartu kode + CSV + batal; kode diskon persen/rupiah, batas & masa berlaku), **Rekap tunai**
