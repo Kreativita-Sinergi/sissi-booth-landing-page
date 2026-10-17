@@ -36,6 +36,8 @@ export type Guide = {
   steps: GuideStep[];
   faqs: [question: string, answer: string][];
   related: string[];
+  /** Disembunyikan dari situs (fitur sudah berubah, panduan/video belum diperbarui). */
+  hidden?: boolean;
 };
 
 export const guideUi = {
@@ -86,7 +88,7 @@ export const guideGroups = [
     title: "Atur acara & jualan",
     body: "Sesuaikan booth untuk tiap acara atau lokasi.",
     accent: "green",
-    slugs: ["sesi-mode", "desain-template", "template-bingkai", "softcopy-harga"],
+    slugs: ["sesi-mode", "template-bingkai", "softcopy-harga"],
   },
   { id: "setelah-acara", title: "Setelah acara", body: "Urus foto-foto yang sudah diambil.", accent: "orange", slugs: ["galeri-sesi"] },
 ] satisfies { id: string; title: string; body: string; accent: Accent; slugs: string[] }[];
@@ -465,7 +467,7 @@ export const guides: Guide[] = [
     title: "Impor bingkai dari Canva/Photoshop",
     summary: "Unduh panduan layout, desain di Canva atau Photoshop, lalu impor sampai muncul di layar tamu.",
     overview:
-      "Untuk desain yang benar-benar bebas, Sissi Booth menyediakan file panduan untuk tiap layout. Desain di atasnya pakai Canva atau Photoshop, lalu impor. Ukurannya dicek otomatis. Cukup ganti tulisan, latar, atau tambah logo? Lebih cepat lewat panduan \"Buat template di aplikasi\", tanpa aplikasi lain.",
+      "Untuk desain yang benar-benar bebas, Sissi Booth menyediakan file panduan untuk tiap layout. Desain di atasnya pakai Canva atau Photoshop, lalu impor. Ukurannya dicek otomatis. Mau lebih praktis? Buat template langsung di dashboard web Sissi Booth (menu Template) — otomatis tersinkron ke booth.",
     readTime: "5 menit baca",
     video: { id: "zhZWEo1rwRE", duration: "1:02", uploaded: "2026-10-08T19:43:38-07:00" },
     prerequisites: ["Aplikasi desain (misalnya Canva atau Photoshop), atau desainer langganan", "Akses menu admin"],
@@ -523,12 +525,14 @@ export const guides: Guide[] = [
     faqs: [
       ["Format file apa yang diterima?", "PNG atau JPG. Pakai PNG transparan kalau foto mau tampil di balik bingkai."],
       ["Bisa beda bingkai untuk tiap acara?", "Bisa. Impor bingkai baru, lalu matikan sakelar bingkai acara sebelumnya."],
-      ["Tidak punya aplikasi desain?", "Pakai BUAT DESAIN di menu Template: pilih latar, tulis nama acara, tambah logo, langsung jadi. Lihat panduan \"Buat template di aplikasi\"."],
+      ["Tidak punya aplikasi desain?", "Pakai editor template di dashboard web Sissi Booth (menu Template), atau pilih dari puluhan template bawaan Sissi. Template dari dashboard otomatis muncul di booth."],
     ],
-    related: ["desain-template", "sesi-mode", "cara-foto"],
+    related: ["sesi-mode", "cara-foto"],
   },
   {
     slug: "desain-template",
+    // Editor desain di aplikasi sudah dihapus (desain template kini di dashboard web) — sembunyikan sampai diganti.
+    hidden: true,
     no: "11",
     audience: "Pemilik booth",
     title: "Buat template di aplikasi",
@@ -772,4 +776,5 @@ export const guides: Guide[] = [
   },
 ];
 
-export const guideBySlug = (slug: string) => guides.find((g) => g.slug === slug);
+export const visibleGuides = guides.filter((g) => !g.hidden);
+export const guideBySlug = (slug: string) => visibleGuides.find((g) => g.slug === slug);

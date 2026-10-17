@@ -16,6 +16,9 @@ _Tidak ada._
 
 ## Selesai
 
+- **2026-10-17** · Claude Opus 5.5 · Template: format **5×7 & 6×8** (media DNP) di editor & filter; tombol **Paket**
+  di kartu template (unduh .zip untuk booth offline, `/…/template/[id]/paket`). Panduan "Buat template di aplikasi"
+  **disembunyikan** (`hidden`, editor di aplikasi sudah dihapus; video tidak dibuat ulang).
 - **2026-10-17** · Claude Opus 5.5 · **Filter ukuran frame** di daftar template admin & pemilik (Strip 2×6 / 4R tegak /
   4R mendatar; `format=` di URL, dipertahankan saat cari). Katalog 24 template cetak bawaan dibuat di service.
 - **2026-10-17** · Claude Opus 5.5 · **Admin Template bawaan: kategori di halaman sendiri** — tab Template | Kategori

@@ -7,6 +7,10 @@ export const FORMATS: Record<TemplateFormat, { label: string; hint: string; rati
   strip_2x6: { label: "Strip 2×6", hint: "Dua strip kembar per lembar 4×6", ratio: 1 / 3, minShort: 600, size: "600 × 1800 px", px: [600, 1800] },
   "4r_portrait": { label: "4R tegak", hint: "Satu lembar 4×6 tegak", ratio: 2 / 3, minShort: 1200, size: "1200 × 1800 px", px: [1200, 1800] },
   "4r_landscape": { label: "4R mendatar", hint: "Satu lembar 4×6 mendatar", ratio: 3 / 2, minShort: 1200, size: "1800 × 1200 px", px: [1800, 1200] },
+  "5x7_portrait": { label: "5×7 tegak", hint: "Kertas 5×7 printer DNP", ratio: 5 / 7, minShort: 1500, size: "1500 × 2100 px", px: [1500, 2100] },
+  "5x7_landscape": { label: "5×7 mendatar", hint: "Kertas 5×7 printer DNP, mendatar", ratio: 7 / 5, minShort: 1500, size: "2100 × 1500 px", px: [2100, 1500] },
+  "6x8_portrait": { label: "6×8 tegak", hint: "Kertas 6×8 printer DNP", ratio: 3 / 4, minShort: 1800, size: "1800 × 2400 px", px: [1800, 2400] },
+  "6x8_landscape": { label: "6×8 mendatar", hint: "Kertas 6×8 printer DNP, mendatar", ratio: 4 / 3, minShort: 1800, size: "2400 × 1800 px", px: [2400, 1800] },
 };
 
 export const FORMAT_KEYS = Object.keys(FORMATS) as TemplateFormat[];

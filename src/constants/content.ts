@@ -243,7 +243,7 @@ export const faq = {
   /** Tautan lanjutan di bawah jawaban tertentu (kunci = pertanyaan). */
   links: {
     "Bisa pakai kamera mirrorless/DSLR?": { label: "Lihat panduan setelan kamera", href: "/panduan/kamera" },
-    "Bisa pakai bingkai sendiri?": { label: "Lihat panduan buat template", href: "/panduan/desain-template" },
+    "Bisa pakai bingkai sendiri?": { label: "Lihat panduan template bingkai", href: "/panduan/template-bingkai" },
   } as Record<string, { label: string; href: string }>,
 };
 

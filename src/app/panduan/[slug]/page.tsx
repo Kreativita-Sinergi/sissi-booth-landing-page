@@ -15,7 +15,7 @@ import { Container } from "@/components/shared/Container";
 import { StickerBox } from "@/components/shared/StickerBox";
 import { YouTube } from "@/components/shared/YouTube";
 import { site } from "@/constants/content";
-import { guideBySlug, guideGroups, guides, guideUi } from "@/constants/guides";
+import { guideBySlug, guideGroups, visibleGuides as guides, guideUi } from "@/constants/guides";
 import { guideJsonLd, JsonLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };

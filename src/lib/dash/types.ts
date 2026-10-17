@@ -190,7 +190,7 @@ export type AdminAccount = { id: string; name: string; email: string; created_at
 
 // --- Template bingkai (docs/api.md §8) ---
 
-export type TemplateFormat = "strip_2x6" | "4r_portrait" | "4r_landscape";
+export type TemplateFormat = "strip_2x6" | "4r_portrait" | "4r_landscape" | "5x7_portrait" | "5x7_landscape" | "6x8_portrait" | "6x8_landscape";
 export type SlotShape = "rect" | "rounded" | "circle" | "heart" | "star" | "frame" | "custom";
 
 export type SlotLayer = "below" | "above";

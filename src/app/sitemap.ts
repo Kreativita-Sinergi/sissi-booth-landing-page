@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { guides } from "@/constants/guides";
+import { visibleGuides as guides } from "@/constants/guides";
 import { contentUpdated, siteUrl } from "@/lib/seo";
 
 /** /sitemap.xml — halaman publik saja (dashboard & galeri tidak dicantumkan). */
