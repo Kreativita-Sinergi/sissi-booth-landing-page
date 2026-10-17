@@ -87,10 +87,7 @@ export function Dialog({ open, onClose, title, children, wide }: { open: boolean
             <X className="size-4" strokeWidth={2} />
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-5 sm:px-6">
-          {children}
-          <div aria-hidden className="h-5 sm:h-6" />
-        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-5 pb-5 sm:px-6 sm:pb-6">{children}</div>
       </div>
     </div>,
     document.body,
@@ -98,8 +95,13 @@ export function Dialog({ open, onClose, title, children, wide }: { open: boolean
 }
 
 /** Baris tombol di bawah isi dialog (ikut bergulir bersama isi; judul & X tetap di atas). */
+/** Tombol bawah dialog: menempel di dasar area gulir — dialog panjang tidak perlu digulir habis untuk Simpan/Batal. */
 export function DialogFooter({ children }: { children: React.ReactNode }) {
-  return <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end">{children}</div>;
+  return (
+    <div className="sticky -bottom-5 z-10 -mx-5 mt-1 flex flex-col-reverse gap-2 border-t border-edge bg-surface px-5 py-3 sm:-bottom-6 sm:-mx-6 sm:flex-row sm:justify-end sm:px-6">
+      {children}
+    </div>
+  );
 }
 
 type Action = (prev: ActionState, form: FormData) => Promise<ActionState>;
