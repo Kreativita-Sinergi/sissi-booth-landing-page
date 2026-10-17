@@ -39,7 +39,7 @@ export function YouTube({
     };
   }, [playing]);
   return (
-    <div className={cn("relative aspect-video overflow-hidden bg-ink", className)}>
+    <div className={cn("relative aspect-video overflow-hidden bg-charcoal", className)}>
       {playing ? (
         <iframe
           ref={frame}
@@ -53,7 +53,7 @@ export function YouTube({
       ) : (
         <button type="button" onClick={() => setPlaying(true)} aria-label={`${playLabel}: ${title}`} className="group absolute inset-0 size-full">
           <Image src={poster} alt="" fill sizes="(min-width: 1024px) 760px, 100vw" className="object-cover" />
-          <span className="absolute bottom-4 right-4 flex size-16 items-center justify-center rounded-full border-4 border-ink bg-booth-yellow shadow-hard-sm transition-transform group-hover:scale-110 group-focus-visible:scale-110 md:size-20">
+          <span className="absolute bottom-4 right-4 flex size-16 items-center justify-center rounded-full border border-edge bg-brand-soft shadow-soft transition-transform group-hover:scale-110 group-focus-visible:scale-110 md:size-20">
             <Play aria-hidden className="ml-1 size-7 fill-ink md:size-9" strokeWidth={3} />
           </span>
         </button>

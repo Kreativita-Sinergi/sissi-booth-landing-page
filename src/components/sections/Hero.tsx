@@ -5,24 +5,21 @@ import { Button } from "../shared/Button";
 import { Chip } from "../shared/Chip";
 import { Container } from "../shared/Container";
 import { KioskMockup, LaptopMockup } from "../shared/Devices";
-import { BurstSticker, Highlight, PillSticker, StarSticker } from "../shared/Stickers";
+import { Highlight } from "../shared/Stickers";
 
-/** Pembuka: laptop & kiosk menampilkan dua tema berbeda + dua hasil cetak dari katalog template. */
+/** Pembuka: laptop & kiosk menampilkan dua tema berbeda + satu hasil cetak dari katalog template. */
 export function Hero() {
   const print = showcaseTemplates.find((t) => t.name === hero.printName) ?? showcaseTemplates[0];
   return (
-    <section className="relative overflow-hidden bg-paper">
-      <div aria-hidden className="absolute -top-32 right-[-120px] size-[480px] rounded-full border-4 border-ink/10" />
+    <section className="relative overflow-hidden bg-gradient-to-b from-brand-soft/70 via-white to-white">
       <Container className="relative grid items-center gap-14 py-14 md:py-20 lg:grid-cols-[1fr_1.1fr]">
-        <div className="flex flex-col items-start gap-7">
-          <Chip accent="yellow">{hero.kicker}</Chip>
-          <h1 className="font-display text-[clamp(44px,6.4vw,84px)] leading-[0.95]">
-            {hero.title}
-            <br />
-            <Highlight className="mt-3">{hero.highlight}</Highlight>
+        <div className="flex flex-col items-start gap-6">
+          <Chip accent="orange">{hero.kicker}</Chip>
+          <h1 className="text-[clamp(40px,5.6vw,68px)] font-extrabold leading-[1.05] tracking-tight">
+            {hero.title} <Highlight>{hero.highlight}</Highlight>
           </h1>
-          <p className="max-w-[560px] text-lg font-bold leading-relaxed md:text-[21px]">{hero.body}</p>
-          <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
+          <p className="max-w-[560px] text-lg leading-relaxed text-subtle md:text-xl">{hero.body}</p>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Button href={hero.primary.href} size="lg" arrow>
               {hero.primary.label}
             </Button>
@@ -30,18 +27,17 @@ export function Hero() {
               {hero.secondary.label}
             </Button>
           </div>
-          <ul className="flex flex-wrap gap-3">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-subtle">
             {hero.badges.map((b) => (
-              <li key={b.label}>
-                <Chip dot={b.dot} className="normal-case">
-                  {b.label}
-                </Chip>
+              <li key={b.label} className="flex items-center gap-2">
+                <span aria-hidden className="size-1.5 rounded-full bg-brand" />
+                {b.label}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[660px] pb-12">
+        <div className="relative mx-auto w-full max-w-[660px] pb-10">
           <LaptopMockup src={`/showcase/tema/${hero.laptopTheme}.webp`} alt="Tema Kawaii Pink di layar tunggu Sissi Booth" preload className="w-[86%]" />
           <KioskMockup src={`/showcase/tema/${hero.kioskTheme}-p.webp`} alt="Tema Navy & Emas di kiosk tegak" className="absolute bottom-0 right-0 w-[27%]" />
           <Image
@@ -50,15 +46,13 @@ export function Hero() {
             width={520}
             height={1560}
             sizes="90px"
-            className="absolute -left-2 top-[42%] hidden w-[13%] -rotate-[8deg] rounded-sm border-[3px] border-ink shadow-hard sm:block"
+            className="absolute -left-3 top-[40%] hidden w-[13%] -rotate-6 rounded-sm shadow-lift sm:block"
           />
-          <BurstSticker accent="pink" rotate={12} className="absolute -top-8 right-[10%] size-28 md:size-36">
+          <span className="absolute -top-3 right-[6%] rounded-full border border-edge bg-white px-4 py-2 text-sm font-semibold shadow-lift">
+            <span aria-hidden className="mr-2 inline-block size-2 rounded-full bg-booth-green align-middle" />
             {hero.sticker}
-          </BurstSticker>
-          <StarSticker accent="yellow" className="absolute -left-4 top-[8%] size-14 md:size-16" />
-          <PillSticker rotate={-5} className="absolute bottom-1 left-[22%]">
-            {hero.pill}
-          </PillSticker>
+          </span>
+          <span className="absolute bottom-0 left-[20%] rounded-full border border-edge bg-white px-4 py-2 text-sm font-semibold shadow-lift">{hero.pill}</span>
         </div>
       </Container>
     </section>

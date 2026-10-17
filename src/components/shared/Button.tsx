@@ -3,20 +3,17 @@ import { cn } from "./cn";
 
 type Variant = "primary" | "secondary" | "success" | "soft";
 const variants: Record<Variant, string> = {
-  primary: "bg-booth-blue text-white",
-  secondary: "bg-white text-ink",
-  success: "bg-booth-green text-ink",
-  soft: "bg-booth-yellow text-ink",
+  primary: "bg-brand text-white shadow-soft hover:bg-brand-hover",
+  secondary: "border border-edge-strong bg-white text-fg shadow-soft hover:bg-canvas",
+  success: "bg-[#25D366] text-white shadow-soft hover:brightness-95",
+  soft: "bg-brand-soft text-brand-ink hover:bg-brand/15",
 };
 const sizes = {
-  md: "h-14 px-6 text-base rounded-2xl border-[3px] shadow-hard-sm",
-  lg: "h-16 md:h-[72px] px-8 text-lg md:text-xl rounded-[18px] border-4 shadow-hard",
+  md: "h-11 px-5 text-sm rounded-xl",
+  lg: "h-12 md:h-14 px-6 md:px-7 text-base rounded-xl",
 };
 
-/**
- * Tautan berbentuk tombol stiker: naik sedikit saat disorot, "turun" menutup
- * bayangan saat ditekan.
- */
+/** Tautan berbentuk tombol. */
 export function Button({
   href,
   variant = "primary",
@@ -39,16 +36,15 @@ export function Button({
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={cn(
-        "inline-flex items-center justify-center gap-2 whitespace-nowrap border-ink font-label uppercase transition-all duration-100",
-        "hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-none",
-        "focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-booth-blue",
+        "inline-flex items-center justify-center gap-2 whitespace-nowrap font-semibold transition-colors",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
         variants[variant],
         sizes[size],
         className,
       )}
     >
       {children}
-      {arrow && <ArrowRight aria-hidden className="size-5 shrink-0" strokeWidth={3} />}
+      {arrow && <ArrowRight aria-hidden className="size-4 shrink-0" strokeWidth={2.5} />}
     </a>
   );
 }

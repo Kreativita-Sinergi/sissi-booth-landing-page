@@ -1,5 +1,4 @@
 import type { Accent } from "@/constants/content";
-import { accentBg } from "./accent";
 import { cn } from "./cn";
 
 const fills: Record<Accent, string> = {
@@ -59,10 +58,8 @@ export function BurstSticker(props: Omit<React.ComponentProps<typeof StarSticker
   return <StarSticker points={14} inner={0.78} {...props} />;
 }
 
-/** Pil miring seperti stiker tempel. */
+/** Label kecil (dulu "pil stiker" miring; kini label rapi). */
 export function PillSticker({
-  accent = "white",
-  rotate = 6,
   className,
   children,
 }: {
@@ -72,31 +69,13 @@ export function PillSticker({
   children: React.ReactNode;
 }) {
   return (
-    <span
-      className={cn(
-        "inline-block rounded-full border-4 border-ink px-5 py-2 font-label text-sm uppercase shadow-hard-sm md:text-base",
-        accentBg[accent],
-        accent === "blue" ? "text-white" : "text-ink",
-        className,
-      )}
-      style={{ transform: `rotate(${rotate}deg)` }}
-    >
+    <span className={cn("inline-block rounded-full border border-edge bg-white px-3 py-1 text-xs font-semibold text-fg shadow-soft", className)}>
       {children}
     </span>
   );
 }
 
-/** Teks judul dalam "stiker" hijau miring (mis. "makin cuan!"). */
-export function Highlight({ rotate = 2, className, children }: { rotate?: number; className?: string; children: React.ReactNode }) {
-  return (
-    <span
-      className={cn(
-        "inline-block whitespace-nowrap rounded-[22px] border-[5px] border-ink bg-booth-green px-5 pb-2 shadow-hard-lg md:px-8",
-        className,
-      )}
-      style={{ transform: `rotate(${rotate}deg)` }}
-    >
-      {children}
-    </span>
-  );
+/** Penekanan di judul: teks berwarna oranye merek. */
+export function Highlight({ className, children }: { rotate?: number; className?: string; children: React.ReactNode }) {
+  return <span className={cn("inline-block text-brand", className)}>{children}</span>;
 }

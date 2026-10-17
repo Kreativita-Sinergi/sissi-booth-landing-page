@@ -3,15 +3,12 @@ import { cn } from "./cn";
 type Shadow = "none" | "sm" | "md" | "lg";
 const shadows: Record<Shadow, string> = {
   none: "",
-  sm: "shadow-hard-sm",
-  md: "shadow-hard",
-  lg: "shadow-hard-lg",
+  sm: "shadow-soft",
+  md: "shadow-soft",
+  lg: "shadow-lift",
 };
 
-/**
- * Kotak bergaya stiker: garis hitam tebal + bayangan keras.
- * Warna latar lewat `fill` (bukan className) agar tidak bentrok dengan `bg-white` bawaan.
- */
+/** Kartu: sudut membulat, garis tipis, bayangan lembut. (Nama lama dipertahankan agar pemanggil tidak berubah.) */
 export function StickerBox({
   as: Tag = "div",
   shadow = "md",
@@ -21,12 +18,10 @@ export function StickerBox({
 }: {
   as?: "div" | "article" | "li" | "section";
   shadow?: Shadow;
-  /** Kelas latar, mis. `bg-booth-pink`. */
+  /** Kelas latar, mis. `bg-canvas`. */
   fill?: string;
   className?: string;
   children: React.ReactNode;
 }) {
-  return (
-    <Tag className={cn("rounded-3xl border-4 border-ink", fill, shadows[shadow], className)}>{children}</Tag>
-  );
+  return <Tag className={cn("rounded-2xl border border-edge", fill, shadows[shadow], className)}>{children}</Tag>;
 }

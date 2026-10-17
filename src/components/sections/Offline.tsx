@@ -1,17 +1,24 @@
+import { CloudOff, Wifi, Zap } from "lucide-react";
 import { offline } from "@/constants/content";
+import { cn } from "../shared/cn";
 import { Section } from "../shared/Section";
-import { StickerBox } from "../shared/StickerBox";
+
+const icons = [Wifi, Zap, CloudOff];
 
 export function Offline() {
   return (
-    <Section tone="ink" kicker={offline.kicker} kickerAccent="green" title={offline.title}>
+    <Section tone="ink" kicker={offline.kicker} title={offline.title}>
       <ul className="grid gap-6 md:grid-cols-3">
-        {offline.items.map((o) => (
-          <StickerBox as="li" key={o.title} shadow="none" fill={o.highlight ? "bg-booth-yellow" : "bg-white"} className="flex flex-col gap-3 p-6 text-ink">
-            <h3 className={o.highlight ? "font-display text-3xl" : "font-label text-xl"}>{o.title}</h3>
-            <p className="font-bold">{o.body}</p>
-          </StickerBox>
-        ))}
+        {offline.items.map((o, i) => {
+          const Icon = icons[i % icons.length];
+          return (
+            <li key={o.title} className={cn("flex flex-col gap-3 rounded-2xl p-6", o.highlight ? "bg-brand text-white" : "bg-white/5 ring-1 ring-white/10")}>
+              <Icon aria-hidden className={cn("size-6", o.highlight ? "text-white" : "text-brand")} strokeWidth={2} />
+              <h3 className="text-lg font-bold">{o.title}</h3>
+              <p className={o.highlight ? "text-white/90" : "text-white/70"}>{o.body}</p>
+            </li>
+          );
+        })}
       </ul>
     </Section>
   );

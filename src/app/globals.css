@@ -1,7 +1,15 @@
 @import "tailwindcss";
 
-/* Token desain Sissi Booth (gaya "Sticker Bomb") — sama dengan Figma & aplikasi. */
+/* Token desain. Landing (redesain 2026-10-17, keputusan pemilik): gaya umum yang bersih — putih/abu muda, aksen oranye
+   merek Sissi (#F1702C, logo resmi), huruf Plus Jakarta Sans, kartu bergaris tipis + bayangan lembut.
+   Warna `booth-*` = warna aksen aplikasi (dipakai sebagai tint lembut); galeri /s/ tetap Sticker Bomb (galeri.css). */
 @theme {
+  --color-brand: #f1702c;
+  --color-brand-hover: #d95f1d;
+  --color-brand-soft: #fff1e8;
+  --color-brand-ink: #a8470f;
+  --color-charcoal: #292e31;
+
   --color-booth-yellow: #ffe24a;
   --color-ink: #111111;
   --color-booth-pink: #ff5fa2;
@@ -13,12 +21,16 @@
   --color-muted: #4a4a4a;
   --color-line: #e4dfcc;
 
-  --font-display: var(--font-bagel), system-ui, sans-serif;
-  --font-label: var(--font-archivo), system-ui, sans-serif;
-  --font-sans: var(--font-grotesk), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-jakarta), system-ui, sans-serif;
+  --font-label: var(--font-jakarta), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-space-mono), ui-monospace, monospace;
 
-  /* Bayangan keras tanpa blur. */
+  /* Bayangan lembut landing. */
+  --shadow-soft: 0 1px 2px 0 rgb(16 24 40 / 0.05), 0 4px 12px -2px rgb(16 24 40 / 0.06);
+  --shadow-lift: 0 12px 32px -8px rgb(16 24 40 / 0.16), 0 4px 8px -4px rgb(16 24 40 / 0.06);
+
+  /* Bayangan keras tanpa blur (sisa Sticker Bomb; tidak dipakai landing). */
   --shadow-hard-sm: 3px 3px 0 0 var(--color-ink);
   --shadow-hard: 6px 6px 0 0 var(--color-ink);
   --shadow-hard-lg: 10px 10px 0 0 var(--color-ink);
@@ -71,9 +83,14 @@ html {
 }
 
 body {
-  background: var(--color-booth-yellow);
-  color: var(--color-ink);
+  background: var(--color-surface);
+  color: var(--color-fg);
   font-family: var(--font-sans);
+}
+
+/* Galeri unduh /s/ tetap kuning saat overscroll. */
+body:has(.g) {
+  background: var(--color-booth-yellow);
 }
 
 /* Latar halaman dashboard (bukan kuning landing) — juga saat overscroll. */

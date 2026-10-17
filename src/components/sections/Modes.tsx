@@ -7,17 +7,15 @@ import { StickerBox } from "../shared/StickerBox";
 
 export function Modes() {
   return (
-    <Section tone="paper" kicker={modes.kicker} kickerAccent="yellow" title={modes.title}>
-      <div className="grid gap-8 md:grid-cols-2">
+    <Section tone="paper" kicker={modes.kicker} title={modes.title}>
+      <div className="grid gap-6 md:grid-cols-2">
         {modes.items.map((m) => (
-          <StickerBox as="article" key={m.title} shadow="lg" className="flex flex-col gap-6 p-5 md:p-6">
-            <h3 className={cn("rounded-2xl border-[3px] border-ink px-6 py-5 font-display text-4xl md:text-5xl", accentBg[m.accent], accentText[m.accent])}>
-              {m.title}
-            </h3>
-            <p className="px-2 text-lg font-bold md:text-xl">{m.subtitle}</p>
-            <ul className="flex flex-col gap-4 px-2">
+          <StickerBox as="article" key={m.title} className="flex flex-col gap-5 p-7 md:p-8">
+            <span className={cn("self-start rounded-full px-3 py-1 text-xs font-bold tracking-wider", accentBg[m.accent], accentText[m.accent])}>{m.title}</span>
+            <p className="text-xl font-bold md:text-2xl">{m.subtitle}</p>
+            <ul className="flex flex-col gap-3">
               {m.points.map((p) => (
-                <li key={p} className="flex items-center gap-4 font-bold">
+                <li key={p} className="flex items-center gap-3 text-subtle">
                   <CheckMark />
                   {p}
                 </li>

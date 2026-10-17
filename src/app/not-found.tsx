@@ -19,7 +19,7 @@ export default function NotFound() {
         <Container className="grid items-center gap-12 md:grid-cols-[1.4fr_0.6fr]">
           <div className="flex min-w-0 flex-col items-start gap-6">
             <Chip accent="white">{notFoundPage.kicker}</Chip>
-            <h1 className="font-display text-[clamp(34px,10vw,44px)] leading-none md:text-7xl">
+            <h1 className="font-bold tracking-tight text-[clamp(34px,10vw,44px)] leading-none md:text-7xl">
               {notFoundPage.title}
               <br />
               <Highlight rotate={-2} className="mt-3">{notFoundPage.highlight}</Highlight>

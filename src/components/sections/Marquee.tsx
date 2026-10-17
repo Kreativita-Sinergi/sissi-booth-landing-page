@@ -1,18 +1,17 @@
-import { Star } from "lucide-react";
 import { marquee } from "@/constants/content";
 
-/** Pita teks berjalan (berhenti bila pengguna memilih gerakan dikurangi). */
+/** Pita poin unggulan berjalan pelan (berhenti bila pengguna memilih gerakan dikurangi). */
 export function Marquee() {
   const items = [...marquee, ...marquee];
   return (
-    <div className="overflow-hidden border-y-[3px] border-ink bg-ink py-4 text-booth-yellow" aria-label={marquee.join(", ")}>
-      <div aria-hidden className="flex w-max animate-marquee gap-8">
+    <div className="overflow-hidden border-y border-edge bg-white py-4" aria-label={marquee.join(", ")}>
+      <div aria-hidden className="flex w-max animate-marquee gap-10">
         {[0, 1].map((copy) => (
-          <div key={copy} className="flex gap-8">
+          <div key={copy} className="flex gap-10">
             {items.map((t, i) => (
-              <span key={`${copy}-${i}`} className="flex items-center gap-8 font-label text-lg uppercase md:text-2xl">
+              <span key={`${copy}-${i}`} className="flex items-center gap-10 text-base font-semibold text-subtle md:text-lg">
                 {t}
-                <Star className="size-5 fill-booth-yellow" strokeWidth={0} />
+                <span className="size-1.5 rounded-full bg-brand" />
               </span>
             ))}
           </div>

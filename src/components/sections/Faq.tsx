@@ -13,17 +13,14 @@ import { Section } from "../shared/Section";
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <Section id="faq" kicker={faq.kicker} title={faq.title}>
-      <div className="mx-auto flex max-w-[960px] flex-col gap-4">
+    <Section id="faq" tone="paper" kicker={faq.kicker} title={faq.title}>
+      <div className="mx-auto flex max-w-[860px] flex-col gap-3">
         {faq.items.map(([q, a], i) => {
           const isOpen = open === i;
           return (
             <div
               key={q}
-              className={cn(
-                "rounded-3xl border-[3px] border-ink bg-white transition-[box-shadow,translate] duration-300",
-                isOpen ? "-translate-y-0.5 shadow-hard" : "shadow-hard-sm",
-              )}
+              className={cn("rounded-2xl border border-edge bg-white transition-shadow duration-300", isOpen ? "shadow-lift" : "shadow-soft")}
             >
               <h3>
                 <button
@@ -32,16 +29,16 @@ export function Faq() {
                   aria-expanded={isOpen}
                   aria-controls={`faq-a-${i}`}
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="flex w-full items-center justify-between gap-4 p-5 text-left font-label text-lg md:p-6 md:text-xl"
+                  className="flex w-full items-center justify-between gap-4 p-5 text-left text-base font-semibold md:px-6 md:text-lg"
                 >
                   {q}
                   <span
                     className={cn(
-                      "flex size-10 shrink-0 items-center justify-center rounded-full border-[3px] border-ink transition duration-300",
-                      isOpen ? "rotate-45 bg-ink text-white" : "bg-booth-yellow",
+                      "flex size-8 shrink-0 items-center justify-center rounded-full transition duration-300",
+                      isOpen ? "rotate-45 bg-brand text-white" : "bg-canvas text-subtle",
                     )}
                   >
-                    <Plus aria-hidden className="size-5" strokeWidth={3} />
+                    <Plus aria-hidden className="size-4" strokeWidth={2.5} />
                   </span>
                 </button>
               </h3>
@@ -56,12 +53,12 @@ export function Faq() {
                 )}
               >
                 <div className="overflow-hidden">
-                  <p className="px-5 pb-6 text-muted md:px-6">
+                  <p className="px-5 pb-6 leading-relaxed text-subtle md:px-6">
                     {a}
                     {faq.links[q] && (
                       <>
                         {" "}
-                        <a href={faq.links[q].href} className="font-bold text-ink underline underline-offset-4">
+                        <a href={faq.links[q].href} className="font-semibold text-brand hover:underline">
                           {faq.links[q].label} →
                         </a>
                       </>

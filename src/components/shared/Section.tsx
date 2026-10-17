@@ -1,25 +1,24 @@
-import { Chip } from "./Chip";
 import { Container } from "./Container";
 import { cn } from "./cn";
 
 type Tone = "yellow" | "white" | "paper" | "ink" | "lilac" | "pink" | "blue";
 const tones: Record<Tone, string> = {
-  yellow: "bg-booth-yellow",
   white: "bg-white",
-  paper: "bg-paper",
-  lilac: "bg-booth-lilac",
-  pink: "bg-booth-pink",
-  blue: "bg-booth-blue",
-  ink: "bg-ink text-booth-yellow",
+  paper: "bg-canvas",
+  yellow: "bg-canvas",
+  lilac: "bg-canvas",
+  pink: "bg-canvas",
+  blue: "bg-canvas",
+  ink: "bg-charcoal text-white",
 };
 
-/** Bagian halaman: latar, garis atas, jarak baku, judul + kicker opsional. */
+/** Bagian halaman: latar, jarak baku, judul + kicker opsional. */
 export function Section({
   id,
-  tone = "yellow",
+  tone = "white",
   kicker,
-  kickerAccent = "white",
   title,
+  body,
   align = "center",
   className,
   children,
@@ -27,23 +26,23 @@ export function Section({
   id?: string;
   tone?: Tone;
   kicker?: string;
-  kickerAccent?: React.ComponentProps<typeof Chip>["accent"];
+  /** Tidak dipakai lagi (gaya lama); dibiarkan agar pemanggil tetap valid. */
+  kickerAccent?: string;
   title?: React.ReactNode;
+  body?: React.ReactNode;
   align?: "center" | "left";
   className?: string;
   children: React.ReactNode;
 }) {
+  const dark = tone === "ink";
   return (
-    <section id={id} className={cn("scroll-mt-20 border-t-[3px] border-ink py-16 md:py-24", tones[tone], className)}>
+    <section id={id} className={cn("scroll-mt-20 py-16 md:py-24", tones[tone], className)}>
       <Container>
         {(kicker || title) && (
-          <header className={cn("mb-10 flex flex-col gap-4 md:mb-14", align === "center" && "md:items-center md:text-center")}>
-            {kicker && (
-              <Chip accent={kickerAccent} className={cn("self-start", align === "center" && "md:self-auto")}>
-                {kicker}
-              </Chip>
-            )}
-            {title && <h2 className="font-display text-4xl leading-none md:text-6xl">{title}</h2>}
+          <header className={cn("mb-10 flex max-w-3xl flex-col gap-3 md:mb-14", align === "center" && "md:mx-auto md:items-center md:text-center")}>
+            {kicker && <p className={cn("text-sm font-semibold uppercase tracking-wider", dark ? "text-brand" : "text-brand")}>{kicker}</p>}
+            {title && <h2 className="text-3xl font-bold tracking-tight md:text-5xl md:leading-[1.1]">{title}</h2>}
+            {body && <p className={cn("text-base md:text-lg", dark ? "text-white/70" : "text-subtle")}>{body}</p>}
           </header>
         )}
         {children}

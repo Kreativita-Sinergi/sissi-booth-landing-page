@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { Archivo_Black, Bagel_Fat_One, Space_Grotesk, Space_Mono } from "next/font/google";
+import { Archivo_Black, Bagel_Fat_One, Plus_Jakarta_Sans, Space_Grotesk, Space_Mono } from "next/font/google";
 import { site } from "@/constants/content";
 import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
+// Bagel/Archivo/Grotesk/Mono: galeri /s/ (gaya Sticker Bomb) & gambar OG.
 const bagel = Bagel_Fat_One({ variable: "--font-bagel", weight: "400", subsets: ["latin"] });
 const archivo = Archivo_Black({ variable: "--font-archivo", weight: "400", subsets: ["latin"] });
 const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"] });
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" data-scroll-behavior="smooth" className={`${bagel.variable} ${archivo.variable} ${grotesk.variable} ${spaceMono.variable}`}>
+    <html lang="id" data-scroll-behavior="smooth" className={`${jakarta.variable} ${bagel.variable} ${archivo.variable} ${grotesk.variable} ${spaceMono.variable}`}>
       <body className="overflow-x-clip antialiased">{children}</body>
     </html>
   );

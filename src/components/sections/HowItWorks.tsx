@@ -5,13 +5,15 @@ import { Section } from "../shared/Section";
 
 export function HowItWorks() {
   return (
-    <Section id="cara-kerja" tone="paper" kicker={steps.kicker} kickerAccent="yellow" title={steps.title}>
-      <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+    <Section id="cara-kerja" kicker={steps.kicker} title={steps.title}>
+      <ol className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {steps.items.map((s, i) => (
-          <li key={s.label} className="relative flex flex-col gap-4">
-            <NumberMark n={i + 1} className="absolute -left-3 -top-5 z-10" />
+          <li key={s.label} className="flex flex-col gap-4">
             <ScreenShot src={s.image} alt={`Langkah ${i + 1}: ${s.label}`} />
-            <p className="text-center font-label text-lg">{s.label}</p>
+            <p className="flex items-center gap-3 font-semibold">
+              <NumberMark n={i + 1} />
+              {s.label}
+            </p>
           </li>
         ))}
       </ol>

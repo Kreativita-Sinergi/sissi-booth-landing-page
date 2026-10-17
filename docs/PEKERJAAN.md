@@ -16,6 +16,10 @@ _Tidak ada._
 
 ## Selesai
 
+- **2026-10-17** · Claude Opus 5.5 · **Landing tidak lagi Sticker Bomb** (keputusan pemilik): gaya umum — latar putih/abu,
+  aksen oranye merek (`brand`), logo Sissi resmi + "Booth", huruf Plus Jakarta Sans, kartu garis tipis + bayangan lembut,
+  bayangan contoh template tipis. Komponen bersama (`Button`, `Chip`, `StickerBox`, `Section`, `Marks`, `Devices`, `Logo`)
+  dan semua section + panduan + 404 diubah; galeri `/s/` tetap.
 - **2026-10-17** · Claude Opus 5.5 · **Redesain landing page (lebih general)**: fokus fleksibilitas tampilan — hero baru
   ("Satu booth, seribu gaya"), **galeri 41 tema** (filter 12 kategori) & **24 template cetak** (diisi foto contoh CC0,
   filter ukuran) dari render aplikasi asli (`public/showcase/`, `scripts/showcase.py`), **Tiga cara tampil beda**
@@ -250,8 +254,7 @@ _Tidak ada._
 
 ## Backlog
 - Landing: Figma "Sissi Booth Landing Page" belum mengikuti redesain 2026-10-17; foto contoh di template showcase = CC0
-  (StockSnap via Openverse) — ganti dengan foto tamu asli (dengan izin) bila ada. Keputusan pemilik: tetap gaya Sticker Bomb
-  atau ganti identitas visual total?
+  (StockSnap via Openverse) — ganti dengan foto tamu asli (dengan izin) bila ada. Gaya landing diputuskan: umum (2026-10-17).
 - Peringatan hidrasi React (atribut SSR ≠ klien) di halaman editor template admin (`/admin/template/[id]`, mode dev,
   sudah ada sebelum 2026-10-16) — cari komponen penyebabnya.
 

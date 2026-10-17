@@ -4,7 +4,10 @@
 > sama dengan semua proyek pemilik: `../../pos/sissi-app/docs/aturan-lengkap.md`. Jangan mengubah `../../pos/`.
 
 Landing page pemasaran **Sissi Booth** (aplikasi photobooth, `../fotobox-app`). Desain: Figma "Loka Kasir" ›
-page **Sissi Booth Landing Page** (gaya Sticker Bomb; Figma = referensi). Bahasa kerja & teks: **Bahasa Indonesia**.
+page **Sissi Booth Landing Page** (Figma = referensi lama). **Sejak 2026-10-17 landing bergaya umum** (keputusan
+pemilik): putih/abu muda, aksen oranye merek Sissi `brand` (#F1702C), huruf Plus Jakarta Sans, kartu garis tipis +
+bayangan lembut (`shadow-soft`/`shadow-lift`) — **jangan** kembali ke gaya Sticker Bomb (garis tebal, bayangan keras) di
+landing. Galeri tamu `/s/` tetap Sticker Bomb. Bahasa kerja & teks: **Bahasa Indonesia**.
 
 ## 0. Aturan paling penting
 
