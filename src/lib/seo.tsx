@@ -8,7 +8,7 @@ import { type Guide, guideUi } from "@/constants/guides";
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://booth.sissi.id").replace(/\/+$/, "");
 
 /** Tanggal terakhir isi diperbarui (sitemap). Ubah saat teks/panduan berubah. */
-export const contentUpdated = "2026-10-09";
+export const contentUpdated = "2026-10-17";
 
 const abs = (path: string) => `${siteUrl}${path}`;
 

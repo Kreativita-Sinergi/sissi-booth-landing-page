@@ -7,7 +7,7 @@ import { StickerBox } from "../shared/StickerBox";
 
 export function Modes() {
   return (
-    <Section tone="white" kicker={modes.kicker} kickerAccent="yellow" title={modes.title}>
+    <Section tone="paper" kicker={modes.kicker} kickerAccent="yellow" title={modes.title}>
       <div className="grid gap-8 md:grid-cols-2">
         {modes.items.map((m) => (
           <StickerBox as="article" key={m.title} shadow="lg" className="flex flex-col gap-6 p-5 md:p-6">

@@ -34,14 +34,17 @@ Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · TypeScript · lucide-re
 - `src/components/shared/` — komponen bersama: `Button`, `Chip`, `StickerBox`, `Section`, `Container`,
   `Stickers` (Star/Burst/Pill/Highlight), `Marks`, `Devices` (mockup laptop/kiosk/layar), `Logo`, `PhotoStrip`,
   `accent.ts` (peta warna aksen), `cn.ts`.
-- `src/components/layout/` — `Navbar`, `Footer`. Client component hanya `Navbar`, `sections/Faq` (akordeon) & `shared/YouTube` (sampul → iframe saat diklik).
+- `src/components/layout/` — `Navbar`, `Footer`. Client component hanya `Navbar`, `sections/Faq` (akordeon), `sections/ThemeGallery` & `sections/TemplateGallery` (filter galeri) & `shared/YouTube` (sampul → iframe saat diklik).
 - `src/components/sections/` — satu berkas per section; section baru = berkas baru + data di `content.ts` +
   pasang di `page.tsx`.
 - `src/app/panduan/` — **Panduan pengguna**: daftar (`page.tsx`) + detail `[slug]` (langkah bergambar, video YouTube
   yang cocok, tanya jawab, panduan terkait). Data & teks di **`src/constants/guides.ts`** (pengecualian dari
   `content.ts` karena panjang); komponen di `src/components/guide/`; gambar di `public/panduan/<slug>/` (tangkapan layar
   asli dari `../fotobox-app/build/guide`, `sampul.jpg` = thumbnail YouTube). Tautan nav diawali `/`.
-- `public/screens/` — tangkapan layar aplikasi dari Figma.
+- `public/screens/` — tangkapan layar aplikasi dari Figma (lama).
+- `public/showcase/` — galeri landing (redesain 2026-10-17): `tema/` & `template/` = render aplikasi booth asli, `booth/` = layar
+  tamu, `app/` = dashboard & editor web. Data galeri `src/constants/showcase.ts` **dibuat otomatis** oleh
+  `scripts/showcase.py` (baca docstring-nya: render dulu di fotobox-app, lalu jalankan dengan `ADMIN_TOKEN`).
 - `src/app/icon.tsx`, `apple-icon.tsx`, `opengraph-image.tsx` — favicon, ikon iOS, pratinjau tautan (1200×630),
   dirender saat build lewat `next/og` (`"use cache"` → statis). Bahan bersama di `src/lib/` (`og.ts`, `BrandMark.tsx`);
   warna di `src/lib/brand.ts` **harus sama** dengan `@theme` globals.css. Font OFL di `src/assets/fonts/`.

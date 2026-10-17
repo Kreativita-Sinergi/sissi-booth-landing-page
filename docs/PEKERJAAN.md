@@ -16,6 +16,13 @@ _Tidak ada._
 
 ## Selesai
 
+- **2026-10-17** · Claude Opus 5.5 · **Redesain landing page (lebih general)**: fokus fleksibilitas tampilan — hero baru
+  ("Satu booth, seribu gaya"), **galeri 41 tema** (filter 12 kategori) & **24 template cetak** (diisi foto contoh CC0,
+  filter ukuran) dari render aplikasi asli (`public/showcase/`, `scripts/showcase.py`), **Tiga cara tampil beda**
+  (katalog · bikin sendiri · request custom), **Editor web**, cara kerja 6 langkah (layar terbaru), **Jualan** (paket,
+  tunai PIN, tiket, diskon, QRIS), **Perangkat** (kamera, printer, kertas), **Dashboard**; perbandingan, cocok untuk, FAQ &
+  kontak diperbarui; ProblemSolution & AdminPanel dihapus. Gaya merek Sticker Bomb tetap (latar `paper` netral untuk
+  galeri). Perbaikan `StarSticker`: kelas `relative` tidak lagi mengalahkan `absolute` (stiker hero/kontak di tempatnya).
 - **2026-10-17** · Claude Opus 5.5 · Template: format **5×7 & 6×8** (media DNP) di editor & filter; tombol **Paket**
   di kartu template (unduh .zip untuk booth offline, `/…/template/[id]/paket`). Panduan "Buat template di aplikasi"
   **disembunyikan** (`hidden`, editor di aplikasi sudah dihapus; video tidak dibuat ulang).
@@ -242,6 +249,9 @@ _Tidak ada._
 2. Deploy ke **Vercel** dengan domain **booth.sissi.id** (diputuskan pemilik 2026-10-08; pemilik yang mengonlinekan).
 
 ## Backlog
+- Landing: Figma "Sissi Booth Landing Page" belum mengikuti redesain 2026-10-17; foto contoh di template showcase = CC0
+  (StockSnap via Openverse) — ganti dengan foto tamu asli (dengan izin) bila ada. Keputusan pemilik: tetap gaya Sticker Bomb
+  atau ganti identitas visual total?
 - Peringatan hidrasi React (atribut SSR ≠ klien) di halaman editor template admin (`/admin/template/[id]`, mode dev,
   sudah ada sebelum 2026-10-16) — cari komponen penyebabnya.
 

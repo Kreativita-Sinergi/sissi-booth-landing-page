@@ -2,10 +2,11 @@ import { Chip } from "./Chip";
 import { Container } from "./Container";
 import { cn } from "./cn";
 
-type Tone = "yellow" | "white" | "ink" | "lilac" | "pink" | "blue";
+type Tone = "yellow" | "white" | "paper" | "ink" | "lilac" | "pink" | "blue";
 const tones: Record<Tone, string> = {
   yellow: "bg-booth-yellow",
   white: "bg-white",
+  paper: "bg-paper",
   lilac: "bg-booth-lilac",
   pink: "bg-booth-pink",
   blue: "bg-booth-blue",

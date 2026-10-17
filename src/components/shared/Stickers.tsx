@@ -39,7 +39,8 @@ export function StarSticker({
 }) {
   const shape = starPoints(points, inner);
   return (
-    <div aria-hidden={!children} className={cn("relative", className)} style={{ transform: `rotate(${rotate}deg)` }}>
+    // `relative` hanya bila pemanggil tidak menempatkannya absolut (kelas `relative` mengalahkan `absolute`).
+    <div aria-hidden={!children} className={cn(/\b(absolute|fixed)\b/.test(className ?? "") ? null : "relative", className)} style={{ transform: `rotate(${rotate}deg)` }}>
       <svg viewBox="0 0 100 100" className="size-full overflow-visible">
         <polygon points={shape} fill="#111" transform="translate(4 4)" />
         <polygon points={shape} fill={fills[accent]} stroke="#111" strokeWidth={4} strokeLinejoin="round" />
