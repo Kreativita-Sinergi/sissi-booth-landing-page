@@ -14,6 +14,8 @@ Terakhir diperbarui: **2026-10-16** · oleh: Claude Opus 5.5
 
 _Tidak ada._
 
+- **2026-10-17** · Claude Opus 5.5 · **Foto contoh baru (AI Gemini)** menggantikan foto Pexels: galeri tema (42, render ulang
+  landscape+portrait), galeri template (24), mockup hero, `public/og/tema.png`; `CREDITS.txt` & `scripts/showcase.py` diperbarui.
 - **2026-10-17** · Claude Opus 5.5 · **Harga perkenalan tampil** (keputusan pemilik): per booth, belum PPN — Harian Rp39rb,
   Mingguan Rp99rb, Bulanan Basic/Pro/Bisnis Rp79rb/149rb/299rb, Tahunan (bayar 10 bulan) Rp790rb/1,49jt/2,99jt. Tombol
   "Pilih paket" → WhatsApp dengan pesan paket terisi; label "Harga perkenalan"; FAQ & JSON-LD `AggregateOffer`. Aturan
@@ -284,8 +286,8 @@ _Tidak ada._
 - **Pasang lagi section Cara kerja, Fitur ("Bukan cuma jepret"), dan Jualan ("Cara bayar sesuai booth-mu")** di landing
   setelah tampilan aplikasi final: perbarui tangkapan layar `public/showcase/booth/` lalu tambahkan lagi ke `src/app/page.tsx`
   (komponen & isi masih ada; disembunyikan 2026-10-17 atas keputusan pemilik). Nav "Fitur" ikut dinonaktifkan selama itu.
-- Landing: Figma "Sissi Booth Landing Page" belum mengikuti redesain 2026-10-17. Foto contoh template = sesi Pexels; bisa
-  diganti foto tamu/booth asli (dengan izin) bila ada. Gaya landing diputuskan: umum (2026-10-17).
+- Landing: Figma "Sissi Booth Landing Page" belum mengikuti redesain 2026-10-17. Foto contoh template/tema = 4 pose
+  buatan AI (Gemini, 2026-10-17); bisa diganti foto tamu/booth asli (dengan izin) bila ada. Gaya landing diputuskan: umum (2026-10-17).
 
 - [ ] Bila admin aplikasi punya rekap pembayaran, tambahkan "rekap ada di admin" ke balasan chat QRIS.
 

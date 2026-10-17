@@ -1,5 +1,5 @@
-Foto contoh di dalam slot template (landing page) — satu sesi studio dari Pexels.
-Lisensi Pexels: bebas dipakai (termasuk komersial), atribusi tidak wajib — https://www.pexels.com/license/
-Fotografer: Sound On — https://www.pexels.com/@sound-on/
-Foto: 3760695, 3760694, 3760693, 3760699, 3760696, 3760687 (https://www.pexels.com/photo/<id>/)
+Foto contoh di dalam slot template & strip tema (landing page) — 4 pose satu pasangan FIKTIF di latar peach polos,
+dibuat dengan AI (Google Gemini) oleh pemilik Sissi Booth, 2026-10-17. Bukan foto orang nyata; tidak perlu atribusi.
+Urutan pose: 1 senyum, 2 peace, 3 rangkul, 4 saling tatap. File asli: ../sample foto gemini/ (lokal, di luar repo);
+salinan kerja: fotobox-service/data/sample-photos/contoh-1..4.jpg.
 Latar/gambar bingkai template: lihat fotobox-service/scripts/template_photos.json (CC0).
