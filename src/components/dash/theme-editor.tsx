@@ -1131,11 +1131,15 @@ export function ThemeEditor({
                 </Section>
                 <Section title="Layar booth lainnya">
                   <p className="text-xs text-subtle">
-                    Layar tunggu disusun bebas di kanvas. Layar lain (pilih bingkai, hitung mundur, hasil, dll.) susunannya tetap, tapi memakai warna & bentuk di bawah. Contohnya:
+                    Layar tunggu disusun bebas di kanvas. Layar lain (pilih bingkai, hitung mundur, hasil, dll.) susunannya tetap, tapi memakai warna & bentuk di bawah, dan <b className="text-fg">gambar latar Layar tunggu ikut dipakai</b> (dengan lapisan tipis warna latar). Contohnya:
                   </p>
-                  <StylePreview colors={draft.colors} style={draft.style} />
+                  <StylePreview
+                    colors={draft.colors}
+                    style={draft.style}
+                    image={layout.background.image ? assets[layout.background.image] : undefined}
+                  />
                   <div className="grid grid-cols-2 gap-3">
-                    <ColorInput label="Latar layar" value={draft.colors.background} onChange={(background) => setColors({ background })} />
+                    <ColorInput label={layout.background.image ? "Latar layar (lapisan di atas gambar)" : "Latar layar"} value={draft.colors.background} onChange={(background) => setColors({ background })} />
                     <ColorInput label="Kotak pilihan" value={draft.colors.surface} onChange={(surface) => setColors({ surface })} />
                     <ColorInput label="Sorotan (terpilih)" value={draft.colors.primary} onChange={(primary) => setColors({ primary })} />
                     <ColorInput label="Tulisan" value={draft.colors.ink} onChange={(ink2) => setColors({ ink: ink2 })} />
@@ -1797,7 +1801,8 @@ function ElementPanel({
 }
 
 /** Contoh layar booth lain (mis. Pilih bingkai) memakai warna & bentuk tema — supaya perubahan di tab Gaya terlihat. */
-function StylePreview({ colors, style }: { colors: ThemeColors; style: ThemeStyle }) {
+/** Contoh layar lain. [image] = gambar latar Layar tunggu (dipakai juga di layar lain, dengan lapisan 35 % warna latar). */
+function StylePreview({ colors, style, image }: { colors: ThemeColors; style: ThemeStyle; image?: string }) {
   const box = (fill: string): React.CSSProperties => ({
     background: fill,
     borderRadius: style.radius * 0.5,
@@ -1805,7 +1810,16 @@ function StylePreview({ colors, style }: { colors: ThemeColors; style: ThemeStyl
     boxShadow: style.shadow ? `${style.shadow.x * 0.5}px ${style.shadow.y * 0.5}px ${style.shadow.blur * 0.5}px ${style.shadow.color}` : undefined,
   });
   return (
-    <div aria-hidden className={cn(boothFonts, "flex flex-col gap-2 rounded-lg p-3 ring-1 ring-inset ring-edge")} style={{ background: colors.background, color: colors.ink }}>
+    <div
+      aria-hidden
+      className={cn(boothFonts, "flex flex-col gap-2 rounded-lg bg-cover bg-center p-3 ring-1 ring-inset ring-edge")}
+      style={{
+        backgroundColor: colors.background,
+        // Sama dengan aplikasi: gambar latar + lapisan 35 % warna latar agar kotak & tulisan terbaca.
+        backgroundImage: image ? `linear-gradient(${colors.background}59, ${colors.background}59), url("${image}")` : undefined,
+        color: colors.ink,
+      }}
+    >
       <span className="text-[10px]" style={{ fontFamily: fontFamily(style.font_body) }}>
         Langkah 2 dari 4
       </span>
