@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { MessageCircle } from "lucide-react";
+import { RotateKeyButton } from "@/components/dash/admin-forms";
 import { Badge, Card, Empty, ErrorBox, LinkButton, Loading, PageHeader, Table } from "@/components/dash/ui";
+import { rotateOwnerKey } from "@/lib/dash/owner-actions";
 import { requestTime } from "@/lib/dash/period";
 import { api, ApiError, qs } from "@/lib/dash/api";
 import { date, dateTime, METHOD_LABEL, PLAN_LABEL, TIER_LABEL, rupiah, waLink } from "@/lib/dash/format";
@@ -57,6 +59,14 @@ async function Content() {
               <p className="mt-3 text-sm text-subtle">
                 {date(l.starts_at)} – {date(l.ends_at)} · kunci …{l.key_hint.slice(-4)} · booth {l.active_devices}/{l.max_devices}
               </p>
+              {l.status === "active" && (
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-edge pt-4">
+                  <p className="max-w-xs text-xs text-subtle">
+                    Pindah laptop? Lepas booth lama (menu Booth, atau Admin › Lisensi di aplikasi), lalu buat kunci baru untuk laptop baru.
+                  </p>
+                  <RotateKeyButton license={l} action={rotateOwnerKey} />
+                </div>
+              )}
             </Card>
           );
         })}

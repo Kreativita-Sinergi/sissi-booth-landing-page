@@ -96,3 +96,14 @@ export async function deleteGallery(_: ActionState, f: FormData): Promise<Action
   refresh();
   return { ok: true };
 }
+
+/** Pemilik membuat kunci lisensi baru (pasang booth di laptop baru); kunci tampil sekali. */
+export async function rotateOwnerKey(_: ActionState, f: FormData): Promise<ActionState> {
+  try {
+    const { data } = await api<{ license_key: string }>("owner", `/owner/licenses/${str(f, "id")}/rotate-key`, send("POST"));
+    refresh();
+    return { ok: true, message: "Kunci baru dibuat.", data: { key: data.license_key } };
+  } catch (e) {
+    return failed(e);
+  }
+}

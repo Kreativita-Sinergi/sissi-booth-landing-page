@@ -168,7 +168,16 @@ export function NewLicenseButton({ owner }: { owner: OwnerProfile }) {
   );
 }
 
-export function RotateKeyButton({ license, owner }: { license: License; owner?: OwnerProfile }) {
+export function RotateKeyButton({
+  license,
+  owner,
+  action = rotateKey,
+}: {
+  license: License;
+  owner?: OwnerProfile;
+  /** Server action pembuat kunci (bawaan: admin; dashboard pemilik memakai `rotateOwnerKey`). */
+  action?: (s: ActionState, f: FormData) => Promise<ActionState>;
+}) {
   const [result, setResult] = useState<ActionState | null>(null);
   const [open, setOpen] = useState(false);
   const close = () => {
@@ -184,7 +193,7 @@ export function RotateKeyButton({ license, owner }: { license: License; owner?: 
         {result ? (
           <KeyResult s={result} owner={owner} onClose={close} />
         ) : (
-          <ActionForm action={rotateKey} onDone={setResult}>
+          <ActionForm action={action} onDone={setResult}>
             {() => (
               <>
                 <input type="hidden" name="id" value={license.id} />
