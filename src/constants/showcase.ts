@@ -60,12 +60,6 @@ export const showcaseCategories: ShowcaseCategory[] = [
 
 export const showcaseThemes: ShowcaseTheme[] = [
   {
-    "slug": "default",
-    "name": "Default",
-    "category": "umum",
-    "description": "Sticker Bomb kuning khas Sissi Booth — ceria & berani."
-  },
-  {
     "slug": "general",
     "name": "General",
     "category": "umum",
@@ -88,6 +82,12 @@ export const showcaseThemes: ShowcaseTheme[] = [
     "name": "Pastel Pop",
     "category": "umum",
     "description": "Pastel lembut + konfeti — ramah untuk acara apa pun."
+  },
+  {
+    "slug": "default",
+    "name": "Simple",
+    "category": "umum",
+    "description": "Bersih & netral, satu warna aksen yang bisa diganti per booth."
   },
   {
     "slug": "garden-blush",

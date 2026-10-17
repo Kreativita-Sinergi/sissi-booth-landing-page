@@ -284,8 +284,8 @@ _Tidak ada._
 - **Pasang lagi section Cara kerja, Fitur ("Bukan cuma jepret"), dan Jualan ("Cara bayar sesuai booth-mu")** di landing
   setelah tampilan aplikasi final: perbarui tangkapan layar `public/showcase/booth/` lalu tambahkan lagi ke `src/app/page.tsx`
   (komponen & isi masih ada; disembunyikan 2026-10-17 atas keputusan pemilik). Nav "Fitur" ikut dinonaktifkan selama itu.
-- Landing: Figma "Sissi Booth Landing Page" belum mengikuti redesain 2026-10-17; foto contoh di template showcase = CC0
-  (StockSnap via Openverse) — ganti dengan foto tamu asli (dengan izin) bila ada. Gaya landing diputuskan: umum (2026-10-17).
+- Landing: Figma "Sissi Booth Landing Page" belum mengikuti redesain 2026-10-17. Foto contoh template = sesi Pexels; bisa
+  diganti foto tamu/booth asli (dengan izin) bila ada. Gaya landing diputuskan: umum (2026-10-17).
 
 - [ ] Bila admin aplikasi punya rekap pembayaran, tambahkan "rekap ada di admin" ke balasan chat QRIS.
 

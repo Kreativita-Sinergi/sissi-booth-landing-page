@@ -5,7 +5,9 @@ Sumber gambar = render aplikasi booth (bukan mockup):
   - tema   : ../fotobox-app/build/shots/srv_<slug>_<landscape|portrait>.png
              (E2E_PIXEL_RATIO=1 … flutter test tool/render_server_themes_test.dart)
   - template: ../fotobox-app/build/shots/tpl_srv_<id>.png
-             (E2E_PHOTOS=<folder foto contoh CC0> … flutter test tool/render_templates_test.dart)
+             (E2E_PHOTOS=<folder foto contoh> … flutter test tool/render_templates_test.dart)
+             Foto contoh = satu sesi studio Pexels (pasangan, latar oranye) — sumber & lisensi di
+             public/showcase/template/CREDITS.txt; unduh ulang dari ID di sana bila perlu render lagi.
 Data (nama, kategori, format) dari API admin server lokal.
 
 Pakai: ADMIN_TOKEN=… python3 scripts/showcase.py [--api http://127.0.0.1:8090]
