@@ -87,6 +87,33 @@ function AppearanceForm({ appearance, themes, categories, onDone }: { appearance
           <input type="hidden" name="template_filter" value={filter} />
           {/* "" = aksen bawaan; hanya untuk tema Default. */}
           <input type="hidden" name="accent" value={accent === DEFAULT_ACCENT ? "" : accent} />
+          {isDefault && (
+            <section className="flex flex-col gap-2">
+              <h3 className="text-sm font-semibold">Warna aksen</h3>
+              <p className="text-xs text-subtle">Tema {chosen?.name ?? "Default"} memakai satu warna aksen untuk tombol & sorotan. Pilih yang sesuai brand atau acaramu.</p>
+              <div className="flex flex-wrap items-end gap-3">
+                <div className="flex flex-wrap gap-1.5">
+                  {ACCENTS.map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      aria-label={`Aksen ${c}`}
+                      aria-pressed={accent === c}
+                      onClick={() => setAccent(c)}
+                      className={cn("flex size-8 items-center justify-center rounded-full ring-offset-2", accent === c && "ring-2 ring-primary")}
+                      style={{ background: c }}
+                    >
+                      {accent === c && <Check className="size-4 text-white" strokeWidth={3} />}
+                    </button>
+                  ))}
+                </div>
+                <div className="w-40">
+                  <ColorInput label="Warna lain" value={accent} onChange={(v) => /^#[0-9a-fA-F]{6}$/.test(v) && setAccent(v.toUpperCase())} />
+                </div>
+              </div>
+              {s.fields?.accent && <span className="text-xs text-danger">{s.fields.accent}</span>}
+            </section>
+          )}
           <section className="flex flex-col gap-2">
             <h3 className="text-sm font-semibold">Tema</h3>
             {appearance.theme_locked && (
@@ -126,33 +153,6 @@ function AppearanceForm({ appearance, themes, categories, onDone }: { appearance
             </div>
             {s.fields?.theme_id && <span className="text-xs text-danger">{s.fields.theme_id}</span>}
           </section>
-          {isDefault && (
-            <section className="flex flex-col gap-2">
-              <h3 className="text-sm font-semibold">Warna aksen</h3>
-              <p className="text-xs text-subtle">Tema {chosen?.name ?? "Default"} memakai satu warna aksen untuk tombol & sorotan. Pilih yang sesuai brand atau acaramu.</p>
-              <div className="flex flex-wrap items-end gap-3">
-                <div className="flex flex-wrap gap-1.5">
-                  {ACCENTS.map((c) => (
-                    <button
-                      key={c}
-                      type="button"
-                      aria-label={`Aksen ${c}`}
-                      aria-pressed={accent === c}
-                      onClick={() => setAccent(c)}
-                      className={cn("flex size-8 items-center justify-center rounded-full ring-offset-2", accent === c && "ring-2 ring-primary")}
-                      style={{ background: c }}
-                    >
-                      {accent === c && <Check className="size-4 text-white" strokeWidth={3} />}
-                    </button>
-                  ))}
-                </div>
-                <div className="w-40">
-                  <ColorInput label="Warna lain" value={accent} onChange={(v) => /^#[0-9a-fA-F]{6}$/.test(v) && setAccent(v.toUpperCase())} />
-                </div>
-              </div>
-              {s.fields?.accent && <span className="text-xs text-danger">{s.fields.accent}</span>}
-            </section>
-          )}
           <section className="flex flex-col gap-2">
             <h3 className="text-sm font-semibold">Frame yang tampil ke tamu</h3>
             <div className="grid gap-1.5 sm:grid-cols-3">
