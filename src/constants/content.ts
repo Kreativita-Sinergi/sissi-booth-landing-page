@@ -228,6 +228,7 @@ export const devices = {
     { icon: "laptop", screen: "kawaii-pink", category: "Komputer", title: "Laptop / PC", models: "Windows 10/11 · macOS", connect: "Layar mendatar atau kiosk tegak", result: "Disarankan RAM 8 GB & port USB" },
   ] satisfies { icon: DeviceIcon; print?: string; screen?: string; category: string; title: string; models: string; connect: string; result: string }[],
   note: "Dukungan bisa berbeda per model & driver. Uji perangkatmu sebelum acara; tim Sissi siap bantu cek. Merek adalah milik pemiliknya masing-masing.",
+  credits: { label: "Kredit foto perangkat", href: "/showcase/devices/CREDITS.txt" },
 };
 
 export const offline = {

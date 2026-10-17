@@ -16,6 +16,10 @@ _Tidak ada._
 
 ## Selesai
 
+- **2026-10-17** · Claude Opus 5.5 · Landing Perangkat ala ourbooth: **foto produk asli tanpa latar** (Wikimedia Commons:
+  DNP DS-RX1HS, SELPHY CP1300/1500, Sony α7C, Elgato Cam Link, Logitech C920, MacBook Pro dengan layar diganti tema Sissi)
+  — latar dihapus pakai macOS Vision, kartu mendatar berpanel warna + lengkungan, kredit di `public/showcase/devices/CREDITS.txt`
+  (CC BY/BY-SA wajib atribusi; ilustrasi SVG buatan sendiri dihapus).
 - **2026-10-17** · Claude Opus 5.5 · Landing: **ilustrasi perangkat** digambar sendiri (`shared/DeviceArt.tsx`; cetakan & layar =
   gambar asli template/tema) menggantikan ikon; **favicon & ikon iOS = favicon resmi Sissi** (`app/icon.svg`,
   `apple-icon.tsx`), pratinjau tautan (OG) gaya baru + Plus Jakarta Sans statis (`src/assets/fonts`, OFL). **Audit "AI slop"**:
