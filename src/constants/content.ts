@@ -75,12 +75,11 @@ export const steps = {
 export const themes = {
   kicker: "TEMA BOOTH",
   title: "Ganti suasana booth sekali klik",
-  body: "Tema mengubah seluruh tampilan booth — layar tunggu, huruf, warna tombol, sampai susunan — dan bisa beda di tiap booth. Pilih kategori untuk melihat contohnya.",
-  /** Maks. tema per kategori yang ditampilkan. */
-  perCategory: 9,
-  more: "Masih banyak lagi — katalog tema terus bertambah, dan kamu juga bisa request atau bikin sendiri.",
+  body: "Tema mengubah seluruh tampilan booth — layar tunggu, huruf, warna tombol, sampai susunan — dan bisa beda di tiap booth.",
+  /** Tema yang ditampilkan (maks. 9, satu per kategori agar beragam). */
+  picks: ["kawaii-pink", "garden-blush", "balon-ceria", "toga-navy", "korporat-gelap", "neon-party", "vaporwave", "ketupat-hijau", "kembang-api"],
+  more: "Masih banyak lagi — 40+ tema di 12 kategori, terus bertambah. Bisa juga request atau bikin sendiri.",
   moreCta: { label: "Request tema custom", href: "#kontak" },
-  note: "Tampilan asli aplikasi Sissi Booth (bukan mockup). Tiap tema punya versi layar mendatar & tegak.",
 };
 
 /** Galeri template cetak. */
@@ -88,6 +87,9 @@ export const templates = {
   kicker: "TEMPLATE CETAK",
   title: "Bingkai cetak siap pakai",
   body: "Template bingkai untuk strip 2×6 & kartu 4R, lengkap dengan bentuk foto, hiasan, dan tulisan. Muncul otomatis di booth; pemilik tinggal pilih yang tampil.",
+  /** Template yang ditampilkan (nama di showcase.ts). */
+  picks: ["Konfeti Ceria", "Mawar Blush", "Mawar Putih", "Balon Warna", "Balon Langit", "Lempar Toga", "Lampu Natal", "Awan Pink", "Langit Pink", "Bokeh Warna"],
+  more: "Masih banyak lagi untuk wedding, ulang tahun, wisuda, corporate, lebaran, pesta, dan lainnya.",
   paper: "Ukuran kertas: strip 2×6, 4R (4×6), serta 5×7 & 6×8 untuk printer DNP — tegak maupun mendatar.",
 };
 
@@ -205,85 +207,27 @@ export const selling = {
   ],
 };
 
-/** Rekomendasi perangkat — HANYA yang sudah didukung kode aplikasi (lihat fotobox-app: core/camera, core/printing). */
-export type DeviceStatus = "tested" | "supported";
+/** Rekomendasi perangkat — HANYA yang didukung kode aplikasi (fotobox-app: core/camera, core/printing). */
+export type DeviceIcon = "printer" | "selphy" | "camera" | "hdmi" | "webcam" | "laptop";
 export const devices = {
-  kicker: "REKOMENDASI PERANGKAT",
-  title: "Kamera & printer yang cocok",
-  body: "Pakai yang sudah kamu punya, atau mulai dari rekomendasi ini. Semua terhubung ke laptop/PC Windows atau macOS yang menjalankan Sissi Booth.",
-  status: { tested: "Teruji", supported: "Didukung" } satisfies Record<DeviceStatus, string>,
-  groups: [
-    {
-      title: "Kamera",
-      items: [
-        {
-          name: "Sony mirrorless (α7C, α7 III/IV, α6400, ZV-E10, …)",
-          how: "Kabel USB — live view + jepret foto resolusi penuh",
-          note: "Pilihan utama. Sony α7C sudah diuji langsung.",
-          status: "tested",
-        },
-        {
-          name: "Canon EOS (R50, R10, R6, M50, 90D, 200D, …)",
-          how: "Kabel USB — live view + jepret resolusi penuh",
-          note: "Atau lewat HDMI capture card.",
-          status: "supported",
-        },
-        {
-          name: "Nikon (Z5, Z6, Z50, Zfc, D750, D7500, …)",
-          how: "Kabel USB — live view + jepret resolusi penuh",
-          note: "Atau lewat HDMI capture card.",
-          status: "supported",
-        },
-        {
-          name: "Kamera apa pun + HDMI capture card",
-          how: "Keluaran HDMI bersih (mis. Fujifilm, Panasonic)",
-          note: "Foto diambil dari video (maks. 4K).",
-          status: "supported",
-        },
-        {
-          name: "Webcam USB (mis. Logitech C920 / Brio)",
-          how: "Colok & pakai — paling murah untuk mulai",
-          note: "Cocok untuk booth kecil & kiosk.",
-          status: "supported",
-        },
-      ],
-    },
-    {
-      title: "Printer foto",
-      items: [
-        {
-          name: "DNP DS-RX1HS / DS620",
-          how: "Dye-sub, standar photobooth komersial",
-          note: "Strip 2×6 (potong otomatis), 4R, 5×7, 6×8.",
-          status: "supported",
-        },
-        {
-          name: "Canon SELPHY CP1300 / CP1500",
-          how: "Dye-sub ringkas, mudah dibawa",
-          note: "Kartu 4R; strip dicetak 2 per lembar lalu dipotong.",
-          status: "supported",
-        },
-        {
-          name: "HiTi, Mitsubishi, Kodak photo printer",
-          how: "Dye-sub komersial lain",
-          note: "Selama terpasang sebagai printer di Windows/macOS.",
-          status: "supported",
-        },
-      ],
-    },
-    {
-      title: "Laptop / PC",
-      items: [
-        {
-          name: "Laptop/PC Windows 10/11 atau MacBook",
-          how: "Layar mendatar, atau monitor/kiosk tegak",
-          note: "Disarankan RAM 8 GB, port USB untuk kamera & printer.",
-          status: "supported",
-        },
-      ],
-    },
-  ] satisfies { title: string; items: { name: string; how: string; note: string; status: DeviceStatus }[] }[],
-  note: "\"Didukung\" = sudah ada di aplikasi; uji dulu perangkatmu sebelum acara — tim Sissi siap bantu cek lewat WhatsApp.",
+  kicker: "PERANGKAT",
+  title: "Sambungkan kamera & printer kamu",
+  body: "Sissi Booth jalan di laptop/PC Windows atau macOS, tersambung ke kamera dan printer foto yang biasa dipakai photobooth.",
+  brandsLabel: { printer: "Printer", camera: "Kamera" },
+  brands: {
+    printer: ["DNP", "Canon SELPHY", "HiTi", "Mitsubishi", "Kodak"],
+    camera: ["Sony", "Canon", "Nikon", "Webcam USB", "HDMI capture"],
+  },
+  rowLabels: { connect: "Sambung", result: "Hasil" },
+  items: [
+    { icon: "printer", category: "Printer", title: "Printer foto profesional", models: "DNP DS-RX1HS · DS620 · HiTi · Mitsubishi · Kodak", connect: "USB, driver printer bawaan pabrik", result: "Strip 2×6, 4R, 5×7, 6×8" },
+    { icon: "selphy", category: "Printer", title: "Canon SELPHY", models: "CP1300 · CP1500", connect: "USB, driver printer Canon", result: "Kartu 4R · strip dicetak 2 per lembar" },
+    { icon: "camera", category: "Kamera", title: "Sony · Canon · Nikon", models: "Mirrorless & DSLR (α7C, α6400, EOS R50, Z50, …)", connect: "Kabel USB, live view langsung", result: "Foto resolusi penuh dari kamera" },
+    { icon: "hdmi", category: "Kamera", title: "HDMI capture card", models: "Kamera apa pun dengan HDMI bersih (Fujifilm, Panasonic, …)", connect: "Capture card USB", result: "Foto dari video, hingga 4K" },
+    { icon: "webcam", category: "Kamera", title: "Webcam USB", models: "Logitech C920 · Brio · dan webcam USB lain", connect: "Colok & pakai", result: "Paling hemat untuk mulai" },
+    { icon: "laptop", category: "Komputer", title: "Laptop / PC", models: "Windows 10/11 · macOS", connect: "Layar mendatar atau kiosk tegak", result: "Disarankan RAM 8 GB & port USB" },
+  ] satisfies { icon: DeviceIcon; category: string; title: string; models: string; connect: string; result: string }[],
+  note: "Dukungan bisa berbeda per model & driver — sebaiknya uji perangkatmu sebelum acara, tim Sissi siap bantu cek. Merek adalah milik pemiliknya masing-masing.",
 };
 
 export const offline = {

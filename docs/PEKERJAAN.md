@@ -16,6 +16,9 @@ _Tidak ada._
 
 ## Selesai
 
+- **2026-10-17** · Claude Opus 5.5 · Landing: galeri tema = 9 tema pilihan (`themes.picks`, satu per kategori, tanpa filter)
+  + "Masih banyak lagi"; template = 10 pilihan (`templates.picks`); section Perangkat ala ourbooth (baris merek + 6 kartu:
+  printer profesional, SELPHY, Sony/Canon/Nikon USB, HDMI capture, webcam, laptop — Sambung/Hasil, tanpa label status).
 - **2026-10-17** · Claude Opus 5.5 · Landing (masukan pemilik): logo seukuran sissi.id (`h-6` + "Booth" kecil); footer ala
   sissi.id (deskripsi, kolom Produk/Bantuan/Kontak, hak cipta, kembali ke atas; logo terang resmi `sissi-logo-light.svg`);
   galeri tema **per kategori** (maks. 9, "Masih banyak lagi" + request custom); galeri template **semua ukuran tanpa

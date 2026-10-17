@@ -4,13 +4,14 @@ import { showcaseCategories, showcaseTemplates } from "@/constants/showcase";
 import { cn } from "../shared/cn";
 import { Section } from "../shared/Section";
 
-/** Galeri semua template cetak (diisi foto contoh), semua ukuran sekaligus. */
+/** Galeri template cetak pilihan (diisi foto contoh), strip & 4R bercampur. */
 export function TemplateGallery() {
   const name = (slug: string) => showcaseCategories.find((c) => c.slug === slug)?.name ?? slug;
+  const shown = templates.picks.map((n) => showcaseTemplates.find((t) => t.name === n)).filter((t) => t !== undefined);
   return (
     <Section id="template" tone="paper" kicker={templates.kicker} title={templates.title} body={templates.body}>
       <ul className="flex flex-wrap items-end justify-center gap-x-8 gap-y-10">
-        {showcaseTemplates.map((t) => {
+        {shown.map((t) => {
           const strip = t.format.startsWith("Strip");
           return (
             <li key={t.id} className={cn("flex flex-col items-center gap-3", strip ? "w-[100px] md:w-[116px]" : "w-[200px] md:w-[232px]")}>
@@ -33,7 +34,10 @@ export function TemplateGallery() {
           );
         })}
       </ul>
-      <p className="mt-12 text-center text-sm text-subtle">{templates.paper}</p>
+      <div className="mt-12 flex flex-col items-center gap-2 text-center">
+        <p className="max-w-xl font-medium">{templates.more}</p>
+        <p className="text-sm text-subtle">{templates.paper}</p>
+      </div>
     </Section>
   );
 }
