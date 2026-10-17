@@ -7,14 +7,11 @@ import { Contact } from "@/components/sections/Contact";
 import { Dashboard } from "@/components/sections/Dashboard";
 import { Editors } from "@/components/sections/Editors";
 import { Faq } from "@/components/sections/Faq";
-import { Features } from "@/components/sections/Features";
 import { Hardware } from "@/components/sections/Hardware";
 import { Hero } from "@/components/sections/Hero";
-import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Modes } from "@/components/sections/Modes";
 import { Offline } from "@/components/sections/Offline";
 import { Plans } from "@/components/sections/Plans";
-import { Selling } from "@/components/sections/Selling";
 import { TemplateGallery } from "@/components/sections/TemplateGallery";
 import { ThemeGallery } from "@/components/sections/ThemeGallery";
 import { Ways } from "@/components/sections/Ways";
@@ -22,7 +19,10 @@ import { homeJsonLd, JsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-/** Landing page Sissi Booth (redesain 2026-10-17): fleksibilitas tampilan dulu, lalu cara kerja, jualan, perangkat. */
+/**
+ * Landing page Sissi Booth (redesain 2026-10-17). Bagian Cara kerja (HowItWorks), Fitur (Features), dan Jualan (Selling)
+ * disembunyikan dulu (keputusan pemilik): dipasang lagi setelah tampilan aplikasi final & tangkapan layarnya diperbarui.
+ */
 export default function Home() {
   return (
     <>
@@ -34,9 +34,6 @@ export default function Home() {
         <TemplateGallery />
         <Ways />
         <Editors />
-        <HowItWorks />
-        <Features />
-        <Selling />
         <Modes />
         <Hardware />
         <Offline />

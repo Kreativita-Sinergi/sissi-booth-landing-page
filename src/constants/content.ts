@@ -26,7 +26,6 @@ export const og = {
 export const nav = [
   { label: "Tema", href: "/#tema" },
   { label: "Template", href: "/#template" },
-  { label: "Fitur", href: "/#fitur" },
   { label: "Perangkat", href: "/#perangkat" },
   { label: "Paket", href: "/#paket" },
   { label: "Panduan", href: "/panduan" },
@@ -380,8 +379,7 @@ export const footer = {
       links: [
         { label: "Tema booth", href: "/#tema" },
         { label: "Template cetak", href: "/#template" },
-        { label: "Fitur", href: "/#fitur" },
-        { label: "Perangkat", href: "/#perangkat" },
+              { label: "Perangkat", href: "/#perangkat" },
         { label: "Paket", href: "/#paket" },
       ],
     },
