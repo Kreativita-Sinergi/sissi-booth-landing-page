@@ -18,6 +18,33 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
   );
 }
 
+/** Tab antarhalaman satu bagian (mis. Template | Kategori) — tiap tab = URL sendiri. */
+export function PageTabs({ tabs, active }: { tabs: { href: string; label: string; count?: number }[]; active: string }) {
+  return (
+    <nav aria-label="Bagian halaman" className="-mt-2 mb-6 flex gap-1 overflow-x-auto border-b border-edge">
+      {tabs.map((t) => {
+        const on = t.href === active;
+        return (
+          <Link
+            key={t.href}
+            href={t.href}
+            aria-current={on ? "page" : undefined}
+            className={cn(
+              "-mb-px inline-flex h-10 items-center gap-2 whitespace-nowrap border-b-2 px-3 text-sm font-medium transition-colors",
+              on ? "border-primary text-primary" : "border-transparent text-subtle hover:text-fg",
+            )}
+          >
+            {t.label}
+            {t.count !== undefined && (
+              <span className={cn("rounded-full px-1.5 text-[11px] tabular-nums", on ? "bg-primary-soft" : "bg-canvas")}>{t.count}</span>
+            )}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
 export function Card({
   title,
   action,

@@ -16,6 +16,9 @@ _Tidak ada._
 
 ## Selesai
 
+- **2026-10-17** · Claude Opus 5.5 · **Admin Template bawaan: kategori di halaman sendiri** — tab Template | Kategori
+  (`PageTabs` di `ui.tsx`, `template-tabs.tsx`, halaman `/admin/template/kategori`); dulu tabel kategori menempel di
+  bawah daftar template berhalaman. Jumlah template per kategori = tautan ke daftar yang sudah tersaring.
 - **2026-10-16** · Claude Opus 5.5 · **Sorot lapisan di kanvas** (seperti Photoshop): kursor di baris panel Lapisan →
   elemennya bergaris biru + label nama di kanvas editor tema (juga saat kursor di atas elemen kanvas; elemen tersembunyi
   ditandai "· tersembunyi"); di editor template, foto/gambar di baris itu bergaris tegas.
