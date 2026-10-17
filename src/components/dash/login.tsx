@@ -13,12 +13,15 @@ export function LoginForm({
   subtitle,
   expired,
   next,
+  help,
 }: {
   action: (s: ActionState, f: FormData) => Promise<ActionState>;
   title: string;
   subtitle: string;
   expired?: boolean;
   next?: string;
+  /** Bantuan di bawah formulir (mis. lupa kata sandi). */
+  help?: React.ReactNode;
 }) {
   const [state, run, pending] = useActionState(action, {} as ActionState);
   return (
@@ -59,6 +62,7 @@ export function LoginForm({
             Masuk
           </button>
         </form>
+        {help && <p className="mt-4 text-center text-sm text-subtle">{help}</p>}
       </div>
     </main>
   );
