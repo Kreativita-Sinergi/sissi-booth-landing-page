@@ -3,7 +3,7 @@ import { MessageCircle } from "lucide-react";
 import { Badge, Card, Empty, ErrorBox, LinkButton, Loading, PageHeader, Table } from "@/components/dash/ui";
 import { requestTime } from "@/lib/dash/period";
 import { api, ApiError, qs } from "@/lib/dash/api";
-import { date, dateTime, METHOD_LABEL, PLAN_LABEL, rupiah, waLink } from "@/lib/dash/format";
+import { date, dateTime, METHOD_LABEL, PLAN_LABEL, TIER_LABEL, rupiah, waLink } from "@/lib/dash/format";
 import type { License, Payment } from "@/lib/dash/types";
 
 // Kontak tim Sissi (sama dengan landing page).
@@ -49,7 +49,7 @@ async function Content() {
             <Card key={l.id}>
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-xs font-medium text-subtle">Paket {PLAN_LABEL[l.plan]}</p>
+                  <p className="text-xs font-medium text-subtle">Paket {TIER_LABEL[l.tier] ?? "Pro"} · {PLAN_LABEL[l.plan]}</p>
                   <p className="font-semibold text-2xl">{l.status === "active" ? (left > 0 ? `${left} hari lagi` : "Berakhir hari ini") : date(l.ends_at)}</p>
                 </div>
                 <Badge status={l.status === "active" && left <= 7 ? "expiring" : l.status} />

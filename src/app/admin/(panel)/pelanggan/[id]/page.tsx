@@ -16,7 +16,7 @@ import { Badge, Card, Empty, ErrorBox, LinkButton, Loading, PageHeader, Stat, Ta
 import { deactivateDevice, voidPayment } from "@/lib/dash/admin-actions";
 import { requestTime } from "@/lib/dash/period";
 import { api, ApiError, qs } from "@/lib/dash/api";
-import { ago, date, dateTime, METHOD_LABEL, number, PLAN_LABEL, rupiah, waLink } from "@/lib/dash/format";
+import { ago, date, dateTime, METHOD_LABEL, number, PLAN_LABEL, TIER_LABEL, rupiah, waLink } from "@/lib/dash/format";
 import type { Booth, Customer, License, OwnerProfile, Payment } from "@/lib/dash/types";
 
 async function Content({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ baru?: string }> }) {
@@ -79,7 +79,7 @@ async function Content({ params, searchParams }: { params: Promise<{ id: string 
             {licenses.map((l) => (
               <tr key={l.id}>
                 <td className="font-mono font-semibold">…{l.key_hint.slice(-4)}</td>
-                <td>{PLAN_LABEL[l.plan]}</td>
+                <td>{PLAN_LABEL[l.plan]} · {TIER_LABEL[l.tier] ?? "Pro"}</td>
                 <td><Badge status={l.status} /></td>
                 <td className="whitespace-nowrap">{date(l.starts_at)} – {date(l.ends_at)}</td>
                 <td>{l.active_devices}/{l.max_devices}</td>

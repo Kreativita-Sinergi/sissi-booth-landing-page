@@ -16,6 +16,9 @@ _Tidak ada._
 
 ## Selesai
 
+- **2026-10-17** · Claude Opus 5.5 · **Paket Basic/Pro/Bisnis**: landing Paket jadi tabel perbandingan (ala ourbooth/fotoo,
+  referensi `fotoo.id/pricelist.pdf`), harga tetap "Tanya harga"; admin pilih **tingkat paket** saat buat/ubah lisensi,
+  tampil di daftar lisensi, detail pelanggan, & Langganan pemilik. Isi tabel = usulan, belum final.
 - **2026-10-17** · Claude Opus 5.5 · Dashboard Booth › Ubah tampilan: **warna aksen** tema Default (9 pilihan + warna
   bebas, pratinjau langsung) — `theme-forms.tsx`.
 - **2026-10-17** · Claude Opus 5.5 · Landing Perangkat ala ourbooth: **foto produk asli tanpa latar** (Wikimedia Commons:

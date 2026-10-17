@@ -51,7 +51,7 @@ export async function resetOwnerPassword(_: ActionState, f: FormData): Promise<A
 export async function createLicense(_: ActionState, f: FormData): Promise<ActionState> {
   try {
     const { data } = await api<{ license_key: string; license: { ends_at: string } }>("admin", "/admin/licenses", send("POST", {
-      owner_id: str(f, "owner_id"), plan: str(f, "plan"), periods: int(f, "periods", 1), max_devices: int(f, "max_devices", 1),
+      owner_id: str(f, "owner_id"), plan: str(f, "plan"), tier: str(f, "tier") || "pro", periods: int(f, "periods", 1), max_devices: int(f, "max_devices", 1),
     }));
     refresh();
     return { ok: true, message: "Lisensi dibuat.", data: { key: data.license_key, ends_at: data.license.ends_at } };
@@ -74,6 +74,7 @@ export async function updateLicense(_: ActionState, f: FormData): Promise<Action
   const body: Record<string, unknown> = {};
   if (str(f, "status")) body.status = str(f, "status");
   if (str(f, "max_devices")) body.max_devices = int(f, "max_devices", 1);
+  if (str(f, "tier")) body.tier = str(f, "tier");
   try {
     await api("admin", `/admin/licenses/${str(f, "id")}`, send("PATCH", body));
   } catch (e) {

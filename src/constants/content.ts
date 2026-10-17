@@ -294,16 +294,56 @@ export const comparison = {
   note: "Booth manual = operator + laptop + aplikasi kamera biasa.",
 };
 
+/** Jenis paket (persiapan, keputusan pemilik 2026-10-17; isi & harga belum final — harga tetap "Tanya harga"). */
+export type PlanCell = boolean | string;
 export const plans = {
-  kicker: "PAKET LANGGANAN",
-  title: "Bayar sesuai ramainya booth",
-  subtitle: "Harian buat sekali acara. Bulanan atau tahunan buat booth yang jalan terus.",
+  kicker: "PAKET",
+  title: "Pilih paket sesuai kebutuhan booth",
+  subtitle: "Semua paket per booth, bisa bulanan atau tahunan. Ada juga paket harian untuk sekali acara.",
   cta: "Tanya harga",
-  items: [
-    { name: "HARIAN", body: "Pas untuk satu acara atau coba-coba dulu.", accent: "pink", badge: "COCOK BUAT EVENT" },
-    { name: "BULANAN", body: "Untuk booth yang rutin jalan tiap minggu.", accent: "blue", badge: null },
-    { name: "TAHUNAN", body: "Untuk bisnis photobox jangka panjang.", accent: "green", badge: "SETAHUN TENANG" },
-  ] satisfies { name: string; body: string; accent: Accent; badge: string | null }[],
+  tiers: [
+    { key: "basic", name: "Basic", body: "Untuk mulai: satu booth, tampilan simpel, jualan tunai.", badge: null },
+    { key: "pro", name: "Pro", body: "Paling lengkap untuk usaha photobox yang jalan terus.", badge: "Paling cocok" },
+    { key: "bisnis", name: "Bisnis", body: "Untuk banyak booth & brand: desain custom dan dukungan prioritas.", badge: null },
+  ],
+  /** Baris perbandingan: [basic, pro, bisnis]; string = nilai, true = ada, false = tidak. */
+  groups: [
+    {
+      title: "Tampilan",
+      rows: [
+        { label: "Tema Simple + warna aksen", cells: [true, true, true] },
+        { label: "Katalog 40+ tema booth", cells: [false, true, true] },
+        { label: "Editor tema (buat sendiri)", cells: [false, true, true] },
+        { label: "Template cetak katalog & editor", cells: ["Maks. 10 buatan sendiri", "Tanpa batas", "Tanpa batas"] },
+        { label: "Request desain tema & template custom", cells: [false, false, true] },
+        { label: "Tanpa tulisan \"sissi booth\" (white label)", cells: [false, false, "Segera"] },
+      ],
+    },
+    {
+      title: "Foto & cetak",
+      rows: [
+        { label: "Webcam & HDMI capture card", cells: [true, true, true] },
+        { label: "Kamera mirrorless/DSLR lewat USB", cells: [false, true, true] },
+        { label: "Strip 2×6, 4R, 5×7, 6×8", cells: [true, true, true] },
+        { label: "Softcopy QR & GIF boomerang", cells: [true, true, true] },
+        { label: "Galeri online", cells: ["7 hari", "30 hari", "30 hari"] },
+        { label: "Tetap jalan tanpa internet", cells: [true, true, true] },
+      ],
+    },
+    {
+      title: "Jualan & operasional",
+      rows: [
+        { label: "Mode event & tunai lewat PIN kasir", cells: [true, true, true] },
+        { label: "Paket cetak & tambah cetak", cells: [true, true, true] },
+        { label: "Kode tiket, kode diskon, banyak operator", cells: [false, true, true] },
+        { label: "QRIS otomatis", cells: [false, "Segera", "Segera"] },
+        { label: "Dashboard, laporan & rekap tunai", cells: [true, true, true] },
+        { label: "Booth per lisensi", cells: ["1", "1–2", "3+"] },
+        { label: "Dukungan", cells: ["WhatsApp", "WhatsApp", "Prioritas + bantu setup"] },
+      ],
+    },
+  ] satisfies { title: string; rows: { label: string; cells: [PlanCell, PlanCell, PlanCell] }[] }[],
+  daily: "Paket harian untuk sekali acara: fitur setara Pro dengan tema Simple. Hubungi kami untuk harga per acara.",
 };
 
 export const audience = {
@@ -338,7 +378,7 @@ export const faq = {
     ["Kalau internet putus?", "Booth tetap jalan: foto, cetak, pembayaran tunai/tiket, dan softcopy lewat Wi-Fi booth sendiri. Begitu online lagi, data terkirim ke dashboard."],
     ["Foto tamu disimpan berapa lama?", "Softcopy di galeri online bisa diunduh selama 30 hari, lalu dihapus permanen. Salinannya juga tersimpan di galeri sesi pada perangkat booth."],
     ["Bisa coba dulu sebelum langganan?", "Bisa. Hubungi tim Sissi untuk demo. Di versi demo kamu bisa foto, hias, dan cetak seperti biasa; hasilnya diberi tanda \"DEMO\"."],
-    ["Ada paket apa saja?", "Harian, bulanan, dan tahunan. Hubungi tim Sissi untuk info harga."],
+    ["Ada paket apa saja?", "Tiga tingkat: Basic, Pro, dan Bisnis, bisa bulanan atau tahunan per booth. Ada juga paket harian untuk sekali acara. Hubungi tim Sissi untuk info harga."],
   ] as const,
   /** Tautan lanjutan di bawah jawaban tertentu (kunci = pertanyaan). */
   links: {

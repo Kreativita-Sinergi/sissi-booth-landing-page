@@ -53,6 +53,9 @@ export function delta(cur: number, prev: number): number | null {
 }
 
 export const PLAN_LABEL: Record<string, string> = { daily: "Harian", monthly: "Bulanan", yearly: "Tahunan", lainnya: "Lainnya" };
+/** Tingkat paket lisensi (fitur), terpisah dari durasi — api.md §1.6 `tier`. */
+export const TIER_LABEL: Record<string, string> = { basic: "Basic", pro: "Pro", bisnis: "Bisnis" };
+export const TIER_OPTIONS = Object.entries(TIER_LABEL).map(([value, label]) => ({ value, label }));
 export const METHOD_LABEL: Record<string, string> = { transfer: "Transfer", cash: "Tunai", qris: "QRIS", other: "Lainnya", free: "Gratis", ticket: "Kode tiket" };
 export const LAYOUT_LABEL: Record<string, string> = { classic: "Strip Klasik", trio: "Strip Trio", grid: "Grid Bestie", solo: "Solo Besar" };
 

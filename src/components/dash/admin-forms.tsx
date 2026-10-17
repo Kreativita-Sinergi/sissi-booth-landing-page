@@ -15,7 +15,7 @@ import {
   updateOwner,
 } from "@/lib/dash/admin-actions";
 import type { ActionState } from "@/lib/dash/action-state";
-import { date, waLink } from "@/lib/dash/format";
+import { date, waLink, TIER_OPTIONS } from "@/lib/dash/format";
 import type { License, OwnerProfile } from "@/lib/dash/types";
 import { ActionForm, Button, CopyButton, DateField, Dialog, DialogAction, DialogFooter, Field, SelectField, SubmitButton, TextArea } from "./client";
 import { todayYmd } from "./pickers";
@@ -144,7 +144,10 @@ export function NewLicenseButton({ owner }: { owner: OwnerProfile }) {
             {(s) => (
               <>
                 <input type="hidden" name="owner_id" value={owner.id} />
-                <SelectField label="Paket" name="plan" options={PLANS} error={s.fields?.plan} />
+                <div className="grid grid-cols-2 gap-3">
+                  <SelectField label="Durasi" name="plan" options={PLANS} error={s.fields?.plan} />
+                  <SelectField label="Tingkat paket" name="tier" defaultValue="pro" options={TIER_OPTIONS} error={s.fields?.tier} />
+                </div>
                 <div className="grid grid-cols-2 gap-3">
                   <Field label="Jumlah periode" name="periods" placeholder="1" type="number" min={1} max={36} defaultValue={1} error={s.fields?.periods} />
                   <Field label="Maks. booth" name="max_devices" placeholder="1" type="number" min={1} max={100} defaultValue={1} error={s.fields?.max_devices} />
@@ -237,6 +240,7 @@ export function LicenseSettingsButton({ license }: { license: License }) {
                   { value: "suspended", label: "Ditangguhkan (booth berhenti)" },
                 ]}
               />
+              <SelectField label="Tingkat paket" name="tier" defaultValue={license.tier ?? "pro"} options={TIER_OPTIONS} error={s.fields?.tier} />
               <Field label="Maks. booth" name="max_devices" placeholder="1" type="number" min={1} max={100} defaultValue={license.max_devices} error={s.fields?.max_devices} />
               <Actions>
                 <Button type="button" onClick={close}>Batal</Button>

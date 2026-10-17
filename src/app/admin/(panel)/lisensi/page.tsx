@@ -4,7 +4,7 @@ import { FilterSelect } from "@/components/dash/client";
 import { SearchBox } from "@/components/dash/search";
 import { Badge, Card, ErrorBox, Loading, PageHeader, Pagination, Table } from "@/components/dash/ui";
 import { api, ApiError, qs } from "@/lib/dash/api";
-import { date, PLAN_LABEL } from "@/lib/dash/format";
+import { date, PLAN_LABEL, TIER_LABEL } from "@/lib/dash/format";
 import type { SP } from "@/lib/dash/period";
 import type { License } from "@/lib/dash/types";
 
@@ -42,7 +42,7 @@ async function Content({ searchParams }: { searchParams: SP }) {
                 <p className="text-xs text-subtle">{l.owner_email}</p>
               </td>
               <td className="font-mono font-semibold">…{l.key_hint.slice(-4)}</td>
-              <td>{PLAN_LABEL[l.plan]}</td>
+              <td>{PLAN_LABEL[l.plan]} · {TIER_LABEL[l.tier] ?? "Pro"}</td>
               <td><Badge status={l.status} /></td>
               <td className="whitespace-nowrap">{date(l.starts_at)}</td>
               <td className="whitespace-nowrap font-semibold">{date(l.ends_at)}</td>

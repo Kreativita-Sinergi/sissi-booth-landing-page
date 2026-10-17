@@ -80,6 +80,8 @@ export type License = {
   id: string;
   owner_id: string;
   plan: "daily" | "monthly" | "yearly";
+  /** Tingkat paket (data saja, belum membatasi fitur). */
+  tier: "basic" | "pro" | "bisnis";
   starts_at: string;
   ends_at: string;
   max_devices: number;
