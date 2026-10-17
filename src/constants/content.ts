@@ -294,13 +294,25 @@ export const comparison = {
   note: "Booth manual = operator + laptop + aplikasi kamera biasa.",
 };
 
-/** Jenis paket (persiapan, keputusan pemilik 2026-10-17; isi & harga belum final — harga tetap "Tanya harga"). */
+/** Jenis paket & harga perkenalan (keputusan pemilik 2026-10-17). Harga per booth, belum termasuk PPN. */
 export type PlanCell = boolean | string;
 export const plans = {
   kicker: "PAKET",
   title: "Pilih paket sesuai kebutuhan booth",
   subtitle: "Sewa harian atau mingguan untuk acara, atau langganan bulanan & tahunan untuk usaha photobox. Semua per booth.",
-  cta: "Tanya harga",
+  cta: "Pilih paket",
+  badge: "Harga perkenalan",
+  /** Harga (Rupiah) per booth: [basic, pro, bisnis] untuk langganan; satu harga untuk Paket Acara. Tahunan = bayar 10 bulan. */
+  prices: {
+    daily: [39000],
+    weekly: [99000],
+    monthly: [79000, 149000, 299000],
+    yearly: [790000, 1490000, 2990000],
+  } satisfies Record<string, number[]>,
+  per: { daily: "/hari", weekly: "/minggu", monthly: "/bulan", yearly: "/tahun" },
+  yearlyHint: "≈ {month}/bulan",
+  /** Pesan WhatsApp saat memilih paket; {plan} = nama paket + durasi. */
+  waText: "Halo Sissi, saya mau pesan Sissi Booth paket {plan}.",
   /** Durasi: harian & mingguan = satu "Paket Acara" (fitur setara Pro); bulanan & tahunan = Basic/Pro/Bisnis. */
   durations: [
     { key: "daily", label: "Harian", short: true },
@@ -359,8 +371,8 @@ export const plans = {
     },
   ] satisfies { title: string; rows: { label: string; cells: [PlanCell, PlanCell, PlanCell]; event?: [PlanCell, PlanCell] }[] }[],
   note: {
-    short: "Harga Paket Acara dihitung per hari/minggu per booth. Hubungi kami untuk penawaran sesuai tanggal acaramu.",
-    long: "Tahunan lebih hemat dibanding bulanan. Hubungi kami untuk harga tiap tingkat.",
+    short: "Harga perkenalan per booth, belum termasuk PPN. Sewa 4 hari sudah setara Pro sebulan, jadi kalau acaramu rutin, pilih Bulanan.",
+    long: "Tahunan = bayar 10 bulan, gratis 2 bulan. Harga perkenalan per booth, belum termasuk PPN. Pelanggan awal dapat harga ini terkunci selama 1 tahun.",
   },
 };
 
@@ -396,7 +408,7 @@ export const faq = {
     ["Kalau internet putus?", "Booth tetap jalan: foto, cetak, pembayaran tunai/tiket, dan softcopy lewat Wi-Fi booth sendiri. Begitu online lagi, data terkirim ke dashboard."],
     ["Foto tamu disimpan berapa lama?", "Softcopy di galeri online bisa diunduh selama 30 hari, lalu dihapus permanen. Salinannya juga tersimpan di galeri sesi pada perangkat booth."],
     ["Bisa coba dulu sebelum langganan?", "Bisa. Hubungi tim Sissi untuk demo. Di versi demo kamu bisa foto, hias, dan cetak seperti biasa; hasilnya diberi tanda \"DEMO\"."],
-    ["Ada paket apa saja?", "Untuk acara ada Paket Acara harian atau mingguan (fitur setara Pro; mingguan bebas pilih tema). Untuk usaha photobox ada langganan bulanan atau tahunan dengan tiga tingkat: Basic, Pro, dan Bisnis. Semua per booth, hubungi tim Sissi untuk info harga."],
+    ["Ada paket apa saja?", "Untuk acara ada Paket Acara harian atau mingguan (fitur setara Pro; mingguan bebas pilih tema). Untuk usaha photobox ada langganan bulanan atau tahunan dengan tiga tingkat: Basic, Pro, dan Bisnis. Semua per booth. Harga perkenalan mulai Rp39rb/hari, Rp99rb/minggu, atau Rp79rb/bulan (belum termasuk PPN); lengkapnya di bagian Paket."],
   ] as const,
   /** Tautan lanjutan di bawah jawaban tertentu (kunci = pertanyaan). */
   links: {
@@ -408,7 +420,7 @@ export const faq = {
 export const contact = {
   title: "Penasaran?",
   highlight: "Coba demonya!",
-  body: "Tim Sissi tunjukkan cara kerjanya langsung, bantu pilih tema & template, terima request desain custom, sekalian kasih info harga paket harian, mingguan, bulanan, dan tahunan.",
+  body: "Tim Sissi tunjukkan cara kerjanya langsung, bantu pilih tema & template, terima request desain custom, sekalian bantu pilih paket harian, mingguan, bulanan, atau tahunan.",
   email: "Email kami",
   whatsapp: "Chat WhatsApp",
 };

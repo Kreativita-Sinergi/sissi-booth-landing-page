@@ -19,8 +19,8 @@ landing. Galeri tamu `/s/` tetap Sticker Bomb. Bahasa kerja & teks: **Bahasa Ind
 4. **Perintah berat lewat `scripts/exclusive.sh`** (build, lint penuh). Server dev/preview **bukan port 8080**
    (milik sissi-service); hentikan setelah dipakai.
 5. **Semua teks landing di `src/constants/content.ts`** — komponen landing tidak berisi copy. (Dashboard
-   `/admin` & `/dashboard` dan galeri `/s/KODE` = UI aplikasi: teksnya di halaman masing-masing.) **Jangan menulis harga paket**
-   (CTA "Tanya harga" → WhatsApp) sampai pemilik menentukan.
+   `/admin` & `/dashboard` dan galeri `/s/KODE` = UI aplikasi: teksnya di halaman masing-masing.) **Harga paket hanya di
+   `plans.prices`** (harga perkenalan, keputusan pemilik 2026-10-17) — jangan mengubah/menambah harga tanpa pemilik.
 6. **Token desain di `src/app/globals.css` (`@theme`)** — jangan hex mentah di komponen (kecuali detail mockup).
 7. **Halaman statis:** `cacheComponents` aktif → jangan `new Date()`/data dinamis saat prerender.
 8. Catatan/artefak proyek **hanya lokal** — jangan dikirim ke layanan eksternal.

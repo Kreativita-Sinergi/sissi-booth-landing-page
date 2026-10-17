@@ -6,7 +6,13 @@ import { type PlanCell, plans, site } from "@/constants/content";
 import { Button } from "../shared/Button";
 import { cn } from "../shared/cn";
 
-type Duration = (typeof plans.durations)[number]["key"];
+type Duration = keyof typeof plans.prices;
+
+/** 149000 → "Rp149rb", 1490000 → "Rp1,49jt". */
+function rp(n: number) {
+  if (n >= 1_000_000) return `Rp${(n / 1_000_000).toLocaleString("id-ID", { maximumFractionDigits: 2 })}jt`;
+  return `Rp${Math.round(n / 1000)}rb`;
+}
 
 function Cell({ v }: { v: PlanCell }) {
   if (v === true) return <Check aria-label="Ada" className="mx-auto size-5 text-brand" strokeWidth={2.5} />;
@@ -19,6 +25,7 @@ export function PlanTable() {
   const [duration, setDuration] = useState<Duration>("monthly");
   const short = duration === "daily" || duration === "weekly";
   const featured = short ? 0 : 1;
+  const prices: number[] = plans.prices[duration];
   const columns = short
     ? [{ key: "event", name: plans.event.name, body: plans.event.body[duration], badge: null as string | null }]
     : plans.tiers;
@@ -27,6 +34,8 @@ export function PlanTable() {
 
   return (
     <>
+      <p className="mb-3 inline-flex rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-ink">{plans.badge}</p>
+      <br />
       <div role="tablist" aria-label="Durasi paket" className="mb-6 grid w-full grid-cols-4 gap-1 rounded-full border border-edge bg-white p-1 shadow-soft sm:inline-grid sm:w-auto">
         {plans.durations.map((d) => (
           <button
@@ -34,7 +43,7 @@ export function PlanTable() {
             type="button"
             role="tab"
             aria-selected={duration === d.key}
-            onClick={() => setDuration(d.key)}
+            onClick={() => setDuration(d.key as Duration)}
             className={cn(
               "rounded-full px-2 py-2 text-sm font-semibold transition-colors sm:px-4",
               duration === d.key ? "bg-charcoal text-white" : "text-subtle hover:text-ink",
@@ -56,7 +65,16 @@ export function PlanTable() {
                     {t.badge && <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-semibold text-white">{t.badge}</span>}
                   </div>
                   <p className="mt-1 min-h-[60px] text-sm text-subtle">{t.body}</p>
-                  <Button href={site.whatsapp} external variant={i === featured ? "primary" : "secondary"} className="mt-4 w-full">
+                  <p className="mt-4 flex items-baseline gap-1">
+                    <span className="text-2xl font-bold tracking-tight sm:text-3xl">{rp(prices[i])}</span>
+                    <span className="text-sm text-subtle">{plans.per[duration]}</span>
+                  </p>
+                  <p className="mt-1 min-h-5 text-xs text-subtle">
+                    {duration === "yearly" && plans.yearlyHint.replace("{month}", rp(Math.round(prices[i] / 12 / 1000) * 1000))}
+                  </p>
+                  <Button
+                    href={`${site.whatsapp}?text=${encodeURIComponent(plans.waText.replace("{plan}", `${t.name} ${plans.durations.find((d) => d.key === duration)?.label}`))}`}
+                    external variant={i === featured ? "primary" : "secondary"} className="mt-4 w-full">
                     {plans.cta}
                   </Button>
                 </th>

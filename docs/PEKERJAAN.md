@@ -14,8 +14,10 @@ Terakhir diperbarui: **2026-10-16** · oleh: Claude Opus 5.5
 
 _Tidak ada._
 
-## Selesai
-
+- **2026-10-17** · Claude Opus 5.5 · **Harga perkenalan tampil** (keputusan pemilik): per booth, belum PPN — Harian Rp39rb,
+  Mingguan Rp99rb, Bulanan Basic/Pro/Bisnis Rp79rb/149rb/299rb, Tahunan (bayar 10 bulan) Rp790rb/1,49jt/2,99jt. Tombol
+  "Pilih paket" → WhatsApp dengan pesan paket terisi; label "Harga perkenalan"; FAQ & JSON-LD `AggregateOffer`. Aturan
+  AGENTS §5 diperbarui (harga hanya di `plans.prices`).
 - **2026-10-17** · Claude Opus 5.5 · **Paket per durasi**: tabel Paket punya pilihan **Harian/Mingguan/Bulanan/Tahunan**
   (`sections/PlanTable.tsx`, klien). Harian/Mingguan = satu kolom **Paket Acara** (fitur Pro; harian tanpa katalog/editor
   tema, mingguan bebas pilih tema); Bulanan/Tahunan = Basic/Pro/Bisnis. Harga tetap "Tanya harga". `PLAN_LABEL.weekly`,
@@ -300,4 +302,5 @@ _Tidak ada._
 - Retensi galeri 30 hari disebut di FAQ & bagian Tanpa internet — konfirmasi (sama dengan keputusan terbuka di fotobox-service).
 - FAQ menawarkan demo (versi demo bertanda "DEMO") — pastikan alur pemberian demo ke calon klien.
 
-- Harga paket — tidak ditampilkan sampai diputuskan.
+- Harga paket = harga perkenalan 2026-10-17 (`plans.prices`). Basic dijual sebelum pembatasan fitur per tingkat ada
+  (aplikasi masih memberi fitur Pro ke semua lisensi) — perlu dikerjakan di service + app.

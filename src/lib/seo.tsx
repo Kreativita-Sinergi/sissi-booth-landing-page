@@ -2,7 +2,7 @@
  * Bahan SEO bersama: alamat situs, tanggal konten, dan data terstruktur (JSON-LD schema.org).
  * Semua statis (tanpa `new Date()`) karena halaman diprerender.
  */
-import { faq, site } from "@/constants/content";
+import { faq, plans, site } from "@/constants/content";
 import { type Guide, guideUi } from "@/constants/guides";
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://booth.sissi.id").replace(/\/+$/, "");
@@ -43,6 +43,13 @@ export function homeJsonLd() {
         url: siteUrl,
         inLanguage: "id-ID",
         publisher: { "@id": organization["@id"] },
+        offers: {
+          "@type": "AggregateOffer",
+          priceCurrency: "IDR",
+          lowPrice: Math.min(...Object.values(plans.prices).flat()),
+          highPrice: Math.max(...Object.values(plans.prices).flat()),
+          url: abs("/#paket"),
+        },
       },
       {
         "@type": "FAQPage",
