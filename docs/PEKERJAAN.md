@@ -286,8 +286,6 @@ _Tidak ada._
   (komponen & isi masih ada; disembunyikan 2026-10-17 atas keputusan pemilik). Nav "Fitur" ikut dinonaktifkan selama itu.
 - Landing: Figma "Sissi Booth Landing Page" belum mengikuti redesain 2026-10-17; foto contoh di template showcase = CC0
   (StockSnap via Openverse) — ganti dengan foto tamu asli (dengan izin) bila ada. Gaya landing diputuskan: umum (2026-10-17).
-- Peringatan hidrasi React (atribut SSR ≠ klien) di halaman editor template admin (`/admin/template/[id]`, mode dev,
-  sudah ada sebelum 2026-10-16) — cari komponen penyebabnya.
 
 - [ ] Bila admin aplikasi punya rekap pembayaran, tambahkan "rekap ada di admin" ke balasan chat QRIS.
 

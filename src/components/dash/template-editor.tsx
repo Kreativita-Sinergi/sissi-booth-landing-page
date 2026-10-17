@@ -260,6 +260,8 @@ export function TemplateEditor({
   const [areaW, setAreaW] = useState(0);
   // Tinggi area kanvas hanya dipakai di desktop, saat editor mengisi layar penuh (tingginya tetap).
   const [areaH, setAreaH] = useState(0);
+  // Tinggi jendela dibaca setelah hidrasi (render pertama harus sama dengan HTML server → pakai 640 dulu).
+  const [viewH, setViewH] = useState(0);
 
   useEffect(() => {
     const el = areaRef.current;
@@ -268,6 +270,7 @@ export function TemplateEditor({
     const ro = new ResizeObserver(([e]) => {
       setAreaW(e.contentRect.width);
       setAreaH(wide.matches ? e.contentRect.height : 0);
+      setViewH(window.innerHeight);
     });
     ro.observe(el);
     return () => ro.disconnect();
@@ -291,7 +294,7 @@ export function TemplateEditor({
   }, []);
 
   const format = frame ? formatFor(frame.width, frame.height) : null;
-  const maxH = areaH > 0 ? Math.max(240, areaH - 8) : typeof window === "undefined" ? 640 : Math.max(380, window.innerHeight * 0.62);
+  const maxH = areaH > 0 ? Math.max(240, areaH - 8) : viewH > 0 ? Math.max(380, viewH * 0.62) : 640;
   const fitW = frame ? Math.max(120, Math.min((areaW || 600) - 8, (maxH * frame.width) / frame.height)) : 0;
   const stageW = fitW * zoom;
   const stageH = frame ? (stageW * frame.height) / frame.width : 0;
