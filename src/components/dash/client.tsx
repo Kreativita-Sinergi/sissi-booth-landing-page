@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
+import { createContext, startTransition, useActionState, useContext, useEffect, useId, useRef, useState } from "react";
 import { createPortal, useFormStatus } from "react-dom";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { CalendarDays, Check, Copy, Loader2, X } from "lucide-react";
@@ -36,8 +36,13 @@ export function Button({
 }
 
 /** Tombol kirim formulir: menampilkan putaran saat aksi server berjalan. */
+/** Status kirim dari [ActionForm] (form tanpa `action` bawaan, lihat di sana). */
+const PendingContext = createContext(false);
+
 export function SubmitButton({ children, tone = "blue", small }: { children: React.ReactNode; tone?: keyof typeof btnTone; small?: boolean }) {
-  const { pending } = useFormStatus();
+  const status = useFormStatus();
+  const fromActionForm = useContext(PendingContext);
+  const pending = status.pending || fromActionForm;
   return (
     <Button type="submit" tone={tone} small={small} disabled={pending}>
       {pending && <Loader2 aria-hidden className="size-4 animate-spin" />}
@@ -114,22 +119,31 @@ export function ActionForm({
   onDone?: (s: ActionState) => void;
   className?: string;
 }) {
-  const [state, run] = useActionState(action, {} as ActionState);
+  const [state, run, pending] = useActionState(action, {} as ActionState);
+  const form = useRef<HTMLFormElement>(null);
   const last = useRef<ActionState | null>(null);
   useEffect(() => {
     if (state.ok && state !== last.current) {
       last.current = state;
+      // Berhasil → kosongkan form. Gagal → isian tetap (tidak perlu mengetik ulang).
+      form.current?.reset();
       onDone?.(state);
     }
   }, [state, onDone]);
+  // Sengaja tanpa <form action={fn}>: React mengosongkan form setiap aksi selesai, termasuk saat gagal.
+  const submit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget, (e.nativeEvent as SubmitEvent).submitter);
+    startTransition(() => run(fd));
+  };
   return (
-    <form action={run} className={cn("flex flex-col gap-4", className)}>
+    <form ref={form} onSubmit={submit} className={cn("flex flex-col gap-4", className)}>
       {state.message && !state.ok && (
         <p role="alert" className="rounded-lg border border-danger/20 bg-danger-soft px-3 py-2 text-sm font-medium text-danger">
           {state.message}
         </p>
       )}
-      {children(state)}
+      <PendingContext value={pending}>{children(state)}</PendingContext>
     </form>
   );
 }
