@@ -19,7 +19,7 @@ async function Content() {
     <>
       <PageHeader
         title="Tema booth"
-        subtitle="Tema = gaya semua layar booth + susunan Layar tunggu (latar, tulisan, letak tombol). Pemilik memilih tema per booth; paket harian selalu Default."
+        subtitle="Tema = gaya semua layar booth + susunan Layar tunggu (latar, tulisan, letak tombol). Pemilik memilih tema per booth; paket harian selalu Default (mingguan ke atas bebas memilih)."
         actions={
           <LinkButton href="/admin/tema/baru" tone="blue" small icon={Plus}>
             Tema baru

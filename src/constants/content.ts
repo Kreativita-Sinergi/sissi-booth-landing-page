@@ -299,21 +299,36 @@ export type PlanCell = boolean | string;
 export const plans = {
   kicker: "PAKET",
   title: "Pilih paket sesuai kebutuhan booth",
-  subtitle: "Semua paket per booth, bisa bulanan atau tahunan. Ada juga paket harian untuk sekali acara.",
+  subtitle: "Sewa harian atau mingguan untuk acara, atau langganan bulanan & tahunan untuk usaha photobox. Semua per booth.",
   cta: "Tanya harga",
+  /** Durasi: harian & mingguan = satu "Paket Acara" (fitur setara Pro); bulanan & tahunan = Basic/Pro/Bisnis. */
+  durations: [
+    { key: "daily", label: "Harian", short: true },
+    { key: "weekly", label: "Mingguan", short: true },
+    { key: "monthly", label: "Bulanan", short: false },
+    { key: "yearly", label: "Tahunan", short: false },
+  ],
+  event: {
+    name: "Paket Acara",
+    body: {
+      daily: "Untuk satu hari acara: semua fitur Pro, tampilan tema Simple dengan warna aksen pilihanmu.",
+      weekly: "Untuk acara beberapa hari atau pameran: semua fitur Pro, bebas pilih tema dari katalog.",
+    },
+  },
   tiers: [
     { key: "basic", name: "Basic", body: "Untuk mulai: satu booth, tampilan simpel, jualan tunai.", badge: null },
     { key: "pro", name: "Pro", body: "Paling lengkap untuk usaha photobox yang jalan terus.", badge: "Paling cocok" },
     { key: "bisnis", name: "Bisnis", body: "Untuk banyak booth & brand: desain custom dan dukungan prioritas.", badge: null },
   ],
-  /** Baris perbandingan: [basic, pro, bisnis]; string = nilai, true = ada, false = tidak. */
+  /** Baris perbandingan: [basic, pro, bisnis]; string = nilai, true = ada, false = tidak.
+   *  `event` = [harian, mingguan] untuk Paket Acara (bila tidak ada, sama dengan Pro). */
   groups: [
     {
       title: "Tampilan",
       rows: [
         { label: "Tema Simple + warna aksen", cells: [true, true, true] },
-        { label: "Katalog 40+ tema booth", cells: [false, true, true] },
-        { label: "Editor tema (buat sendiri)", cells: [false, true, true] },
+        { label: "Katalog 40+ tema booth", cells: [false, true, true], event: [false, true] },
+        { label: "Editor tema (buat sendiri)", cells: [false, true, true], event: [false, true] },
         { label: "Template cetak katalog & editor", cells: ["Maks. 10 buatan sendiri", "Tanpa batas", "Tanpa batas"] },
         { label: "Request desain tema & template custom", cells: [false, false, true] },
         { label: "Tanpa tulisan \"sissi booth\" (white label)", cells: [false, false, "Segera"] },
@@ -338,12 +353,15 @@ export const plans = {
         { label: "Kode tiket, kode diskon, banyak operator", cells: [false, true, true] },
         { label: "QRIS otomatis", cells: [false, "Segera", "Segera"] },
         { label: "Dashboard, laporan & rekap tunai", cells: [true, true, true] },
-        { label: "Booth per lisensi", cells: ["1", "1–2", "3+"] },
+        { label: "Booth per lisensi", cells: ["1", "1–2", "3+"], event: ["Sesuai kebutuhan", "Sesuai kebutuhan"] },
         { label: "Dukungan", cells: ["WhatsApp", "WhatsApp", "Prioritas + bantu setup"] },
       ],
     },
-  ] satisfies { title: string; rows: { label: string; cells: [PlanCell, PlanCell, PlanCell] }[] }[],
-  daily: "Paket harian untuk sekali acara: fitur setara Pro dengan tema Simple. Hubungi kami untuk harga per acara.",
+  ] satisfies { title: string; rows: { label: string; cells: [PlanCell, PlanCell, PlanCell]; event?: [PlanCell, PlanCell] }[] }[],
+  note: {
+    short: "Harga Paket Acara dihitung per hari/minggu per booth. Hubungi kami untuk penawaran sesuai tanggal acaramu.",
+    long: "Tahunan lebih hemat dibanding bulanan. Hubungi kami untuk harga tiap tingkat.",
+  },
 };
 
 export const audience = {
@@ -351,7 +369,7 @@ export const audience = {
   title: "Cocok buat siapa aja?",
   items: [
     { label: "Usaha photobox", accent: "pink", tilt: -4, use: "Satu booth ke banyak acara, ganti tema & bingkai tiap klien.", mode: "Event", plan: "Bulanan/Tahunan" },
-    { label: "Vendor wedding & event", accent: "yellow", tilt: 3, use: "Tema elegan + nama pengantin & tanggal di setiap strip.", mode: "Event", plan: "Harian/Bulanan" },
+    { label: "Vendor wedding & event", accent: "yellow", tilt: 3, use: "Tema elegan + nama pengantin & tanggal di setiap strip.", mode: "Event", plan: "Mingguan/Bulanan" },
     { label: "Kafe & restoran", accent: "green", tilt: -2, use: "Booth di pojok kafe, tamu bayar sendiri, jadi pemasukan tambahan.", mode: "Kiosk", plan: "Bulanan" },
     { label: "Mal & tempat wisata", accent: "blue", tilt: 4, use: "Tema musiman (lebaran, natal, tahun baru) tanpa ganti perangkat.", mode: "Kiosk", plan: "Tahunan" },
     { label: "Brand activation", accent: "orange", tilt: -3, use: "Tema & template custom sesuai brand, softcopy dibagikan tamu.", mode: "Event", plan: "Harian" },
@@ -378,7 +396,7 @@ export const faq = {
     ["Kalau internet putus?", "Booth tetap jalan: foto, cetak, pembayaran tunai/tiket, dan softcopy lewat Wi-Fi booth sendiri. Begitu online lagi, data terkirim ke dashboard."],
     ["Foto tamu disimpan berapa lama?", "Softcopy di galeri online bisa diunduh selama 30 hari, lalu dihapus permanen. Salinannya juga tersimpan di galeri sesi pada perangkat booth."],
     ["Bisa coba dulu sebelum langganan?", "Bisa. Hubungi tim Sissi untuk demo. Di versi demo kamu bisa foto, hias, dan cetak seperti biasa; hasilnya diberi tanda \"DEMO\"."],
-    ["Ada paket apa saja?", "Tiga tingkat: Basic, Pro, dan Bisnis, bisa bulanan atau tahunan per booth. Ada juga paket harian untuk sekali acara. Hubungi tim Sissi untuk info harga."],
+    ["Ada paket apa saja?", "Untuk acara ada Paket Acara harian atau mingguan (fitur setara Pro; mingguan bebas pilih tema). Untuk usaha photobox ada langganan bulanan atau tahunan dengan tiga tingkat: Basic, Pro, dan Bisnis. Semua per booth, hubungi tim Sissi untuk info harga."],
   ] as const,
   /** Tautan lanjutan di bawah jawaban tertentu (kunci = pertanyaan). */
   links: {
@@ -390,7 +408,7 @@ export const faq = {
 export const contact = {
   title: "Penasaran?",
   highlight: "Coba demonya!",
-  body: "Tim Sissi tunjukkan cara kerjanya langsung, bantu pilih tema & template, terima request desain custom, sekalian kasih info harga paket harian, bulanan, dan tahunan.",
+  body: "Tim Sissi tunjukkan cara kerjanya langsung, bantu pilih tema & template, terima request desain custom, sekalian kasih info harga paket harian, mingguan, bulanan, dan tahunan.",
   email: "Email kami",
   whatsapp: "Chat WhatsApp",
 };

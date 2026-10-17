@@ -119,7 +119,7 @@ function AppearanceForm({ appearance, themes, categories, onDone }: { appearance
             {appearance.theme_locked && (
               <p className="flex items-start gap-2 rounded-lg bg-warning-soft px-3 py-2 text-xs text-warning">
                 <Lock className="mt-px size-3.5 shrink-0" strokeWidth={2} />
-                Booth ini memakai paket harian, jadi tampilannya tetap tema Default. Pakai paket bulanan/tahunan untuk memilih tema lain.
+                Booth ini memakai paket harian, jadi tampilannya tetap tema Default. Pakai paket mingguan, bulanan, atau tahunan untuk memilih tema lain.
               </p>
             )}
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">

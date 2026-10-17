@@ -16,6 +16,10 @@ _Tidak ada._
 
 ## Selesai
 
+- **2026-10-17** · Claude Opus 5.5 · **Paket per durasi**: tabel Paket punya pilihan **Harian/Mingguan/Bulanan/Tahunan**
+  (`sections/PlanTable.tsx`, klien). Harian/Mingguan = satu kolom **Paket Acara** (fitur Pro; harian tanpa katalog/editor
+  tema, mingguan bebas pilih tema); Bulanan/Tahunan = Basic/Pro/Bisnis. Harga tetap "Tanya harga". `PLAN_LABEL.weekly`,
+  opsi Mingguan di form lisensi admin (tingkat disembunyikan untuk harian/mingguan), teks kunci tema & FAQ disesuaikan.
 - **2026-10-17** · Claude Opus 5.5 · **Paket Basic/Pro/Bisnis**: landing Paket jadi tabel perbandingan (ala ourbooth/fotoo,
   referensi `fotoo.id/pricelist.pdf`), harga tetap "Tanya harga"; admin pilih **tingkat paket** saat buat/ubah lisensi,
   tampil di daftar lisensi, detail pelanggan, & Langganan pemilik. Isi tabel = usulan, belum final.

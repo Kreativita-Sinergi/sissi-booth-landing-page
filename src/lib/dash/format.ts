@@ -52,7 +52,7 @@ export function delta(cur: number, prev: number): number | null {
   return Math.round(((cur - prev) / Math.abs(prev)) * 100);
 }
 
-export const PLAN_LABEL: Record<string, string> = { daily: "Harian", monthly: "Bulanan", yearly: "Tahunan", lainnya: "Lainnya" };
+export const PLAN_LABEL: Record<string, string> = { daily: "Harian", weekly: "Mingguan", monthly: "Bulanan", yearly: "Tahunan", lainnya: "Lainnya" };
 /** Tingkat paket lisensi (fitur), terpisah dari durasi — api.md §1.6 `tier`. */
 export const TIER_LABEL: Record<string, string> = { basic: "Basic", pro: "Pro", bisnis: "Bisnis" };
 export const TIER_OPTIONS = Object.entries(TIER_LABEL).map(([value, label]) => ({ value, label }));

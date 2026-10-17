@@ -22,8 +22,9 @@ import { todayYmd } from "./pickers";
 
 const PLANS = [
   { value: "monthly", label: "Bulanan" },
-  { value: "daily", label: "Harian" },
   { value: "yearly", label: "Tahunan" },
+  { value: "weekly", label: "Mingguan" },
+  { value: "daily", label: "Harian" },
 ];
 
 const Actions = DialogFooter;
@@ -148,6 +149,7 @@ export function NewLicenseButton({ owner }: { owner: OwnerProfile }) {
                   <SelectField label="Durasi" name="plan" options={PLANS} error={s.fields?.plan} />
                   <SelectField label="Tingkat paket" name="tier" defaultValue="pro" options={TIER_OPTIONS} error={s.fields?.tier} />
                 </div>
+                <p className="-mt-1 text-xs text-subtle">Harian & mingguan = Paket Acara, selalu setara Pro (pilihan tingkat diabaikan).</p>
                 <div className="grid grid-cols-2 gap-3">
                   <Field label="Jumlah periode" name="periods" placeholder="1" type="number" min={1} max={36} defaultValue={1} error={s.fields?.periods} />
                   <Field label="Maks. booth" name="max_devices" placeholder="1" type="number" min={1} max={100} defaultValue={1} error={s.fields?.max_devices} />
@@ -240,7 +242,11 @@ export function LicenseSettingsButton({ license }: { license: License }) {
                   { value: "suspended", label: "Ditangguhkan (booth berhenti)" },
                 ]}
               />
-              <SelectField label="Tingkat paket" name="tier" defaultValue={license.tier ?? "pro"} options={TIER_OPTIONS} error={s.fields?.tier} />
+              {license.plan === "daily" || license.plan === "weekly" ? (
+                <p className="text-sm text-subtle">Tingkat paket: Pro (Paket Acara harian/mingguan selalu setara Pro).</p>
+              ) : (
+                <SelectField label="Tingkat paket" name="tier" defaultValue={license.tier ?? "pro"} options={TIER_OPTIONS} error={s.fields?.tier} />
+              )}
               <Field label="Maks. booth" name="max_devices" placeholder="1" type="number" min={1} max={100} defaultValue={license.max_devices} error={s.fields?.max_devices} />
               <Actions>
                 <Button type="button" onClick={close}>Batal</Button>

@@ -79,7 +79,7 @@ export type Customer = {
 export type License = {
   id: string;
   owner_id: string;
-  plan: "daily" | "monthly" | "yearly";
+  plan: "daily" | "weekly" | "monthly" | "yearly";
   /** Tingkat paket (data saja, belum membatasi fitur). */
   tier: "basic" | "pro" | "bisnis";
   starts_at: string;
