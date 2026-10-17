@@ -24,7 +24,9 @@ async function Content() {
     if (e instanceof ApiError) return <ErrorBox message={e.message} />;
     throw e;
   }
-  const renew = waLink(SISSI_WA, "Halo tim Sissi, saya mau perpanjang langganan Sissi Booth.");
+  // Akun baru (belum pernah berlangganan) → ajakan mulai, bukan "perpanjang".
+  const fresh = licenses.length === 0;
+  const renew = waLink(SISSI_WA, fresh ? "Halo tim Sissi, saya mau mulai berlangganan Sissi Booth." : "Halo tim Sissi, saya mau perpanjang langganan Sissi Booth.");
   const now = await requestTime();
   return (
     <>
@@ -34,7 +36,7 @@ async function Content() {
         actions={
           renew && (
             <LinkButton href={renew} icon={MessageCircle} tone="green">
-              Perpanjang via WA
+              {fresh ? "Mulai berlangganan via WA" : "Perpanjang via WA"}
             </LinkButton>
           )
         }
@@ -42,7 +44,7 @@ async function Content() {
       <div className="grid gap-4 md:grid-cols-2">
         {licenses.length === 0 && (
           <Card>
-            <Empty text="Belum ada lisensi. Hubungi tim Sissi untuk berlangganan." />
+            <Empty text="Belum ada langganan. Booth bisa dicoba dulu dalam mode demo; hubungi tim Sissi untuk mulai berlangganan." />
           </Card>
         )}
         {licenses.map((l) => {
