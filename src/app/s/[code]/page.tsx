@@ -11,7 +11,7 @@ import "./galeri.css";
  * Vercel hanya untuk HTML.
  */
 
-type FileView = { id: string; kind: "strip" | "gif" | "photo"; size_bytes: number; url: string; download_url: string };
+type FileView = { id: string; kind: "strip" | "gif" | "photo"; size_bytes: number; url: string; download_url: string; thumb_url?: string };
 type ThemeColors = { background?: string; surface?: string; primary?: string; ink?: string };
 type View = { code: string; expires_at: string; files: FileView[]; theme?: { slug: string; colors: ThemeColors } };
 
@@ -70,7 +70,7 @@ async function Gallery({ params }: { params: Promise<{ code: string }> }) {
       {strips.map((f) => (
         <section key={f.id} className="card">
           <span className="kind">Strip foto</span>
-          <a className="prev strip" href={f.url}><img src={f.url} alt="Strip foto" /></a>
+          <a className="prev strip" href={f.url}><img src={f.thumb_url ?? f.url} alt="Strip foto" /></a>
           <div className="row"><span className="size">{size(f.size_bytes)}</span><a className="btn" href={f.download_url} download>Unduh</a></div>
         </section>
       ))}
@@ -87,7 +87,7 @@ async function Gallery({ params }: { params: Promise<{ code: string }> }) {
           <div className="grid">
             {photos.map((f, i) => (
               <section key={f.id} className="card">
-                <a href={f.url}><img src={f.url} alt={`Foto ${i + 1}`} loading="lazy" /></a>
+                <a href={f.url}><img src={f.thumb_url ?? f.url} alt={`Foto ${i + 1}`} loading="lazy" /></a>
                 <b>Foto {i + 1}</b>
                 <a className="btn" href={f.download_url} download>Unduh</a>
               </section>
