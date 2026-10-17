@@ -119,6 +119,7 @@ export async function setBoothAppearance(_: ActionState, f: FormData): Promise<A
         theme_id: theme || null,
         template_filter: filter,
         template_category_ids: filter === "categories" ? f.getAll("category_ids").map(String) : [],
+        accent: str(f, "accent"),
       }),
     );
   } catch (e) {

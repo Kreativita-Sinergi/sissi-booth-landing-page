@@ -354,6 +354,8 @@ export type BoothAppearance = {
   theme_locked: boolean;
   template_filter: TemplateFilter;
   template_category_ids: string[];
+  /** Aksen tema Default (Simple) booth ini; null = bawaan #F1702C (api.md §9.1c). */
+  accent: string | null;
 };
 
 // --- Paket, operator, kode (api.md §10) ---

@@ -6,7 +6,18 @@ import { cn } from "@/components/shared/cn";
 import { setBoothAppearance } from "@/lib/dash/theme-actions";
 import type { BoothAppearance, TemplateCategory, TemplateFilter, Theme } from "@/lib/dash/types";
 import { ActionForm, Button, DialogAction, DialogFooter, SubmitButton } from "./client";
+import { ColorInput } from "./theme-editor-parts";
 import { ThemeThumb } from "./theme-render";
+
+/** Aksen bawaan tema Default (Simple) & pilihan cepat. */
+export const DEFAULT_ACCENT = "#F1702C";
+const ACCENTS = ["#F1702C", "#E11D48", "#DB2777", "#9333EA", "#2563EB", "#0891B2", "#059669", "#CA8A04", "#1F2328"];
+
+/** Salinan tema Default dengan aksen diganti — sama dengan `theme.WithAccent` di server (api.md §9.1c). */
+export function withAccent(t: Theme, accent: string): Theme {
+  if (accent.toUpperCase() === DEFAULT_ACCENT) return t;
+  return JSON.parse(JSON.stringify(t).replace(new RegExp(DEFAULT_ACCENT, "gi"), accent.toUpperCase())) as Theme;
+}
 
 /** Pilihan kategori (chip) + input tersembunyi `name` per id terpilih. */
 export function CategoryChips({ categories, value, onChange, name }: { categories: TemplateCategory[]; value: string[]; onChange: (v: string[]) => void; name: string }) {
@@ -64,7 +75,9 @@ function AppearanceForm({ appearance, themes, categories, onDone }: { appearance
   const [themeId, setThemeId] = useState(appearance.theme_locked ? (def?.id ?? "") : (appearance.theme_id ?? def?.id ?? ""));
   const [filter, setFilter] = useState<TemplateFilter>(appearance.template_filter);
   const [cats, setCats] = useState<string[]>(appearance.template_category_ids);
+  const [accent, setAccent] = useState((appearance.accent ?? DEFAULT_ACCENT).toUpperCase());
   const chosen = themes.find((t) => t.id === themeId);
+  const isDefault = chosen?.slug === "default";
   return (
     <ActionForm action={setBoothAppearance} onDone={(s) => s.ok && onDone()}>
       {(s) => (
@@ -72,6 +85,8 @@ function AppearanceForm({ appearance, themes, categories, onDone }: { appearance
           <input type="hidden" name="booth_id" value={appearance.booth_id} />
           <input type="hidden" name="theme_id" value={themeId} />
           <input type="hidden" name="template_filter" value={filter} />
+          {/* "" = aksen bawaan; hanya untuk tema Default. */}
+          <input type="hidden" name="accent" value={accent === DEFAULT_ACCENT ? "" : accent} />
           <section className="flex flex-col gap-2">
             <h3 className="text-sm font-semibold">Tema</h3>
             {appearance.theme_locked && (
@@ -97,7 +112,7 @@ function AppearanceForm({ appearance, themes, categories, onDone }: { appearance
                       on ? "bg-primary-soft ring-2 ring-primary" : "ring-edge hover:ring-edge-strong",
                     )}
                   >
-                    <ThemeThumb theme={t} className="w-full rounded-lg" />
+                    <ThemeThumb theme={t.slug === "default" ? withAccent(t, accent) : t} className="w-full rounded-lg" />
                     <span className="flex items-center justify-between gap-1 px-1 pb-0.5 text-sm font-medium">
                       <span className="min-w-0 truncate">
                         {t.name}
@@ -111,6 +126,33 @@ function AppearanceForm({ appearance, themes, categories, onDone }: { appearance
             </div>
             {s.fields?.theme_id && <span className="text-xs text-danger">{s.fields.theme_id}</span>}
           </section>
+          {isDefault && (
+            <section className="flex flex-col gap-2">
+              <h3 className="text-sm font-semibold">Warna aksen</h3>
+              <p className="text-xs text-subtle">Tema {chosen?.name ?? "Default"} memakai satu warna aksen untuk tombol & sorotan. Pilih yang sesuai brand atau acaramu.</p>
+              <div className="flex flex-wrap items-end gap-3">
+                <div className="flex flex-wrap gap-1.5">
+                  {ACCENTS.map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      aria-label={`Aksen ${c}`}
+                      aria-pressed={accent === c}
+                      onClick={() => setAccent(c)}
+                      className={cn("flex size-8 items-center justify-center rounded-full ring-offset-2", accent === c && "ring-2 ring-primary")}
+                      style={{ background: c }}
+                    >
+                      {accent === c && <Check className="size-4 text-white" strokeWidth={3} />}
+                    </button>
+                  ))}
+                </div>
+                <div className="w-40">
+                  <ColorInput label="Warna lain" value={accent} onChange={(v) => /^#[0-9a-fA-F]{6}$/.test(v) && setAccent(v.toUpperCase())} />
+                </div>
+              </div>
+              {s.fields?.accent && <span className="text-xs text-danger">{s.fields.accent}</span>}
+            </section>
+          )}
           <section className="flex flex-col gap-2">
             <h3 className="text-sm font-semibold">Frame yang tampil ke tamu</h3>
             <div className="grid gap-1.5 sm:grid-cols-3">
