@@ -9,7 +9,9 @@ export function Footer() {
       <div>
         <p>Mau booth seseru ini di acaramu?</p>
         <a href="https://booth.sissi.id">booth.sissi.id →</a>
-        <small>Dibuat dengan Sissi Booth</small>
+        <small>
+          Dibuat dengan Sissi Booth · <a href="https://booth.sissi.id/privasi">Kebijakan privasi</a>
+        </small>
       </div>
     </footer>
   );

@@ -425,6 +425,66 @@ export const contact = {
   whatsapp: "Chat WhatsApp",
 };
 
+/** Kebijakan privasi (src/app/privasi/page.tsx). Fakta harus sama dengan sistem: retensi galeri = GALLERY_RETENTION_DAYS
+ *  fotobox-service (30 hari), transaksi booth tanpa foto, landing tanpa analitik. Ubah teks bila sistem berubah. */
+export const privacy = {
+  meta: {
+    title: "Kebijakan Privasi · Sissi Booth",
+    description: "Data apa yang disimpan Sissi Booth, berapa lama, dan cara meminta penghapusan foto atau data akunmu.",
+  },
+  title: "Kebijakan Privasi",
+  updated: "Berlaku sejak 17 Oktober 2026",
+  intro:
+    "Sissi Booth dibuat oleh PT. Sissi Kreatif Teknologi. Halaman ini menjelaskan data apa yang kami simpan saat kamu memakai booth (sebagai tamu) atau aplikasi & dashboard Sissi Booth (sebagai pemilik booth), untuk apa, dan berapa lama.",
+  sections: [
+    {
+      title: "Tamu booth",
+      items: [
+        "Foto, strip cetak, dan GIF yang kamu ambil disimpan di laptop booth supaya bisa dicetak dan dikirim ke HP-mu. Pemilik booth menentukan berapa lama file itu disimpan di laptop.",
+        "Bila booth tersambung internet, file yang sama diunggah ke galeri online supaya bisa kamu unduh lewat kode QR. Galeri online dihapus permanen paling lambat 30 hari setelah sesi foto.",
+        "Siapa pun yang punya tautan atau kode QR sesi bisa membuka galeri itu, jadi bagikan hanya ke orang yang kamu mau.",
+        "Booth mengirim catatan transaksi ke dashboard pemilik (waktu, layout, bingkai, jumlah cetak, cara & nilai bayar) tanpa foto.",
+        "Persetujuan diminta di layar tunggu sebelum foto pertama: dengan menekan Mulai, kamu setuju fotomu disimpan sementara untuk dikirim ke kamu.",
+      ],
+    },
+    {
+      title: "Pemilik booth",
+      items: [
+        "Data akun: nama, email, nomor WhatsApp, dan kata sandi (disimpan dalam bentuk acak satu arah, tidak bisa dibaca siapa pun).",
+        "Data lisensi & perangkat: paket, masa aktif, nama booth, dan sidik perangkat (disimpan sebagai hash) untuk mengaktifkan booth.",
+        "Data usaha: transaksi booth, pengaturan paket & harga, operator kasir, tema, template, dan gambar yang kamu unggah.",
+        "Data ini dipakai untuk menjalankan layanan, menampilkan laporan di dashboard, dan menghubungimu soal langganan.",
+      ],
+    },
+    {
+      title: "Yang tidak kami lakukan",
+      items: [
+        "Kami tidak menjual atau menyewakan data atau foto kepada pihak lain.",
+        "Foto tamu tidak dipakai untuk iklan, pelatihan AI, atau keperluan lain di luar pengiriman ke tamu.",
+        "Situs ini tidak memakai alat analitik atau iklan pihak ketiga. Cookie hanya dipakai untuk menjaga sesi masuk dashboard.",
+      ],
+    },
+    {
+      title: "Keamanan",
+      items: [
+        "Koneksi ke server memakai HTTPS. Kunci lisensi dan token perangkat hanya disimpan dalam bentuk hash.",
+        "Akses dashboard dibatasi per akun: pemilik hanya melihat data booth miliknya.",
+      ],
+    },
+    {
+      title: "Hak kamu",
+      items: [
+        "Kamu bisa meminta salinan, perbaikan, atau penghapusan data pribadimu, sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.",
+        "Tamu yang ingin fotonya dihapus lebih cepat: hubungi pemilik booth di acara itu, atau kirim kode sesi (tertulis di bawah kode QR) ke kami.",
+        "Pemilik booth bisa meminta penghapusan akun. Data transaksi yang wajib disimpan untuk pembukuan langganan dapat kami simpan sesuai ketentuan yang berlaku.",
+      ],
+    },
+  ],
+  contactTitle: "Hubungi kami",
+  contactBody: "Pertanyaan atau permintaan soal data pribadi:",
+  changes: "Kebijakan ini bisa diperbarui bila layanan berubah. Tanggal berlaku di atas selalu menunjukkan versi terbaru.",
+};
+
 /** Halaman 404 (src/app/not-found.tsx). */
 export const notFoundPage = {
   meta: "Halaman tidak ditemukan · Sissi Booth",
@@ -460,6 +520,7 @@ export const footer = {
         { label: "FAQ", href: "/#faq" },
         { label: "Minta demo", href: "/#kontak" },
         { label: "Sissi.id", href: "https://sissi.id" },
+        { label: "Kebijakan privasi", href: "/privasi" },
       ],
     },
   ],

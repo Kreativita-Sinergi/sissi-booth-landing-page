@@ -292,7 +292,6 @@ _Tidak ada._
 - [ ] Bila admin aplikasi punya rekap pembayaran, tambahkan "rekap ada di admin" ke balasan chat QRIS.
 
 - [ ] Analitik (opsional, butuh keputusan pemilik soal privasi).
-- [ ] Halaman kebijakan privasi (galeri QR menyimpan foto 30 hari).
 - [ ] Tangkapan layar di `public/screens/` dari Figma — perbarui bila desain aplikasi berubah.
 
 ## Keputusan terbuka
