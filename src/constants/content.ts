@@ -74,7 +74,7 @@ export const steps = {
 export const themes = {
   kicker: "TEMA BOOTH",
   title: "Ganti suasana booth sekali klik",
-  body: "Satu tema mengubah layar tunggu, huruf, warna tombol, dan susunan booth. Tiap booth boleh pakai tema berbeda.",
+  body: "Satu tema mengubah semua layar booth: latar, huruf, warna tombol, sampai susunan layar tunggu. Tiap booth boleh pakai tema berbeda.",
   /** Tema yang ditampilkan (maks. 9, satu per kategori agar beragam). */
   picks: ["kawaii-pink", "garden-blush", "balon-ceria", "toga-navy", "korporat-gelap", "neon-party", "vaporwave", "ketupat-hijau", "kembang-api"],
   more: "Ini baru sebagian. Ada 40+ tema di 12 kategori, dan kamu bisa request atau bikin sendiri.",
@@ -399,15 +399,23 @@ export const faq = {
     ["Printer & kertas apa yang didukung?", "Printer foto yang terpasang di laptop/PC, termasuk printer dye-sub (DNP, HiTi, Mitsubishi, Kodak) dan Canon SELPHY. Ukuran: strip 2×6, 4R, serta 5×7 & 6×8 untuk printer DNP. Posisi cetak bisa dikalibrasi."],
     ["Berapa banyak tema & template yang tersedia?", "Lebih dari 40 tema booth dan 20-an template cetak di 12 kategori (wedding, ulang tahun, wisuda, corporate, lebaran, natal & tahun baru, pesta, imut, dan lainnya), terus bertambah."],
     ["Bisa minta tema atau template custom?", "Bisa. Tim Sissi bisa mendesainkan tema booth dan template cetak sesuai brand atau acaramu. Hubungi kami untuk detailnya."],
-    ["Bisa bikin tema & template sendiri?", "Bisa, lewat dashboard web. Editor tema punya mode mudah (ganti warna, tulisan, latar) dan mode lanjutan (bebas susun). Editor template bisa membaca desain dari Canva/Photoshop dan mendeteksi lubang fotonya otomatis."],
+    ["Bisa bikin tema & template sendiri?", "Bisa, lewat dashboard web. Editor tema punya mode mudah (ganti warna, tulisan, latar) dan mode lanjutan (bebas susun); gambar latar layar tunggu otomatis dipakai juga di halaman booth lainnya. Editor template bisa membaca desain dari Canva/Photoshop dan mendeteksi lubang fotonya otomatis."],
     [
       "Bisa pakai kamera mirrorless/DSLR?",
       "Bisa, lewat kabel USB (foto resolusi penuh) atau HDMI capture card. Untuk hasil paling tajam, pakai flash dengan bukaan f/8 dan fokus manual yang dikunci.",
     ],
+    [
+      "Jepretnya otomatis atau tamu yang pencet?",
+      "Bisa dipilih per booth. Otomatis: semua foto diambil berurutan setelah hitung mundur. Manual: tamu menekan tombol JEPRET di layar, tombol remote, atau keyboard (Spasi/Enter) untuk tiap foto. Batas waktu tiap halaman juga bisa dimatikan supaya tamu tidak terburu-buru.",
+    ],
     ["Tamu bayar pakai apa?", "Di mode kiosk: tunai lewat kasir (operator memasukkan PIN di booth), kode tiket yang dijual di kasir, atau QRIS (penyedia pembayaran segera tersambung). Bisa pakai kode diskon juga."],
     ["Kalau internet putus?", "Booth tetap jalan: foto, cetak, pembayaran tunai/tiket, dan softcopy lewat Wi-Fi booth sendiri. Begitu online lagi, data terkirim ke dashboard."],
     ["Foto tamu disimpan berapa lama?", "Softcopy di galeri online bisa diunduh selama 30 hari, lalu dihapus permanen. Salinannya juga tersimpan di galeri sesi pada perangkat booth."],
-    ["Bisa coba dulu sebelum langganan?", "Bisa. Hubungi tim Sissi untuk demo. Di versi demo kamu bisa foto, hias, dan cetak seperti biasa; hasilnya diberi tanda \"DEMO\"."],
+    ["Bisa coba dulu sebelum langganan?", "Bisa. Pasang aplikasinya dan langsung coba dalam mode demo: foto, hias, dan cetak seperti biasa; hasilnya diberi tanda \"DEMO\". Hubungi tim Sissi kalau mau ditemani demo."],
+    [
+      "Kalau ganti laptop booth?",
+      "Bisa sendiri tanpa menghubungi tim Sissi: lepas lisensi di laptop lama (aplikasi › Lisensi › Lepas lisensi), buat kunci baru di dashboard › Langganan, lalu aktifkan di laptop baru. Tema, template, paket, dan laporanmu tetap aman di dashboard.",
+    ],
     ["Ada paket apa saja?", "Untuk acara ada Paket Acara harian atau mingguan (fitur setara Pro; mingguan bebas pilih tema). Untuk usaha photobox ada langganan bulanan atau tahunan dengan tiga tingkat: Basic, Pro, dan Bisnis. Semua per booth. Harga perkenalan mulai Rp39rb/hari, Rp99rb/minggu, atau Rp79rb/bulan (belum termasuk PPN); lengkapnya di bagian Paket."],
   ] as const,
   /** Tautan lanjutan di bawah jawaban tertentu (kunci = pertanyaan). */
