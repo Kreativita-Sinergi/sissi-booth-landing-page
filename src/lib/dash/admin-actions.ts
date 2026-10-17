@@ -50,11 +50,11 @@ export async function resetOwnerPassword(_: ActionState, f: FormData): Promise<A
 
 export async function createLicense(_: ActionState, f: FormData): Promise<ActionState> {
   try {
-    const { data } = await api<{ license_key: string; license: { ends_at: string } }>("admin", "/admin/licenses", send("POST", {
+    const { data } = await api<{ license_key: string; license: LicenseInfo }>("admin", "/admin/licenses", send("POST", {
       owner_id: str(f, "owner_id"), plan: str(f, "plan"), tier: str(f, "tier") || "pro", periods: int(f, "periods", 1), max_devices: int(f, "max_devices", 1),
     }));
     refresh();
-    return { ok: true, message: "Lisensi dibuat.", data: { key: data.license_key, ends_at: data.license.ends_at } };
+    return { ok: true, message: "Lisensi dibuat.", data: { key: data.license_key, ...licenseData(data.license) } };
   } catch (e) {
     return failed(e);
   }
@@ -86,9 +86,9 @@ export async function updateLicense(_: ActionState, f: FormData): Promise<Action
 
 export async function rotateKey(_: ActionState, f: FormData): Promise<ActionState> {
   try {
-    const { data } = await api<{ license_key: string }>("admin", `/admin/licenses/${str(f, "id")}/rotate-key`, send("POST"));
+    const { data } = await api<{ license_key: string; license: LicenseInfo }>("admin", `/admin/licenses/${str(f, "id")}/rotate-key`, send("POST"));
     refresh();
-    return { ok: true, message: "Kunci baru dibuat. Kunci lama tidak berlaku lagi.", data: { key: data.license_key } };
+    return { ok: true, message: "Kunci baru dibuat. Kunci lama tidak berlaku lagi.", data: { key: data.license_key, rotated: "1", ...licenseData(data.license) } };
   } catch (e) {
     return failed(e);
   }
@@ -165,4 +165,11 @@ export async function changeAdminPassword(_: ActionState, f: FormData): Promise<
     return failed(e);
   }
   return { ok: true, message: "Kata sandi diganti." };
+}
+
+type LicenseInfo = { ends_at: string; plan: string; tier?: string; max_devices: number };
+
+/** Ringkasan lisensi untuk dialog kunci & pesan WhatsApp ke pemilik. */
+function licenseData(l: LicenseInfo): Record<string, string> {
+  return { ends_at: l.ends_at, plan: l.plan, tier: l.tier ?? "pro", max_devices: String(l.max_devices) };
 }

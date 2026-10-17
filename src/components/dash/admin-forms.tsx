@@ -15,7 +15,7 @@ import {
   updateOwner,
 } from "@/lib/dash/admin-actions";
 import type { ActionState } from "@/lib/dash/action-state";
-import { date, waLink, TIER_OPTIONS } from "@/lib/dash/format";
+import { date, PLAN_LABEL, TIER_LABEL, waLink, TIER_OPTIONS } from "@/lib/dash/format";
 import type { License, OwnerProfile } from "@/lib/dash/types";
 import { ActionForm, Button, CopyButton, DateField, Dialog, DialogAction, DialogFooter, Field, SelectField, SubmitButton, TextArea } from "./client";
 import { todayYmd } from "./pickers";
@@ -97,14 +97,34 @@ export function ResetPasswordButton({ ownerId }: { ownerId: string }) {
 }
 
 /** Kunci lisensi hanya ditampilkan sekali — tampilkan dengan tombol salin & kirim WA. */
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://booth.sissi.id").replace(/\/+$/, "");
+
+/** Pesan WhatsApp ke pemilik berisi kunci lisensi: cara pasang, untuk berapa booth, dan kunci baru bisa dibuat sendiri
+ *  di dashboard (menu Langganan) bila hilang / pindah laptop. */
+function keyMessage(owner: OwnerProfile, key: string, d: Record<string, string>) {
+  const paket = d.plan ? `Paket ${TIER_LABEL[d.tier ?? "pro"] ?? "Pro"} · ${PLAN_LABEL[d.plan] ?? d.plan}` : "";
+  const sampai = d.ends_at ? `, berlaku sampai ${date(d.ends_at)}` : "";
+  const booth = d.max_devices ? ` untuk ${d.max_devices} booth` : "";
+  return [
+    d.rotated
+      ? `Halo ${owner.name}, ini kunci lisensi Sissi Booth kamu yang *baru*. Kunci lama sudah tidak bisa dipakai untuk aktivasi; booth yang sudah aktif tetap jalan.`
+      : `Halo ${owner.name}, lisensi Sissi Booth kamu sudah aktif${paket ? ` (${paket}${sampai})` : ""}.`,
+    "",
+    "Kunci lisensi:",
+    key,
+    "",
+    "Cara pasang di laptop booth:",
+    "1. Buka aplikasi Sissi Booth, ketuk pojok kanan atas layar 5× lalu masukkan PIN admin (bawaan: 123456).",
+    "2. Buka menu Lisensi, tempel kunci di atas, isi nama booth, tekan AKTIFKAN.",
+    "",
+    `Kunci ini bisa dipakai${booth}. Simpan baik-baik ya, kunci tidak bisa dilihat lagi.`,
+    `Kalau kunci hilang atau mau pindah laptop: lepas lisensi di laptop lama (aplikasi › Lisensi › LEPAS LISENSI), lalu buat kunci baru sendiri di dashboard ${SITE}/dashboard/langganan (menu Langganan › Kunci baru). Masuk dengan email ${owner.email}.`,
+  ].join("\n");
+}
+
 function KeyResult({ s, owner, onClose }: { s: ActionState; owner?: OwnerProfile; onClose: () => void }) {
   const key = s.data?.key ?? "";
-  const wa = owner
-    ? waLink(
-        owner.phone,
-        `Halo ${owner.name}, ini kunci lisensi Sissi Booth kamu:\n\n${key}\n\nCara aktivasi: buka aplikasi Sissi Booth › Admin › Lisensi › tempel kunci › AKTIFKAN.\nDashboard: https://booth.sissi.id/dashboard (masuk dengan email ${owner.email}).`,
-      )
-    : null;
+  const wa = owner ? waLink(owner.phone, keyMessage(owner, key, s.data ?? {})) : null;
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm">{s.message} Simpan sekarang — kunci ini <b>tidak bisa dilihat lagi</b> setelah dialog ditutup.</p>
