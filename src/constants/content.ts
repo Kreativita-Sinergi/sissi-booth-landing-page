@@ -75,9 +75,11 @@ export const steps = {
 export const themes = {
   kicker: "TEMA BOOTH",
   title: "Ganti suasana booth sekali klik",
-  body: "Tema mengubah seluruh tampilan booth — layar tunggu, huruf, warna tombol, sampai susunan — dan bisa beda di tiap booth. Ini sebagian katalog yang siap dipakai; terus bertambah.",
-  all: "Semua",
-  countLabel: "tema",
+  body: "Tema mengubah seluruh tampilan booth — layar tunggu, huruf, warna tombol, sampai susunan — dan bisa beda di tiap booth. Pilih kategori untuk melihat contohnya.",
+  /** Maks. tema per kategori yang ditampilkan. */
+  perCategory: 9,
+  more: "Masih banyak lagi — katalog tema terus bertambah, dan kamu juga bisa request atau bikin sendiri.",
+  moreCta: { label: "Request tema custom", href: "#kontak" },
   note: "Tampilan asli aplikasi Sissi Booth (bukan mockup). Tiap tema punya versi layar mendatar & tegak.",
 };
 
@@ -86,9 +88,6 @@ export const templates = {
   kicker: "TEMPLATE CETAK",
   title: "Bingkai cetak siap pakai",
   body: "Template bingkai untuk strip 2×6 & kartu 4R, lengkap dengan bentuk foto, hiasan, dan tulisan. Muncul otomatis di booth; pemilik tinggal pilih yang tampil.",
-  all: "Semua ukuran",
-  sizes: ["Strip 2×6", "4R"],
-  countLabel: "template",
   paper: "Ukuran kertas: strip 2×6, 4R (4×6), serta 5×7 & 6×8 untuk printer DNP — tegak maupun mendatar.",
 };
 
@@ -206,18 +205,85 @@ export const selling = {
   ],
 };
 
-/** Perangkat yang didukung. */
-export type HardwareIcon = "laptop" | "camera" | "printer" | "paper";
-export const hardware = {
-  kicker: "PERANGKAT",
-  title: "Pakai perangkat yang kamu punya",
-  items: [
-    { icon: "laptop", title: "Laptop / PC", points: ["Windows & macOS", "Layar mendatar atau kiosk tegak", "Android & tablet menyusul"] },
-    { icon: "camera", title: "Kamera", points: ["Webcam & capture card (HDMI)", "Mirrorless/DSLR lewat USB: Sony, Canon, Nikon", "HP sebagai kamera"] },
-    { icon: "printer", title: "Printer foto", points: ["Printer dye-sub: DNP, HiTi, Mitsubishi, Kodak", "Canon SELPHY", "Printer yang terpasang di sistem"] },
-    { icon: "paper", title: "Ukuran kertas", points: ["Strip 2×6 (4R dipotong dua)", "4R / 4×6", "5×7 & 6×8 (printer DNP)", "Kalibrasi posisi & skala cetak"] },
-  ] satisfies { icon: HardwareIcon; title: string; points: string[] }[],
-  note: "Pakai perangkat lain? Hubungi tim Sissi untuk dicek kecocokannya sebelum acara.",
+/** Rekomendasi perangkat — HANYA yang sudah didukung kode aplikasi (lihat fotobox-app: core/camera, core/printing). */
+export type DeviceStatus = "tested" | "supported";
+export const devices = {
+  kicker: "REKOMENDASI PERANGKAT",
+  title: "Kamera & printer yang cocok",
+  body: "Pakai yang sudah kamu punya, atau mulai dari rekomendasi ini. Semua terhubung ke laptop/PC Windows atau macOS yang menjalankan Sissi Booth.",
+  status: { tested: "Teruji", supported: "Didukung" } satisfies Record<DeviceStatus, string>,
+  groups: [
+    {
+      title: "Kamera",
+      items: [
+        {
+          name: "Sony mirrorless (α7C, α7 III/IV, α6400, ZV-E10, …)",
+          how: "Kabel USB — live view + jepret foto resolusi penuh",
+          note: "Pilihan utama. Sony α7C sudah diuji langsung.",
+          status: "tested",
+        },
+        {
+          name: "Canon EOS (R50, R10, R6, M50, 90D, 200D, …)",
+          how: "Kabel USB — live view + jepret resolusi penuh",
+          note: "Atau lewat HDMI capture card.",
+          status: "supported",
+        },
+        {
+          name: "Nikon (Z5, Z6, Z50, Zfc, D750, D7500, …)",
+          how: "Kabel USB — live view + jepret resolusi penuh",
+          note: "Atau lewat HDMI capture card.",
+          status: "supported",
+        },
+        {
+          name: "Kamera apa pun + HDMI capture card",
+          how: "Keluaran HDMI bersih (mis. Fujifilm, Panasonic)",
+          note: "Foto diambil dari video (maks. 4K).",
+          status: "supported",
+        },
+        {
+          name: "Webcam USB (mis. Logitech C920 / Brio)",
+          how: "Colok & pakai — paling murah untuk mulai",
+          note: "Cocok untuk booth kecil & kiosk.",
+          status: "supported",
+        },
+      ],
+    },
+    {
+      title: "Printer foto",
+      items: [
+        {
+          name: "DNP DS-RX1HS / DS620",
+          how: "Dye-sub, standar photobooth komersial",
+          note: "Strip 2×6 (potong otomatis), 4R, 5×7, 6×8.",
+          status: "supported",
+        },
+        {
+          name: "Canon SELPHY CP1300 / CP1500",
+          how: "Dye-sub ringkas, mudah dibawa",
+          note: "Kartu 4R; strip dicetak 2 per lembar lalu dipotong.",
+          status: "supported",
+        },
+        {
+          name: "HiTi, Mitsubishi, Kodak photo printer",
+          how: "Dye-sub komersial lain",
+          note: "Selama terpasang sebagai printer di Windows/macOS.",
+          status: "supported",
+        },
+      ],
+    },
+    {
+      title: "Laptop / PC",
+      items: [
+        {
+          name: "Laptop/PC Windows 10/11 atau MacBook",
+          how: "Layar mendatar, atau monitor/kiosk tegak",
+          note: "Disarankan RAM 8 GB, port USB untuk kamera & printer.",
+          status: "supported",
+        },
+      ],
+    },
+  ] satisfies { title: string; items: { name: string; how: string; note: string; status: DeviceStatus }[] }[],
+  note: "\"Didukung\" = sudah ada di aplikasi; uji dulu perangkatmu sebelum acara — tim Sissi siap bantu cek lewat WhatsApp.",
 };
 
 export const offline = {
@@ -358,7 +424,33 @@ export const notFoundPage = {
 };
 
 export const footer = {
-  tagline: "Aplikasi photobooth fleksibel: banyak tema, template cetak, desain sendiri",
+  description: "Aplikasi photobooth untuk usaha photobox & vendor event: banyak tema booth, template cetak siap pakai, dan desain sendiri — tetap jalan tanpa internet.",
+  company: "PT. Sissi Kreatif Teknologi",
+  rights: "Hak cipta dilindungi.",
+  backToTop: "Kembali ke atas",
+  city: "Pekanbaru, Riau",
+  columns: [
+    {
+      title: "Produk",
+      links: [
+        { label: "Tema booth", href: "/#tema" },
+        { label: "Template cetak", href: "/#template" },
+        { label: "Fitur", href: "/#fitur" },
+        { label: "Perangkat", href: "/#perangkat" },
+        { label: "Paket", href: "/#paket" },
+      ],
+    },
+    {
+      title: "Bantuan",
+      links: [
+        { label: "Panduan", href: "/panduan" },
+        { label: "FAQ", href: "/#faq" },
+        { label: "Minta demo", href: "/#kontak" },
+        { label: "Sissi.id", href: "https://sissi.id" },
+      ],
+    },
+  ],
+  contactTitle: "Kontak",
   // Konstan (bukan new Date()): halaman diprerender statis.
   year: 2026,
 };

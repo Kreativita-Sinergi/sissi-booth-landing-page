@@ -16,6 +16,11 @@ _Tidak ada._
 
 ## Selesai
 
+- **2026-10-17** · Claude Opus 5.5 · Landing (masukan pemilik): logo seukuran sissi.id (`h-6` + "Booth" kecil); footer ala
+  sissi.id (deskripsi, kolom Produk/Bantuan/Kontak, hak cipta, kembali ke atas; logo terang resmi `sissi-logo-light.svg`);
+  galeri tema **per kategori** (maks. 9, "Masih banyak lagi" + request custom); galeri template **semua ukuran tanpa
+  filter**; section **Rekomendasi perangkat** (kamera/printer/laptop, label jujur Teruji vs Didukung sesuai kode aplikasi:
+  Sony teruji; Canon/Nikon USB, HDMI capture, webcam, DNP/SELPHY/printer sistem didukung — belum uji fisik).
 - **2026-10-17** · Claude Opus 5.5 · **Landing tidak lagi Sticker Bomb** (keputusan pemilik): gaya umum — latar putih/abu,
   aksen oranye merek (`brand`), logo Sissi resmi + "Booth", huruf Plus Jakarta Sans, kartu garis tipis + bayangan lembut,
   bayangan contoh template tipis. Komponen bersama (`Button`, `Chip`, `StickerBox`, `Section`, `Marks`, `Devices`, `Logo`)
