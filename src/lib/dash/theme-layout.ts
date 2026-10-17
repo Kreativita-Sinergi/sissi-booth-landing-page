@@ -116,7 +116,8 @@ export const STRIP_MODELS: StripModel[] = [
   { key: "pasangan", label: "Sepasang strip", frame: "strip", n: 4, w: 200, h: 600, text: "SISSI BOOTH · FOTO SERU", pair: true },
   { key: "grid4", label: "4R · 4 foto", frame: "grid", n: 4, w: 360, h: 540, text: "SISSI BOOTH" },
   { key: "dua", label: "4R · 2 foto", frame: "strip", n: 2, w: 360, h: 540, text: "SISSI BOOTH" },
-  { key: "lanskap", label: "4R mendatar", frame: "landscape", n: 2, w: 540, h: 360, text: "SISSI BOOTH" },
+  // "4R mendatar" (frame landscape, 2 foto berdampingan) disembunyikan 2026-10-17 — jarang dipakai; tema lama yang
+  // memakainya tetap tampil (renderer web & aplikasi masih mendukung), mode mudah menggantinya ke "Sepasang strip".
   { key: "polaroid", label: "Polaroid", frame: "polaroid", n: 1, w: 320, h: 390, text: "momen seru hari ini" },
 ];
 

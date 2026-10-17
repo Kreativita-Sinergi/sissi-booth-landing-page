@@ -139,7 +139,9 @@ function Strip({ e, ink, assets }: { e: ThemeElement; ink: string; assets: Recor
   const photo = e.photo ?? "camera";
   const imgs = (e.images ?? []).map((id) => assets[id]).filter(Boolean);
   const polaroid = frame === "polaroid";
-  const slots = (polaroid ? colors.slice(0, 1) : colors).map((c, i) => (
+  // Kisi 2×2 selalu 4 kotak (sama dengan aplikasi): warna diulang bila kurang.
+  const fill = frame === "grid" && colors.length < 4 ? [0, 1, 2, 3].map((i) => colors[i % colors.length]) : colors;
+  const slots = (polaroid ? colors.slice(0, 1) : fill).map((c, i) => (
     <div key={i} className="relative min-h-0 min-w-0 overflow-hidden [container-type:size]" style={{ background: c, borderRadius: polaroid ? 4 * s : 8 * s, border: `${Math.max(2, 3 * s)}px solid ${ink}`, flex: frame === "grid" ? undefined : 1 }}>
       <SlotFill photo={photo} ink={ink} url={imgs.length ? imgs[i % imgs.length] : undefined} />
     </div>

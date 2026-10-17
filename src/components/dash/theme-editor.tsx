@@ -1695,12 +1695,13 @@ function ElementPanel({
         <Section title="Contoh foto">
           <div className="flex flex-col gap-1.5 text-xs font-medium text-subtle">
             Bentuk
-            <div className="grid grid-cols-4 gap-1.5">
+            <div className={cn("grid gap-1.5", e.frame === "landscape" ? "grid-cols-4" : "grid-cols-3")}>
               {(
                 [
                   ["strip", "Strip"],
                   ["grid", "4R kisi"],
-                  ["landscape", "Mendatar"],
+                  // "Mendatar" disembunyikan (jarang dipakai); tetap tampil bila elemen ini masih memakainya.
+                  ...(e.frame === "landscape" ? ([["landscape", "Mendatar"]] as const) : []),
                   ["polaroid", "Polaroid"],
                 ] as const
               ).map(([f, label]) => (
