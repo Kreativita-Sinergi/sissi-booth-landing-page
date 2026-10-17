@@ -1,24 +1,28 @@
-import { Camera, Laptop, Printer, Video, Webcam, type LucideIcon } from "lucide-react";
 import { type DeviceIcon, devices } from "@/constants/content";
+import { showcaseTemplates } from "@/constants/showcase";
+import { DeviceArt } from "../shared/DeviceArt";
 import { Section } from "../shared/Section";
 
-const icons: Record<DeviceIcon, LucideIcon> = { printer: Printer, selphy: Printer, camera: Camera, hdmi: Video, webcam: Webcam, laptop: Laptop };
 const tints: Record<DeviceIcon, string> = {
-  printer: "from-brand-soft to-white text-brand",
-  selphy: "from-brand-soft to-white text-brand",
-  camera: "from-[#eef4ff] to-white text-booth-blue",
-  hdmi: "from-[#eef4ff] to-white text-booth-blue",
-  webcam: "from-[#eef4ff] to-white text-booth-blue",
-  laptop: "from-canvas to-white text-charcoal",
+  printer: "from-brand-soft/70",
+  selphy: "from-brand-soft/70",
+  camera: "from-[#eef4ff]",
+  hdmi: "from-[#eef4ff]",
+  webcam: "from-[#eef4ff]",
+  laptop: "from-canvas",
+};
+const printSrc = (name?: string) => {
+  const t = showcaseTemplates.find((x) => x.name === name);
+  return t ? `/showcase/template/${t.id}.webp` : undefined;
 };
 
 /** Perangkat yang bisa disambungkan (pola ourbooth): baris merek + kartu per jenis perangkat. */
 export function Hardware() {
   return (
     <Section id="perangkat" kicker={devices.kicker} title={devices.title} body={devices.body}>
-      <div className="mb-12 flex flex-col gap-4 md:items-center">
+      <div className="mb-12 flex flex-col gap-3">
         {(["printer", "camera"] as const).map((k) => (
-          <div key={k} className="flex flex-wrap items-center gap-x-6 gap-y-2 md:justify-center">
+          <div key={k} className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span className="w-16 text-xs font-semibold uppercase tracking-wider text-subtle">{devices.brandsLabel[k]}</span>
             {devices.brands[k].map((b) => (
               <span key={b} className="text-lg font-bold tracking-tight text-charcoal/70">
@@ -30,11 +34,10 @@ export function Hardware() {
       </div>
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {devices.items.map((d) => {
-          const Icon = icons[d.icon];
           return (
             <li key={d.title} className="flex flex-col overflow-hidden rounded-2xl border border-edge bg-white shadow-soft">
-              <div className={`flex h-36 items-center justify-center bg-gradient-to-b ${tints[d.icon]}`}>
-                <Icon aria-hidden className="size-14" strokeWidth={1.4} />
+              <div className={`flex h-44 items-center justify-center bg-gradient-to-b to-white px-4 pt-3 ${tints[d.icon]}`}>
+                <DeviceArt kind={d.icon} print={printSrc("print" in d ? d.print : undefined)} screen={"screen" in d ? `/showcase/tema/${d.screen}.webp` : undefined} />
               </div>
               <div className="flex flex-1 flex-col gap-1 p-6">
                 <p className="text-xs font-semibold uppercase tracking-wider text-brand">{d.category}</p>
@@ -53,7 +56,7 @@ export function Hardware() {
           );
         })}
       </ul>
-      <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-subtle">{devices.note}</p>
+      <p className="mt-8 max-w-2xl text-sm text-subtle">{devices.note}</p>
     </Section>
   );
 }

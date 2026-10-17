@@ -11,7 +11,6 @@ import { Features } from "@/components/sections/Features";
 import { Hardware } from "@/components/sections/Hardware";
 import { Hero } from "@/components/sections/Hero";
 import { HowItWorks } from "@/components/sections/HowItWorks";
-import { Marquee } from "@/components/sections/Marquee";
 import { Modes } from "@/components/sections/Modes";
 import { Offline } from "@/components/sections/Offline";
 import { Plans } from "@/components/sections/Plans";
@@ -31,7 +30,6 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Marquee />
         <ThemeGallery />
         <TemplateGallery />
         <Ways />

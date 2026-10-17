@@ -23,7 +23,7 @@ export function ThemeGallery() {
           </li>
         ))}
       </ul>
-      <div className="mt-12 flex flex-col items-center gap-4 text-center">
+      <div className="mt-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-xl font-medium">{themes.more}</p>
         <Button href={themes.moreCta.href} variant="secondary" arrow>
           {themes.moreCta.label}

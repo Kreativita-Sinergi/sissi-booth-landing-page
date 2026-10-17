@@ -2,12 +2,10 @@ import { Check } from "lucide-react";
 import type { Accent } from "@/constants/content";
 import { cn } from "./cn";
 
-/** Lingkaran centang (oranye lembut). */
+/** Tanda centang kecil oranye. */
 export function CheckMark({ className }: { className?: string }) {
   return (
-    <span className={cn("inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand", className)}>
-      <Check aria-hidden className="size-3.5" strokeWidth={3} />
-    </span>
+    <Check aria-hidden className={cn("mt-1 size-4 shrink-0 text-brand", className)} strokeWidth={2.5} />
   );
 }
 

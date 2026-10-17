@@ -8,7 +8,6 @@ export function Contact() {
     <section id="kontak" className="scroll-mt-20 bg-white py-16 md:py-24">
       <Container>
         <div className="relative overflow-hidden rounded-3xl bg-charcoal px-6 py-12 text-white md:px-14 md:py-16">
-          <div aria-hidden className="absolute -right-24 -top-24 size-80 rounded-full bg-brand/25 blur-3xl" />
           <div className="relative flex max-w-2xl flex-col items-start gap-6">
             <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
               {contact.title} <span className="text-brand">{contact.highlight}</span>

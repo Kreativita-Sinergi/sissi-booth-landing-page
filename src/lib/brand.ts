@@ -1,16 +1,13 @@
 /**
- * Warna merek untuk gambar yang dibuat saat build (ikon & pratinjau tautan).
- * ImageResponse tidak membaca CSS/Tailwind, jadi warna merek diulang di sini
- * (harus sama dengan `@theme` di globals.css).
+ * Warna merek untuk gambar yang dibuat saat build (pratinjau tautan & ikon).
+ * ImageResponse tidak membaca CSS/Tailwind, jadi warna diulang di sini (harus sama dengan `@theme` globals.css).
  */
 export const brand = {
-  yellow: "#ffe24a",
-  ink: "#111111",
-  pink: "#ff5fa2",
-  blue: "#3d7bff",
-  green: "#3ddc84",
-  orange: "#ff8a3d",
-  lilac: "#b69cff",
+  orange: "#f1702c",
+  orangeSoft: "#fff1e8",
+  charcoal: "#292e31",
+  fg: "#101828",
+  subtle: "#667085",
+  edge: "#e4e7ec",
   white: "#ffffff",
 } as const;
-

@@ -2,7 +2,6 @@ import Image from "next/image";
 import { hero } from "@/constants/content";
 import { showcaseTemplates } from "@/constants/showcase";
 import { Button } from "../shared/Button";
-import { Chip } from "../shared/Chip";
 import { Container } from "../shared/Container";
 import { KioskMockup, LaptopMockup } from "../shared/Devices";
 import { Highlight } from "../shared/Stickers";
@@ -11,10 +10,9 @@ import { Highlight } from "../shared/Stickers";
 export function Hero() {
   const print = showcaseTemplates.find((t) => t.name === hero.printName) ?? showcaseTemplates[0];
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-brand-soft/70 via-white to-white">
+    <section className="relative overflow-hidden border-b border-edge bg-white">
       <Container className="relative grid items-center gap-14 py-14 md:py-20 lg:grid-cols-[1fr_1.1fr]">
         <div className="flex flex-col items-start gap-6">
-          <Chip accent="orange">{hero.kicker}</Chip>
           <h1 className="text-[clamp(40px,5.6vw,68px)] font-extrabold leading-[1.05] tracking-tight">
             {hero.title} <Highlight>{hero.highlight}</Highlight>
           </h1>
@@ -27,14 +25,7 @@ export function Hero() {
               {hero.secondary.label}
             </Button>
           </div>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-subtle">
-            {hero.badges.map((b) => (
-              <li key={b.label} className="flex items-center gap-2">
-                <span aria-hidden className="size-1.5 rounded-full bg-brand" />
-                {b.label}
-              </li>
-            ))}
-          </ul>
+          <p className="text-sm text-subtle">{hero.badges.map((b) => b.label).join(" · ")}</p>
         </div>
 
         <div className="relative mx-auto w-full max-w-[660px] pb-10">
@@ -48,11 +39,6 @@ export function Hero() {
             sizes="90px"
             className="absolute -left-3 top-[40%] hidden w-[13%] -rotate-6 rounded-sm shadow-lift sm:block"
           />
-          <span className="absolute -top-3 right-[6%] rounded-full border border-edge bg-white px-4 py-2 text-sm font-semibold shadow-lift">
-            <span aria-hidden className="mr-2 inline-block size-2 rounded-full bg-booth-green align-middle" />
-            {hero.sticker}
-          </span>
-          <span className="absolute bottom-0 left-[20%] rounded-full border border-edge bg-white px-4 py-2 text-sm font-semibold shadow-lift">{hero.pill}</span>
         </div>
       </Container>
     </section>

@@ -10,7 +10,7 @@ export const site = {
   company: "Sissi Kreatif Teknologi",
   title: "Sissi Booth · Aplikasi Photobooth untuk Bisnis",
   description:
-    "Aplikasi photobooth untuk usaha photobox & vendor event: 40+ tema booth, puluhan template cetak, atau desain sendiri. Tamu foto, bayar, cetak, dan ambil softcopy sendiri — tetap jalan walau internet putus.",
+    "Aplikasi photobooth untuk usaha photobox & vendor event: 40+ tema booth, puluhan template cetak, atau desain sendiri. Tamu foto, bayar, cetak, dan ambil softcopy sendiri, tetap jalan walau internet putus.",
   email: "sissikreatifteknologi@gmail.com",
   phone: "085161462806",
   whatsapp: "https://wa.me/6285161462806",
@@ -19,7 +19,7 @@ export const site = {
 /** Gambar pratinjau tautan (src/app/opengraph-image.tsx). */
 export const og = {
   alt: "Sissi Booth: aplikasi photobooth untuk usaha photobox & vendor event",
-  chips: ["40+ TEMA BOOTH", "TEMPLATE CETAK", "TANPA INTERNET"],
+  chips: ["40+ tema booth", "Template cetak", "Tanpa internet"],
 };
 
 /** Diawali `/` agar tetap jalan dari halaman lain (mis. /panduan). */
@@ -39,7 +39,7 @@ export const hero = {
   kicker: "APLIKASI PHOTOBOOTH UNTUK BISNIS",
   title: "Satu booth,",
   highlight: "seribu gaya.",
-  body: "Ganti tampilan booth tiap acara: pilih dari 40+ tema & puluhan template cetak, minta desain custom, atau bikin sendiri. Tamu foto, bayar, cetak, dan ambil softcopy sendiri — tetap jalan tanpa internet.",
+  body: "Ganti tampilan booth tiap acara: pilih dari 40+ tema & puluhan template cetak, minta desain custom, atau bikin sendiri. Tamu foto, bayar, cetak, dan ambil softcopy sendiri. Tetap jalan tanpa internet.",
   primary: { label: "Minta demo", href: "#kontak" },
   secondary: { label: "Lihat tema", href: "#tema" },
   badges: [
@@ -75,10 +75,10 @@ export const steps = {
 export const themes = {
   kicker: "TEMA BOOTH",
   title: "Ganti suasana booth sekali klik",
-  body: "Tema mengubah seluruh tampilan booth — layar tunggu, huruf, warna tombol, sampai susunan — dan bisa beda di tiap booth.",
+  body: "Satu tema mengubah layar tunggu, huruf, warna tombol, dan susunan booth. Tiap booth boleh pakai tema berbeda.",
   /** Tema yang ditampilkan (maks. 9, satu per kategori agar beragam). */
   picks: ["kawaii-pink", "garden-blush", "balon-ceria", "toga-navy", "korporat-gelap", "neon-party", "vaporwave", "ketupat-hijau", "kembang-api"],
-  more: "Masih banyak lagi — 40+ tema di 12 kategori, terus bertambah. Bisa juga request atau bikin sendiri.",
+  more: "Ini baru sebagian. Ada 40+ tema di 12 kategori, dan kamu bisa request atau bikin sendiri.",
   moreCta: { label: "Request tema custom", href: "#kontak" },
 };
 
@@ -89,8 +89,8 @@ export const templates = {
   body: "Template bingkai untuk strip 2×6 & kartu 4R, lengkap dengan bentuk foto, hiasan, dan tulisan. Muncul otomatis di booth; pemilik tinggal pilih yang tampil.",
   /** Template yang ditampilkan (nama di showcase.ts). */
   picks: ["Konfeti Ceria", "Mawar Blush", "Mawar Putih", "Balon Warna", "Balon Langit", "Lempar Toga", "Lampu Natal", "Awan Pink", "Langit Pink", "Bokeh Warna"],
-  more: "Masih banyak lagi untuk wedding, ulang tahun, wisuda, corporate, lebaran, pesta, dan lainnya.",
-  paper: "Ukuran kertas: strip 2×6, 4R (4×6), serta 5×7 & 6×8 untuk printer DNP — tegak maupun mendatar.",
+  more: "Masih ada template untuk wedding, ulang tahun, wisuda, corporate, lebaran, pesta, dan lainnya.",
+  paper: "Ukuran kertas: strip 2×6, 4R (4×6), serta 5×7 & 6×8 untuk printer DNP, tegak maupun mendatar.",
 };
 
 /** Tiga cara punya tampilan sendiri. */
@@ -135,7 +135,7 @@ export const editors = {
       points: [
         "Seret & susun tulisan, tombol MULAI, stiker, gambar, contoh foto",
         "Atur latar, huruf, warna, garis, bayangan & arah bayangan",
-        "Layar mendatar & tegak — tegak bisa disusun otomatis",
+        "Layar mendatar & tegak; versi tegak bisa disusun otomatis",
         "Mode mudah buat yang mau cepat; mode lanjutan buat yang mau bebas",
       ],
     },
@@ -147,7 +147,7 @@ export const editors = {
         "Unggah desain dari Canva/Photoshop, lubang foto terdeteksi otomatis",
         "Bentuk foto bebas: kotak, bulat, hati, bintang, sampai gambar tangan",
         "Tambah hiasan PNG di atas foto, atur lapisan seperti Photoshop",
-        "Strip 2×6, 4R, 5×7 & 6×8 — tegak atau mendatar",
+        "Strip 2×6, 4R, 5×7 & 6×8, tegak atau mendatar",
       ],
     },
   ],
@@ -167,7 +167,7 @@ export const features = {
   },
   items: [
     { title: "Kamera bebas", body: "Webcam, capture card, sampai kamera mirrorless/DSLR lewat USB.", icon: "camera", accent: "pink" },
-    { title: "Layout fleksibel", body: "Strip, grid, satu foto besar, sampai layout mendatar — mengikuti template.", icon: "layout", accent: "blue" },
+    { title: "Layout fleksibel", body: "Strip, grid, satu foto besar, sampai layout mendatar, mengikuti template.", icon: "layout", accent: "blue" },
     { title: "Cetak kilat", body: "Strip 2×6, 4R, 5×7, 6×8 dengan kalibrasi posisi cetak.", icon: "printer", accent: "white" },
     { title: "GIF boomerang", body: "Animasi lucu dari pose-pose tamu, ikut terkirim ke HP.", icon: "gif", accent: "lilac" },
     { title: "Nama & logo acara", body: "Tercetak di tiap strip; bingkai bisa beda tiap acara.", icon: "frame", accent: "green" },
@@ -201,7 +201,7 @@ export const selling = {
   alt: "Layar Bayar Sissi Booth: paket, lembar tambahan, dan cara bayar",
   items: [
     { title: "Paket & lembar tambahan", body: "Atur paket (harga + jumlah lembar), harga lembar tambahan, dan batas per sesi. Tamu bisa tambah cetak di akhir." },
-    { title: "Tunai lewat kasir", body: "Kasir masukkan PIN di booth — transaksi tercatat atas nama operator, rekap tunainya ada di dashboard." },
+    { title: "Tunai lewat kasir", body: "Kasir masukkan PIN di booth. Transaksi tercatat atas nama operator dan masuk rekap tunai." },
     { title: "Kode tiket & diskon", body: "Jual tiket di kasir/pintu masuk, tamu ketik kodenya di booth. Kode diskon untuk promo. Tetap dicek tanpa internet." },
     { title: "QRIS", body: "Tamu scan & bayar sendiri (penyedia pembayaran segera tersambung)." },
   ],
@@ -220,14 +220,14 @@ export const devices = {
   },
   rowLabels: { connect: "Sambung", result: "Hasil" },
   items: [
-    { icon: "printer", category: "Printer", title: "Printer foto profesional", models: "DNP DS-RX1HS · DS620 · HiTi · Mitsubishi · Kodak", connect: "USB, driver printer bawaan pabrik", result: "Strip 2×6, 4R, 5×7, 6×8" },
-    { icon: "selphy", category: "Printer", title: "Canon SELPHY", models: "CP1300 · CP1500", connect: "USB, driver printer Canon", result: "Kartu 4R · strip dicetak 2 per lembar" },
+    { icon: "printer", print: "Mawar Blush", category: "Printer", title: "Printer foto profesional", models: "DNP DS-RX1HS · DS620 · HiTi · Mitsubishi · Kodak", connect: "USB, driver printer bawaan pabrik", result: "Strip 2×6, 4R, 5×7, 6×8" },
+    { icon: "selphy", print: "Balon Langit", category: "Printer", title: "Canon SELPHY", models: "CP1300 · CP1500", connect: "USB, driver printer Canon", result: "Kartu 4R · strip dicetak 2 per lembar" },
     { icon: "camera", category: "Kamera", title: "Sony · Canon · Nikon", models: "Mirrorless & DSLR (α7C, α6400, EOS R50, Z50, …)", connect: "Kabel USB, live view langsung", result: "Foto resolusi penuh dari kamera" },
     { icon: "hdmi", category: "Kamera", title: "HDMI capture card", models: "Kamera apa pun dengan HDMI bersih (Fujifilm, Panasonic, …)", connect: "Capture card USB", result: "Foto dari video, hingga 4K" },
     { icon: "webcam", category: "Kamera", title: "Webcam USB", models: "Logitech C920 · Brio · dan webcam USB lain", connect: "Colok & pakai", result: "Paling hemat untuk mulai" },
-    { icon: "laptop", category: "Komputer", title: "Laptop / PC", models: "Windows 10/11 · macOS", connect: "Layar mendatar atau kiosk tegak", result: "Disarankan RAM 8 GB & port USB" },
-  ] satisfies { icon: DeviceIcon; category: string; title: string; models: string; connect: string; result: string }[],
-  note: "Dukungan bisa berbeda per model & driver — sebaiknya uji perangkatmu sebelum acara, tim Sissi siap bantu cek. Merek adalah milik pemiliknya masing-masing.",
+    { icon: "laptop", screen: "kawaii-pink", category: "Komputer", title: "Laptop / PC", models: "Windows 10/11 · macOS", connect: "Layar mendatar atau kiosk tegak", result: "Disarankan RAM 8 GB & port USB" },
+  ] satisfies { icon: DeviceIcon; print?: string; screen?: string; category: string; title: string; models: string; connect: string; result: string }[],
+  note: "Dukungan bisa berbeda per model & driver. Uji perangkatmu sebelum acara; tim Sissi siap bantu cek. Merek adalah milik pemiliknya masing-masing.",
 };
 
 export const offline = {
@@ -249,7 +249,7 @@ export const dashboard = {
   points: [
     "Pendapatan, keuntungan, transaksi & lembar tercetak per hari",
     "Rekap tunai per operator, kode tiket & diskon",
-    "Atur tema & template per booth — booth ikut berubah otomatis",
+    "Atur tema & template per booth, booth ikut berubah otomatis",
     "Galeri online tamu, acara, dan banyak booth dalam satu akun",
     "Panel admin di booth tetap ada, terkunci PIN",
   ],
@@ -277,7 +277,7 @@ export const comparison = {
     {
       label: "Tamu bayar",
       manual: { text: "Operator terima tunai, catat manual" },
-      ours: { text: "Paket, tunai ber-PIN, tiket, diskon — tercatat otomatis", ok: true },
+      ours: { text: "Paket, tunai ber-PIN, tiket, diskon, tercatat otomatis", ok: true },
     },
     {
       label: "Kirim softcopy",
@@ -315,7 +315,7 @@ export const audience = {
     { label: "Kafe & restoran", accent: "green", tilt: -2, use: "Booth di pojok kafe, tamu bayar sendiri, jadi pemasukan tambahan.", mode: "Kiosk", plan: "Bulanan" },
     { label: "Mal & tempat wisata", accent: "blue", tilt: 4, use: "Tema musiman (lebaran, natal, tahun baru) tanpa ganti perangkat.", mode: "Kiosk", plan: "Tahunan" },
     { label: "Brand activation", accent: "orange", tilt: -3, use: "Tema & template custom sesuai brand, softcopy dibagikan tamu.", mode: "Event", plan: "Harian" },
-    { label: "Sekolah & kampus", accent: "lilac", tilt: 2, use: "Pensi, wisuda, sampai dies natalis — ada tema wisudanya.", mode: "Event", plan: "Harian" },
+    { label: "Sekolah & kampus", accent: "lilac", tilt: 2, use: "Pensi, wisuda, sampai dies natalis. Ada tema wisudanya juga.", mode: "Event", plan: "Harian" },
   ] satisfies { label: string; accent: Accent; tilt: number; use: string; mode: string; plan: string }[],
   modeLabel: "Mode",
   planLabel: "Paket",
@@ -368,7 +368,7 @@ export const notFoundPage = {
 };
 
 export const footer = {
-  description: "Aplikasi photobooth untuk usaha photobox & vendor event: banyak tema booth, template cetak siap pakai, dan desain sendiri — tetap jalan tanpa internet.",
+  description: "Aplikasi photobooth untuk usaha photobox & vendor event: banyak tema booth, template cetak siap pakai, dan desain sendiri. Tetap jalan tanpa internet.",
   company: "PT. Sissi Kreatif Teknologi",
   rights: "Hak cipta dilindungi.",
   backToTop: "Kembali ke atas",

@@ -12,19 +12,19 @@ const tones: Record<Tone, string> = {
   ink: "bg-charcoal text-white",
 };
 
-/** Bagian halaman: latar, jarak baku, judul + kicker opsional. */
+/** Bagian halaman: latar, jarak baku, judul + keterangan (rata kiri). `kicker` disimpan di data tapi tidak ditampilkan. */
 export function Section({
   id,
   tone = "white",
-  kicker,
   title,
   body,
-  align = "center",
+  align = "left",
   className,
   children,
 }: {
   id?: string;
   tone?: Tone;
+  /** Tidak ditampilkan (dibiarkan agar pemanggil tetap valid). */
   kicker?: string;
   /** Tidak dipakai lagi (gaya lama); dibiarkan agar pemanggil tetap valid. */
   kickerAccent?: string;
@@ -38,10 +38,9 @@ export function Section({
   return (
     <section id={id} className={cn("scroll-mt-20 py-16 md:py-24", tones[tone], className)}>
       <Container>
-        {(kicker || title) && (
+        {title && (
           <header className={cn("mb-10 flex max-w-3xl flex-col gap-3 md:mb-14", align === "center" && "md:mx-auto md:items-center md:text-center")}>
-            {kicker && <p className={cn("text-sm font-semibold uppercase tracking-wider", dark ? "text-brand" : "text-brand")}>{kicker}</p>}
-            {title && <h2 className="text-3xl font-bold tracking-tight md:text-5xl md:leading-[1.1]">{title}</h2>}
+            {title && <h2 className="text-3xl font-bold tracking-tight md:text-[44px] md:leading-[1.1]">{title}</h2>}
             {body && <p className={cn("text-base md:text-lg", dark ? "text-white/70" : "text-subtle")}>{body}</p>}
           </header>
         )}

@@ -16,6 +16,11 @@ _Tidak ada._
 
 ## Selesai
 
+- **2026-10-17** · Claude Opus 5.5 · Landing: **ilustrasi perangkat** digambar sendiri (`shared/DeviceArt.tsx`; cetakan & layar =
+  gambar asli template/tema) menggantikan ikon; **favicon & ikon iOS = favicon resmi Sissi** (`app/icon.svg`,
+  `apple-icon.tsx`), pratinjau tautan (OG) gaya baru + Plus Jakarta Sans statis (`src/assets/fonts`, OFL). **Audit "AI slop"**:
+  hapus label kicker di tiap bagian (judul rata kiri), ikon dalam kotak pastel, marquee slogan, gradasi & label melayang di hero,
+  cahaya blur kontak, tanda pisah "—" berlebihan di copy; centang jadi tanda kecil; fitur = kartu Hias + deretan fitur.
 - **2026-10-17** · Claude Opus 5.5 · Landing: galeri tema = 9 tema pilihan (`themes.picks`, satu per kategori, tanpa filter)
   + "Masih banyak lagi"; template = 10 pilihan (`templates.picks`); section Perangkat ala ourbooth (baris merek + 6 kartu:
   printer profesional, SELPHY, Sony/Canon/Nikon USB, HDMI capture, webcam, laptop — Sambung/Hasil, tanpa label status).

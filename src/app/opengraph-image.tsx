@@ -1,62 +1,38 @@
 import { ImageResponse } from "next/og";
-import { hero, og, site } from "@/constants/content";
+import { hero, og } from "@/constants/content";
 import { brand, ogFonts, publicImage } from "@/lib/og";
 
 export const alt = og.alt;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const border = `5px solid ${brand.ink}`;
-const shadow = (n: number) => `${n}px ${n}px 0 0 ${brand.ink}`;
-
-/** Pratinjau tautan (WhatsApp, Instagram, Google): gaya Sticker Bomb 1200×630. */
+/** Pratinjau tautan (WhatsApp, Instagram, Google) 1200×630: logo, judul, poin, dan tema asli di laptop. */
 async function render() {
   "use cache"; // render sekali saat build (cacheComponents)
-  const screen = await publicImage("/screens/tunggu-p.png");
+  const [logo, screen] = await Promise.all([publicImage("/og/sissi-logo.png"), publicImage("/og/tema.png")]);
   const res = new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: brand.yellow, fontFamily: "Archivo", color: brand.ink, position: "relative" }}>
-        {/* Lingkaran dekoratif */}
-        <div style={{ position: "absolute", right: -140, top: -160, width: 560, height: 560, borderRadius: 999, border: `4px solid rgba(17,17,17,0.12)` }} />
-
-        {/* Kiri: logo, judul, poin */}
-        <div style={{ display: "flex", flexDirection: "column", padding: "60px 0 64px 72px", width: 800, flexShrink: 0 }}>
-          <div style={{ display: "flex", alignSelf: "flex-start", background: brand.pink, border, borderRadius: 999, padding: "6px 28px 12px", fontFamily: "Bagel", fontSize: 38, boxShadow: shadow(5) }}>
-            {site.name}
+      <div style={{ width: "100%", height: "100%", display: "flex", background: brand.white, fontFamily: "Jakarta", color: brand.fg }}>
+        <div style={{ display: "flex", flexDirection: "column", padding: "64px 0 64px 72px", width: 620, flexShrink: 0 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <img src={logo} width={124} height={40} alt="" />
+            <div style={{ display: "flex", fontSize: 26, fontWeight: 500, color: brand.subtle }}>Booth</div>
           </div>
-          <div style={{ display: "flex", marginTop: 40, fontFamily: "Bagel", fontSize: 96, lineHeight: 1, whiteSpace: "nowrap" }}>{hero.title}</div>
-          <div
-            style={{
-              display: "flex",
-              alignSelf: "flex-start",
-              marginTop: 14,
-              background: brand.green,
-              border: `6px solid ${brand.ink}`,
-              borderRadius: 28,
-              padding: "0 30px 14px",
-              fontFamily: "Bagel",
-              fontSize: 92,
-              lineHeight: 1.1,
-              whiteSpace: "nowrap",
-              boxShadow: shadow(10),
-              transform: "rotate(-2deg)",
-            }}
-          >
-            {hero.highlight}
+          <div style={{ display: "flex", flexDirection: "column", marginTop: 64, fontSize: 76, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2 }}>
+            <div style={{ display: "flex" }}>{hero.title}</div>
+            <div style={{ display: "flex", color: brand.orange }}>{hero.highlight}</div>
           </div>
-          <div style={{ display: "flex", marginTop: "auto", gap: 16 }}>
-            {og.chips.map((c, i) => (
-              <div key={c} style={{ display: "flex", background: brand.white, border: `4px solid ${brand.ink}`, borderRadius: 999, padding: "9px 18px", fontSize: 19, whiteSpace: "nowrap", flexShrink: 0, boxShadow: shadow(4), transform: `rotate(${i % 2 ? 2 : -2}deg)` }}>
+          <div style={{ display: "flex", marginTop: "auto", gap: 12, alignItems: "flex-start" }}>
+            {og.chips.map((c) => (
+              <div key={c} style={{ display: "flex", background: brand.orangeSoft, color: "#a8470f", borderRadius: 999, padding: "8px 18px", fontSize: 20, fontWeight: 500 }}>
                 {c}
               </div>
             ))}
           </div>
         </div>
-
-        {/* Kanan: layar kiosk */}
-        <div style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "center", position: "relative" }}>
-          <div style={{ display: "flex", padding: 14, background: brand.ink, borderRadius: 30, boxShadow: shadow(10), transform: "rotate(5deg)" }}>
-            <img src={screen} width={250} height={444} alt="" style={{ borderRadius: 18 }} />
+        <div style={{ display: "flex", flex: 1, alignItems: "center", paddingRight: 56 }}>
+          <div style={{ display: "flex", padding: 10, background: brand.charcoal, borderRadius: 20, boxShadow: "0 24px 48px -12px rgba(16,24,40,0.25)" }}>
+            <img src={screen} width={480} height={300} alt="" style={{ borderRadius: 10 }} />
           </div>
         </div>
       </div>
