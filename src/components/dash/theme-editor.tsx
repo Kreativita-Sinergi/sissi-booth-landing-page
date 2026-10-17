@@ -227,7 +227,7 @@ export function ThemeEditor({
   const [msg, setMsg] = useState<{ ok: boolean; text: string; list?: string[] } | null>(null);
   const [ask, setAsk] = useState<null | "leave" | "portrait">(null);
   const [keys, setKeys] = useState(false);
-  const [addPhoto, setAddPhoto] = useState<StripPhoto>("silhouette");
+  const [addPhoto, setAddPhoto] = useState<StripPhoto>("camera");
   const [restore, setRestore] = useState<{ draft: Draft; assets: Record<string, string> } | null>(null);
   const hist = useRef<{ past: Draft[]; future: Draft[] }>({ past: [], future: [] });
   const [hv, setHv] = useState({ past: 0, future: 0 });
@@ -1729,7 +1729,7 @@ function ElementPanel({
             Isi foto
             <div className="flex flex-wrap gap-1">
               {STRIP_PHOTOS.map((p) => (
-                <button key={p.value} type="button" aria-pressed={(e.photo ?? "silhouette") === p.value} onClick={() => patch({ photo: p.value })} className={cn("h-7 rounded-full px-2.5 text-xs font-medium ring-1 ring-inset", (e.photo ?? "silhouette") === p.value ? "bg-primary-soft text-primary ring-primary/30" : "text-subtle ring-edge-strong hover:text-fg")}>
+                <button key={p.value} type="button" aria-pressed={(e.photo ?? "camera") === p.value} onClick={() => patch({ photo: p.value })} className={cn("h-7 rounded-full px-2.5 text-xs font-medium ring-1 ring-inset", (e.photo ?? "camera") === p.value ? "bg-primary-soft text-primary ring-primary/30" : "text-subtle ring-edge-strong hover:text-fg")}>
                   {p.label}
                 </button>
               ))}

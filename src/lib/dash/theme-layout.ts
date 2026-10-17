@@ -121,17 +121,17 @@ export const STRIP_MODELS: StripModel[] = [
 ];
 
 export const STRIP_PHOTOS: { value: StripPhoto; label: string }[] = [
-  { value: "silhouette", label: "Siluet" },
-  { value: "plain", label: "Polos" },
   { value: "camera", label: "Ikon kamera" },
+  { value: "image", label: "Foto contoh" },
+  { value: "plain", label: "Polos" },
   { value: "smile", label: "Wajah ceria" },
-  { value: "image", label: "Foto sendiri" },
+  { value: "silhouette", label: "Siluet" },
 ];
 
 export const SLOT_COLORS = ["#FF5FA2", "#3D7BFF", "#3DDC84", "#FF8A3D"];
 
 /** Elemen contoh foto dari model, di tengah kanvas (sepasang = dua elemen miring). */
-export function stripElements(m: StripModel, o: Orientation, ink: string, photo: StripPhoto = "silhouette"): ThemeElement[] {
+export function stripElements(m: StripModel, o: Orientation, ink: string, photo: StripPhoto = "camera"): ThemeElement[] {
   const c = CANVAS[o];
   const base = (dx: number, rot: number, colors: string[]): ThemeElement => ({
     id: uid("strip"),

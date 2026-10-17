@@ -66,7 +66,7 @@ export const EASY_DEFAULT: EasyConfig = {
   art_image: null,
   strip_colors: ["#FF5FA2", "#3D7BFF", "#3DDC84", "#FF8A3D"],
   strip_model: "pasangan",
-  strip_photo: "silhouette",
+  strip_photo: "camera",
   strip_images: [],
   show_event: true,
   show_price: true,

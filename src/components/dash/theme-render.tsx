@@ -136,7 +136,7 @@ function Strip({ e, ink, assets }: { e: ThemeElement; ink: string; assets: Recor
   const frame = e.frame ?? "strip";
   const s = frame === "strip" ? Math.min(e.w / 260, e.h / 780) : Math.min(e.w, e.h) / 360;
   const colors = e.colors?.length ? e.colors : ["#FF5FA2"];
-  const photo = e.photo ?? "silhouette";
+  const photo = e.photo ?? "camera";
   const imgs = (e.images ?? []).map((id) => assets[id]).filter(Boolean);
   const polaroid = frame === "polaroid";
   const slots = (polaroid ? colors.slice(0, 1) : colors).map((c, i) => (

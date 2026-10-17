@@ -90,6 +90,12 @@ export const showcaseThemes: ShowcaseTheme[] = [
     "description": "Bersih & netral, satu warna aksen yang bisa diganti per booth."
   },
   {
+    "slug": "sticker-bomb",
+    "name": "Sticker Bomb",
+    "category": "umum",
+    "description": "Kuning ceria, garis tebal & bayangan keras — gaya awal Sissi Booth."
+  },
+  {
     "slug": "garden-blush",
     "name": "Garden Blush",
     "category": "wedding",
