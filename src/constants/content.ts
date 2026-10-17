@@ -19,7 +19,7 @@ export const site = {
 /** Gambar pratinjau tautan (src/app/opengraph-image.tsx). */
 export const og = {
   alt: "Sissi Booth: aplikasi photobooth untuk usaha photobox & vendor event",
-  chips: ["40+ tema booth", "Template cetak", "Tanpa internet"],
+  chips: ["40+ tema booth", "Template cetak", "Jalan tanpa internet"],
 };
 
 /** Diawali `/` agar tetap jalan dari halaman lain (mis. /panduan). */
@@ -44,7 +44,7 @@ export const hero = {
   badges: [
     { label: "40+ tema booth", dot: "pink" },
     { label: "Template strip & 4R", dot: "blue" },
-    { label: "Tanpa internet", dot: "green" },
+    { label: "Tetap jalan tanpa internet", dot: "green" },
   ] satisfies { label: string; dot: Accent }[],
   /** Contoh tema di mockup hero (slug di public/showcase/tema). */
   laptopTheme: "kawaii-pink",
