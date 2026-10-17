@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { cn } from "@/components/shared/cn";
+import { FORMAT_KEYS, FORMATS } from "@/lib/dash/template";
 import type { TemplateCategory } from "@/lib/dash/types";
 import { FilterSelect } from "./client";
 import { SearchBox } from "./search";
 
-/** Baris filter daftar template: sumber (opsional), kategori, cari. Parameter URL dipertahankan. */
+/** Baris filter daftar template: sumber (opsional), kategori, ukuran frame, cari. Parameter URL dipertahankan. */
 export function TemplateFilters({
   base,
   sp,
@@ -21,6 +22,7 @@ export function TemplateFilters({
     const q = new URLSearchParams();
     if (source !== "all") q.set("source", source);
     if (sp.category) q.set("category", sp.category);
+    if (sp.format) q.set("format", sp.format);
     if (sp.q) q.set("q", sp.q);
     const s = q.toString();
     return s ? `${base}?${s}` : base;
@@ -48,8 +50,14 @@ export function TemplateFilters({
           label="Kategori"
           options={[{ value: "", label: "Semua kategori" }, ...categories.map((c) => ({ value: c.slug, label: `${c.name} (${c.templates})` }))]}
         />
+        <FilterSelect
+          name="format"
+          value={sp.format ?? ""}
+          label="Ukuran frame"
+          options={[{ value: "", label: "Semua ukuran" }, ...FORMAT_KEYS.map((f) => ({ value: f, label: `${FORMATS[f].label} · ${FORMATS[f].hint.toLowerCase()}` }))]}
+        />
       </div>
-      <SearchBox q={sp.q} placeholder="Cari nama template…" keep={{ source: sp.source, category: sp.category }} />
+      <SearchBox q={sp.q} placeholder="Cari nama template…" keep={{ source: sp.source, category: sp.category, format: sp.format }} />
     </div>
   );
 }

@@ -14,7 +14,7 @@ async function Content({ searchParams }: { searchParams: SP }) {
   let res, categories: TemplateCategory[];
   try {
     const [tr, cr] = await Promise.all([
-      api<{ templates: FrameTemplate[] }>("admin", `/admin/templates${qs({ category: sp.category, q: sp.q, page: sp.page, per_page: 24 })}`),
+      api<{ templates: FrameTemplate[] }>("admin", `/admin/templates${qs({ category: sp.category, format: sp.format, q: sp.q, page: sp.page, per_page: 24 })}`),
       api<{ categories: TemplateCategory[] }>("admin", "/admin/template-categories"),
     ]);
     res = tr;
@@ -42,7 +42,7 @@ async function Content({ searchParams }: { searchParams: SP }) {
         setActive={setAdminTemplateActive}
         remove={deleteAdminTemplate}
         canEdit={() => true}
-        emptyText={sp.q || sp.category ? "Tidak ada template yang cocok dengan filter." : "Belum ada template bawaan."}
+        emptyText={sp.q || sp.category || sp.format ? "Tidak ada template yang cocok dengan filter." : "Belum ada template bawaan."}
       />
       <Pagination page={res.meta.page} perPage={res.meta.per_page} total={res.meta.total} base="/admin/template" params={sp} inCard={false} />
     </>

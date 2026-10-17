@@ -13,7 +13,7 @@ async function Content({ searchParams }: { searchParams: SP }) {
   let res, categories: TemplateCategory[];
   try {
     const [tr, cr] = await Promise.all([
-      api<{ templates: FrameTemplate[] }>("owner", `/owner/templates${qs({ source: sp.source, category: sp.category, q: sp.q, page: sp.page, per_page: 24 })}`),
+      api<{ templates: FrameTemplate[] }>("owner", `/owner/templates${qs({ source: sp.source, category: sp.category, format: sp.format, q: sp.q, page: sp.page, per_page: 24 })}`),
       api<{ categories: TemplateCategory[] }>("owner", "/owner/template-categories"),
     ]);
     res = tr;
@@ -22,7 +22,7 @@ async function Content({ searchParams }: { searchParams: SP }) {
     if (e instanceof ApiError) return <ErrorBox message={e.message} />;
     throw e;
   }
-  const filtered = Boolean(sp.q || sp.category || (sp.source && sp.source !== "all"));
+  const filtered = Boolean(sp.q || sp.category || sp.format || (sp.source && sp.source !== "all"));
   return (
     <>
       <PageHeader

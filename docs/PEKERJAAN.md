@@ -16,6 +16,8 @@ _Tidak ada._
 
 ## Selesai
 
+- **2026-10-17** · Claude Opus 5.5 · **Filter ukuran frame** di daftar template admin & pemilik (Strip 2×6 / 4R tegak /
+  4R mendatar; `format=` di URL, dipertahankan saat cari). Katalog 24 template cetak bawaan dibuat di service.
 - **2026-10-17** · Claude Opus 5.5 · **Admin Template bawaan: kategori di halaman sendiri** — tab Template | Kategori
   (`PageTabs` di `ui.tsx`, `template-tabs.tsx`, halaman `/admin/template/kategori`); dulu tabel kategori menempel di
   bawah daftar template berhalaman. Jumlah template per kategori = tautan ke daftar yang sudah tersaring.
