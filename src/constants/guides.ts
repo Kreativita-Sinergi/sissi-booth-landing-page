@@ -327,7 +327,13 @@ export const guides: Guide[] = [
         callout: { type: "info", title: "Terkunci sendiri", text: "Kalau ditinggal, menu admin terkunci otomatis. Lamanya bisa diatur di Sesi & mode." },
       },
     ],
-    faqs: [["Lupa PIN admin?", "Hubungi tim Sissi lewat WhatsApp untuk bantuan."]],
+    faqs: [
+      ["PIN admin bawaannya berapa?", "123456. Segera ganti di menu Lisensi › PIN admin › GANTI PIN supaya tamu tidak bisa membuka pengaturan."],
+      [
+        "Lupa PIN admin?",
+        "Di layar PIN, ketuk \"Lupa PIN? Pulihkan dengan kunci lisensi\", lalu ketik kunci lisensi booth (butuh internet). PIN kembali ke 123456; segera ganti lagi. Kunci hilang? Buat kunci baru di dashboard › Langganan.",
+      ],
+    ],
     related: ["sesi-mode", "kamera-printer", "aktifkan-lisensi"],
   },
   {
