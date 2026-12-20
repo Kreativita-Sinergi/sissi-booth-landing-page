@@ -1,6 +1,6 @@
 /**
  * Panduan pengguna Sissi Booth (/panduan & /panduan/[slug]). Teks diturunkan dari naskah video panduan
- * (`~/Dev/remotion/src/projects/sissi/panduan/specs`) & deskripsi YouTube (`../promosi/video-panduan`);
+ * (`~/Dev/remotion/src/projects/sissi/panduan/specs`) & deskripsi YouTube (`~/Dev/My Project/Desain Grafis/Sissi/fotobox-promosi/video-panduan`);
  * gambar = tangkapan layar aplikasi asli (`../fotobox-app/build/guide`) di `public/panduan/<slug>/`.
  * Bila aplikasi berubah, perbarui ketiganya bersamaan.
  */
