@@ -1,5 +1,6 @@
 node_modules/
 .next/
+public/_img/
 out/
 next-env.d.ts
 .env*.local

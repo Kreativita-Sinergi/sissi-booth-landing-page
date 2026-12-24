@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import imageWidths from "./src/lib/image-widths.json";
 
 /**
  * Server file galeri Sissi Booth (fotobox-service). Halaman `booth.sissi.id/s/KODE` kini dirender
@@ -44,8 +45,16 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   cacheComponents: true,
   poweredByHeader: false,
+  // Varian dibuat sharp saat build (scripts/images.mjs), bukan oleh Image Optimization Vercel (kuota terbatas).
+  images: { loader: "custom", loaderFile: "./src/lib/image-loader.ts", ...imageWidths },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      {
+        source: "/_img/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
+    ];
   },
   async rewrites() {
     return [{ source: "/s/:code/files/:path*", destination: `${galleryOrigin}/s/:code/files/:path*` }];

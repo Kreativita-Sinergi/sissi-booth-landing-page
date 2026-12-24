@@ -2,7 +2,7 @@
 
 > Dokumen hidup: baca di awal sesi, perbarui di akhir sesi (AGENTS.md §0.2). Hanya lokal.
 
-Terakhir diperbarui: **2026-10-16** · oleh: Claude Opus 5.5
+Terakhir diperbarui: **2026-12-24** · oleh: Claude Opus 5.6
 
 ## Menunggu reviu sebelum merge
 
@@ -14,6 +14,11 @@ Terakhir diperbarui: **2026-10-16** · oleh: Claude Opus 5.5
 
 _Tidak ada._
 
+- **Varian WebP dibuat saat build (2026-12-24; Claude Opus 5.6; permintaan pemilik):** `next/image` memakai custom loader
+  (`src/lib/image-loader.ts`) + `sharp` (`scripts/images.mjs`, otomatis lewat `predev`/`prebuild`, keluaran `public/_img/`
+  tidak masuk git), bukan Image Optimization Vercel, karena kuota paket gratis terbatas. Gambar baru saat server dev
+  berjalan → `npm run images`. Build Command di Vercel harus `npm run build` (bukan `next build`), jika tidak semua
+  gambar 404.
 - **2026-10-17** · Claude Opus 5.5 · **Foto contoh baru (AI Gemini)** menggantikan foto Pexels: galeri tema (42, render ulang
   landscape+portrait), galeri template (24), mockup hero, `public/og/tema.png`; `CREDITS.txt` & `scripts/showcase.py` diperbarui.
 - **2026-10-17** · Claude Opus 5.5 · **Harga perkenalan tampil** (keputusan pemilik): per booth, belum PPN — Harian Rp39rb,
